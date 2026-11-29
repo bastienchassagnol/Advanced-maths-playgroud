@@ -1,0 +1,23 @@
+\input{standalone-head.tex}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\footnotesize, line cap=round, scale=0.72]
+  \node[font=\small\bfseries, text=ink, anchor=west, scale=1.39] at (0,6.3)
+    {Columns are the images of the basis};
+  \draw[->, black!40] (-2.4,0) -- (3.1,0) node[right, text=ink] {$x$};
+  \draw[->, black!40] (0,-1.6) -- (0,4.6) node[above, text=ink] {$y$};
+  \draw[->, very thick, axisblue] (0,0) -- (2,3)
+    node[above left, text=axisblue] {$T(e_1)=(2,3)$};
+  \draw[->, very thick, axisorange] (0,0) -- (-1,4)
+    node[above right, text=axisorange] {$T(e_2)=(-1,4)$};
+  \node[anchor=west, align=left, text=ink, scale=1.39] at (4.6,3.2)
+    {$T(x,y)=(2x-y,\,3x+4y)$\\[0.8em]
+     $A=\begin{bmatrix}
+        \textcolor{axisblue}{2} & \textcolor{axisorange}{-1}\\
+        \textcolor{axisblue}{3} & \textcolor{axisorange}{4}
+      \end{bmatrix}
+      =
+      \bigl[\,T(e_1)\ \ T(e_2)\,\bigr]$\\[0.9em]
+     The blue column is where $e_1$ goes.\\
+     The orange column is where $e_2$ goes.};
+\end{tikzpicture}
+\end{document}

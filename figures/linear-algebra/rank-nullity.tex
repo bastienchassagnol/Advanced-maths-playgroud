@@ -1,0 +1,30 @@
+\input{standalone-head.tex}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\footnotesize, line cap=round]
+  \node[font=\small\bfseries, text=ink, anchor=west] at (0,4.15)
+    {A map $\mathbb R^3\to\mathbb R^2$};
+  \begin{scope}[x={(1cm,0cm)}, y={(0.50cm,0.32cm)}, z={(0cm,1cm)}]
+    \fill[soft] (0,0,0) -- (1.7,0,0) -- (1.7,0,1.7) -- (0,0,1.7) -- cycle;
+    \draw[->, black!45] (0,0,0) -- (2.3,0,0) node[right, text=ink] {$x$};
+    \draw[->, black!45] (0,0,0) -- (0,2.1,0) node[above right, text=ink] {$y$};
+    \draw[->, black!45] (0,0,0) -- (0,0,2.15) node[above, text=ink] {$z$};
+    \draw[->, very thick, axisblue] (0,0,0) -- (1.7,0,0) node[below, text=axisblue] {$e_1$};
+    \draw[->, very thick, axisorange] (0,0,0) -- (0,0,1.7) node[right, text=axisorange] {$e_3$};
+    \draw[->, very thick, vechteal] (0,0,0) -- (-1.15,0.58,-0.58)
+      node[left, text=vechteal] {$\ker T$};
+  \end{scope}
+  \draw[->, thick, ink] (4.55,1.35) -- (6.15,1.35) node[midway, above] {$T$};
+  \begin{scope}[xshift=6.45cm, yshift=0.15cm]
+    \draw[->, black!45] (-0.25,0) -- (2.15,0);
+    \draw[->, black!45] (0,-0.35) -- (0,2.15);
+    \draw[->, very thick, axisblue] (0,0) -- (1.7,0) node[below, text=axisblue] {$T(e_1)$};
+    \draw[->, very thick, axisorange] (0,0) -- (0,1.7) node[right, text=axisorange] {$T(e_3)$};
+    \node[anchor=north, align=center, text=ink] at (0.9,-0.55)
+      {$\operatorname{im} T=\mathbb R^2$\\ $\ker T$ lands on $0$};
+  \end{scope}
+  \node[anchor=north west, align=left, text=ink] at (0,-1.15)
+    {$A=\begin{bmatrix}1&2&0\\0&1&1\end{bmatrix}$,
+     \quad $\operatorname{rank} A=2$,\quad $\operatorname{nullity} A=1$,
+     \quad $3=2+1$.};
+\end{tikzpicture}
+\end{document}

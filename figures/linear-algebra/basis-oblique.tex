@@ -1,0 +1,27 @@
+\input{standalone-head.tex}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\footnotesize, line cap=round]
+  \node[font=\small\bfseries, text=ink, anchor=west] at (0,3.7)
+    {Same vector, unit vectors at $60^{\circ}$};
+  \begin{scope}[scale=1.45]
+    \draw[->, black!45] (-0.3,0) -- (2.35,0) node[right, text=ink] {$x$};
+    \draw[->, black!45] (0,-0.25) -- (0,1.7) node[above, text=ink] {$y$};
+    \draw[->, very thick, axisblue] (0,0) -- (1,0) node[below, text=axisblue] {$a_1$};
+    \draw[->, very thick, axisorange] (0,0) -- (0.5,{sqrt(3)/2})
+      node[above left, text=axisorange] {$a_2$};
+    \draw[dashed, axisblue] (0.5,{sqrt(3)/2}) -- (1.5,{sqrt(3)/2});
+    \draw[dashed, axisorange] (1,0) -- (1.5,{sqrt(3)/2});
+    \draw[->, very thick, vechteal] (0,0) -- (1.5,{sqrt(3)/2})
+      node[right, text=vechteal] {$v$};
+    \draw[ink] (0.42,0) arc (0:60:0.42);
+    \node[text=ink] at (0.62,0.22) {$60^{\circ}$};
+  \end{scope}
+  \node[anchor=north west, align=left, text=ink] at (4.15,3.15)
+    {$a_1=(1,0)$,\quad $a_2=\bigl(\tfrac12,\tfrac{\sqrt3}{2}\bigr)$\\[0.45em]
+     $\|a_1\|=\|a_2\|=1$,\quad $a_1\cdot a_2=\tfrac12$\\[0.45em]
+     $v=a_1+a_2$, so $[v]_B=(1,1)$\\[0.45em]
+     $g=\begin{bmatrix}1 & 1/2\\ 1/2 & 1\end{bmatrix}$\\[0.7em]
+     $P=[a_1\ a_2]$ is not orthogonal:\\
+     $[v]_B=P^{-1}v$, and $P^{-1}\neq P^{\mathsf T}$.};
+\end{tikzpicture}
+\end{document}

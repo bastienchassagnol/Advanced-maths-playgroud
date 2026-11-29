@@ -1,0 +1,42 @@
+\input{standalone-head.tex}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\scriptsize, line cap=round,
+  panel/.style={draw=ink!30, rounded corners=2pt, inner sep=6pt}]
+  % Scaling a=2, b=1/2
+  \begin{scope}
+    \node[font=\footnotesize\bfseries, text=ink, anchor=west] at (0,2.55) {Scaling};
+    \draw[->, black!40] (-0.2,0) -- (2.5,0);
+    \draw[->, black!40] (0,-0.7) -- (0,1.35);
+    \draw[dashed, axisblue, thick] (0,0) rectangle (1,1);
+    \draw[axisorange, very thick] (0,0) -- (2,0) -- (2,0.5) -- (0,0.5) -- cycle;
+    \node[text=ink, anchor=west] at (0,-1.05) {$(x,y)\mapsto(2x,\tfrac12 y)$};
+  \end{scope}
+  % Rotation by 90 degrees
+  \begin{scope}[xshift=4.15cm]
+    \node[font=\footnotesize\bfseries, text=ink, anchor=west] at (-1.15,2.55) {Rotation, $90^{\circ}$};
+    \draw[->, black!40] (-1.45,0) -- (1.4,0);
+    \draw[->, black!40] (0,-1.35) -- (0,1.45);
+    \draw[dashed, axisblue, thick] (0,0) rectangle (1,1);
+    \draw[axisorange, very thick] (0,0) -- (0,1) -- (-1,1) -- (-1,0) -- cycle;
+    \node[text=ink, anchor=west] at (-1.15,-1.55) {$(x,y)\mapsto(-y,x)$};
+  \end{scope}
+  % Shear k=1
+  \begin{scope}[yshift=-5.05cm]
+    \node[font=\footnotesize\bfseries, text=ink, anchor=west] at (0,2.55) {Shear, $k=1$};
+    \draw[->, black!40] (-0.2,0) -- (2.5,0);
+    \draw[->, black!40] (0,-0.3) -- (0,1.45);
+    \draw[dashed, axisblue, thick] (0,0) rectangle (1,1);
+    \draw[axisorange, very thick] (0,0) -- (1,0) -- (2,1) -- (1,1) -- cycle;
+    \node[text=ink, anchor=west] at (0,-0.7) {$(x,y)\mapsto(x+y,y)$};
+  \end{scope}
+  % Reflection in the x-axis
+  \begin{scope}[xshift=4.15cm, yshift=-5.05cm]
+    \node[font=\footnotesize\bfseries, text=ink, anchor=west] at (0,2.55) {Reflection in the $x$-axis};
+    \draw[->, black!40] (-0.2,0) -- (1.7,0);
+    \draw[->, black!40] (0,-1.45) -- (0,1.45);
+    \draw[dashed, axisblue, thick] (0,0) rectangle (1,1);
+    \draw[axisorange, very thick] (0,0) -- (1,0) -- (1,-1) -- (0,-1) -- cycle;
+    \node[text=ink, anchor=west] at (0,-1.75) {$(x,y)\mapsto(x,-y)$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

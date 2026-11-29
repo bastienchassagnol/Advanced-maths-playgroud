@@ -1,111 +1,240 @@
 ---
 title: "Linear algebra"
-subtitle: "Vectors, products, inverses, and the spectrum"
+subtitle: "Bases, linear maps, inverses, and the spectrum"
 ---
 
 A decomposition is a rewrite $A = \cdots$ that makes a computation,
-or a geometric fact, cheap. Before the factorisations, the objects
-being multiplied have to be named. The galleries below are from
-[@eeanimation](https://www.instagram.com/eeanimation/).
+or a geometric fact, cheap. The notation below is the one used on
+this page. Pictures come from
+[EE Animations](https://www.instagram.com/eeanimation/) and
+[Crafted Note](https://www.instagram.com/crafted_note/).
 
-## Introduction to vectors {#sec-vectors}
+## Notation {#sec-notation}
 
-A vector is an element of a vector space: you can add two and scale
-one, and you stay in the space. Arrows in the plane are the first
-picture, not the definition. Functions, polynomials, and matrices
-can be vectors too.
+A **linear map** $T\colon V\to W$ satisfies
+$T(\alpha u+\beta v)=\alpha T(u)+\beta T(v)$ for all vectors and
+scalars. $V$ is the **domain**, $W$ the **codomain**, and the
+**image** $\operatorname{im} T=\{T(v):v\in V\}$ is a subspace of
+$W$. The **kernel** is $\ker T=\{v\in V:T(v)=0\}$.
 
-Ten-part series,
-[7 September 2026](https://www.instagram.com/p/Dc_K49eDQMh/).
+A family is **free** when the only linear combination equal to
+zero has every coefficient zero. A **basis** is a free family
+that spans. Coordinates of a vector $x$ in a basis
+$B=\{v_1,\ldots,v_n\}$ are the column $[x]_B$ with
+
+$$
+x = P_B[x]_B, \qquad P_B = [v_1\ \cdots\ v_n].
+$$
+
+Relative to a basis $B$ of the domain and a basis $C$ of the
+codomain, the matrix of $T$ is
+
+$$
+[T(x)]_C = [T]_{C\leftarrow B}\,[x]_B,
+\qquad
+[T]_{C\leftarrow B}
+  = \bigl[[T(v_1)]_C\ \cdots\ [T(v_n)]_C\bigr].
+$$
+
+In the standard basis the columns are simply $T(e_i)$. The input
+dimension is the number of columns. The output dimension is the
+number of rows.
+
+## Vectors and products {#sec-vectors}
+
+A vector is an element of a vector space: you can add two and
+scale one, and you stay in the space. Arrows in the plane are
+the first picture. Functions, polynomials, and matrices can be
+vectors too. There is no single product. The symbol decides the
+output: a scalar (dot), a perpendicular vector (cross), a matrix
+(outer), a bivector (wedge), or a multivector (geometric
+product).
+
+Scaling and the dot product are already on the vector stills
+(addition, scaling, and the inner-product sheet), so those two
+product stills are left out of the second gallery.
+
+[EE Animations, 7 September 2026](https://www.instagram.com/p/Dc_K49eDQMh/)
+and
+[14 September 2026](https://www.instagram.com/p/DdRMj3FjIGR/).
 
 {{< include ../_includes/galleries/Dc_K49eDQMh.qmd >}}
 
-## Vector multiplications {#sec-products}
-
-There is no single “times” for vectors. The symbol decides the
-output: a scalar (dot), a perpendicular vector (cross), a matrix
-(outer), a bivector (wedge), or a multivector (geometric product).
-
-[14 September 2026](https://www.instagram.com/p/DdRMj3FjIGR/).
-
 {{< include ../_includes/galleries/DdRMj3FjIGR.qmd >}}
 
-## Methods of matrix inversion {#sec-inverse}
+## Free families and a change of basis {#sec-oblique}
 
-There is no single best inverse. Gauss–Jordan is pedagogical;
-adjugate is for small symbolic work; LU, QR, Cholesky, and SVD are
-the numerical defaults. Forming $A^{-1}$ is often the wrong move:
-solve $Ax=b$ with a factorisation instead.
+Orthogonality is stronger than being free. Two vectors of norm
+$1$ can meet at $60^\circ$ and still be a basis, so every point
+is $\mathbf r = u\,\mathbf a_1 + v\,\mathbf a_2$ with unique
+coordinates $(u,v)$, even though $\mathbf a_1\cdot\mathbf a_2\neq 0$.
 
-[4 September 2026](https://www.instagram.com/p/Dc3ckPsD-uA/).
-
-{{< include ../_includes/galleries/Dc3ckPsD-uA.qmd >}}
-
-## Free families that are not orthogonal {#sec-oblique}
-
-A family is **free** when it is linearly independent: the only linear
-combination that gives zero has every coefficient zero. Orthogonality
-is a stronger demand. Two vectors can meet at $60^\circ$ and still
-be a basis. Every point is then
-
-$$
-\mathbf r = u\,\mathbf a_1 + v\,\mathbf a_2,
-$$
-
-with unique coordinates $(u,v)$, even though $\mathbf a_1\cdot\mathbf a_2 \neq 0$.
-
-What fails is Pythagoras on those coordinates. Lengths and angles
-need the Gram matrix $g_{ij} = \mathbf a_i\cdot\mathbf a_j$. For a
-unit basis at angle $\theta$,
+Lengths and angles then need the Gram matrix
+$g_{ij}=\mathbf a_i\cdot\mathbf a_j$. For a unit basis at angle
+$\theta$,
 
 $$
 \mathbf r\cdot\mathbf s = \mathbf u^\top g\mathbf v, \qquad
 ds^2 = du^2 + 2\cos\theta\,du\,dv + dv^2.
 $$
 
-The slides’ worked vector $\mathbf r = 2\mathbf a_1 + \mathbf a_2$
-has squared length $4 + 1 + 2\cdot 2\cdot 1\cdot\cos 60^\circ = 7$,
-not $4+1$. The reciprocal basis, defined by
-$\mathbf a^i\cdot\mathbf a_j = \delta^i_j$, is what reads the
-oblique components back off: $u = \mathbf r\cdot\mathbf a^1$.
-Contravariant components are the expansion coefficients;
-covariant components are the dot products with the primal basis.
-They agree only when $g = I$.
+The worked vector $\mathbf r = 2\mathbf a_1 + \mathbf a_2$ on
+those stills has squared length
+$4+1+2\cdot 2\cdot 1\cdot\cos 60^\circ = 7$. The reciprocal
+basis, $\mathbf a^i\cdot\mathbf a_j=\delta^i_j$, reads the
+oblique components back off. Contravariant components are the
+expansion coefficients. Covariant components are the dot products
+with the primal basis. They agree when $g=I$.
 
-Ten stills from
 [EE Animations, 19 November 2026](https://www.instagram.com/p/Df7PttMBQlv/).
-The caption: independent directions need not meet at $90^\circ$;
-the geometry is the same once the basis is accounted for.
 
 {{< include ../_includes/galleries/Df7PttMBQlv.qmd >}}
 
-## Eigenvalue algorithms {#sec-eigen}
+The same distinction is a change of basis. Take $v=(1,1)$. In the
+standard basis the coordinates are $(1,1)$. In the orthonormal
+basis rotated by $45^\circ$,
 
-$A v = \lambda v$ is the decomposition $A = X\Lambda X^{-1}$ when $A$
-is diagonalisable. Which *algorithm* you want depends on whether $A$
-is sparse or symmetric, and on whether you need one eigenpair or the
-whole spectrum. Do not form $\det(A-\lambda I)$ as a numerical
-primitive.
+$$
+u_1=\Bigl(\frac{\sqrt2}{2},\frac{\sqrt2}{2}\Bigr),\qquad
+u_2=\Bigl(-\frac{\sqrt2}{2},\frac{\sqrt2}{2}\Bigr),
+$$
 
-[6 September 2026](https://www.instagram.com/p/Dc8mHiMj7og/).
+the same arrow lies on $u_1$, with coordinates $(\sqrt2,\,0)$.
+Here $P=[u_1\ u_2]$ is orthogonal, so $[v]_B=P^{\mathsf T}v$.
+
+![One vector in the standard basis and in a rotated orthonormal basis.](../figures/linear-algebra/basis-orthogonal.svg){#fig-basis-on fig-alt="The vector (1,1) in the standard basis, and the same vector along the first axis of a 45 degree orthonormal basis."}
+
+Replace that pair by the unit vectors at $60^\circ$,
+$a_1=(1,0)$ and $a_2=\bigl(\tfrac12,\tfrac{\sqrt3}{2}\bigr)$, and
+take $v=a_1+a_2$. The coordinates are $(1,1)$ in this basis and
+$\bigl(\tfrac32,\tfrac{\sqrt3}{2}\bigr)$ in the standard basis.
+$P=[a_1\ a_2]$ has $P^{-1}\neq P^{\mathsf T}$, which is why the
+Gram matrix is not $I$.
+
+![The same construction with two unit vectors at 60 degrees.](../figures/linear-algebra/basis-oblique.svg){#fig-basis-ob fig-alt="Unit vectors at 60 degrees, the vector a1 plus a2, and the Gram matrix with off-diagonal 1/2."}
+
+A linear map is determined by where the basis goes. On the
+standard basis the four maps below are scaling by $(2,\tfrac12)$,
+rotation by $90^\circ$, shear with $k=1$, and reflection in the
+$x$-axis. A translation is the map the notes mark as not linear:
+it fails $T(0)=0$.
+
+![Scaling, rotation by 90 degrees, shear, and reflection of the unit square.](../figures/linear-algebra/geometric-maps.svg){#fig-maps fig-alt="Four linear images of the unit square: scaled, rotated, sheared, and reflected."}
+
+For $T(x,y)=(2x-y,\,3x+4y)$ the columns are those images:
+
+$$
+T(e_1)=(2,3),\qquad T(e_2)=(-1,4),\qquad
+A=\begin{bmatrix}2&-1\\3&4\end{bmatrix}.
+$$
+
+![Blue and orange columns of a matrix, drawn as the images of e1 and e2.](../figures/linear-algebra/coloured-matrix.svg){#fig-columns fig-alt="The matrix with columns (2,3) and (-1,4), each drawn as an arrow."}
+
+Composition multiplies in that order. If $S$ has matrix $B$ and
+$T$ has matrix $A$, the matrix of $S\circ T$ is $BA$: the
+right-hand map acts first. $AB$ and $BA$ differ in general.
+
+::: {#def-rank .definition name="Rank and nullity"}
+The **rank** of $T$ is $\dim\operatorname{im} T$. The
+**nullity** is $\dim\ker T$.
+:::
+
+::: {#thm-rank-nullity .theorem name="Rank-nullity"}
+If $V$ is finite-dimensional,
+$\dim V = \operatorname{rank}(T)+\operatorname{nullity}(T)$.
+For an $m\times n$ matrix, $n=\operatorname{rank}(A)+\operatorname{nullity}(A)$.
+:::
+
+The $2\times 3$ map on the still,
+
+$$
+A=\begin{bmatrix}1&2&0\\0&1&1\end{bmatrix},
+$$
+
+has rank $2$ and nullity $1$. It is onto $\mathbb R^2$ and not
+one-to-one. The kernel is a line. The image is the whole plane.
+A square map is invertible precisely when it is one-to-one,
+equivalently onto, equivalently $\operatorname{rank} A=n$,
+equivalently $\det A\neq 0$.
+
+![The domain R^3, a kernel line, and the image plane R^2.](../figures/linear-algebra/rank-nullity.svg){#fig-rank fig-alt="A line in R^3 mapped to the origin, and a complementary plane mapped onto R^2."}
+
+::: {#thm-spectral .theorem name="Spectral theorem"}
+A real symmetric matrix satisfies $A=Q\Lambda Q^{\mathsf T}$ with
+$Q$ orthogonal and $\Lambda$ real diagonal. The columns of $Q$
+are orthonormal eigenvectors.
+:::
+
+Principal component analysis is this theorem applied to a
+covariance, or to a Gram matrix: the columns of $Q$ are the
+axes, and the diagonal entries are the variances along them.
+A Gaussian factor model writes an observation as
+$x=\Lambda f+\varepsilon$ with $f$ a standard Gaussian latent
+vector and $\varepsilon$ independent noise. The covariance is
+$\Lambda\Lambda^{\mathsf T}+\Psi$. When the noise is small, or
+spherical, the leading eigenvectors of that covariance are the
+column space PCA keeps.
+
+Eight stills from
+[Crafted Note, 17 November 2026](https://www.instagram.com/p/Df1hu-4FB3t/).
+The series runs from the definition of $T$ through geometry,
+rank-nullity, the matrix of $T$, and eigenvectors.
+
+{{< include ../_includes/galleries/Df1hu-4FB3t.qmd >}}
+
+## Inversion and decompositions {#sec-inverse}
+
+There is no single best inverse. Gauss–Jordan is pedagogical.
+The adjugate is for small symbolic work. LU, QR, Cholesky, and
+the SVD are the numerical defaults. Forming $A^{-1}$ is often
+the wrong move: solve $Ax=b$ with a factorisation instead. An
+inverse exists only when $T$ is bijective, and then
+$T^{-1}\circ T=I$.
+
+[EE Animations, 4 September 2026](https://www.instagram.com/p/Dc3ckPsD-uA/).
+
+{{< include ../_includes/galleries/Dc3ckPsD-uA.qmd >}}
+
+### Eigenvalues {#sec-eigen}
+
+$Av=\lambda v$ with $v\neq 0$ means $T$ keeps the line of $v$ and
+only rescales it. If there are $n$ free eigenvectors, put them
+in the columns of $P$ and the eigenvalues on the diagonal of $D$.
+Then $A=PDP^{-1}$ and $A^k=PD^kP^{-1}$. The worked matrix on the
+notes is already diagonal,
+
+$$
+A=\begin{bmatrix}2&0\\0&-1\end{bmatrix},
+$$
+
+so $e_1$ is an eigenvector of eigenvalue $2$ and $e_2$ is an
+eigenvector of eigenvalue $-1$ (same length, reversed). The
+spectral theorem, @thm-spectral, is the case in which $P$ can be
+chosen orthogonal. That is the row "Spectral" in the table
+below. Which *algorithm* you want depends on whether $A$ is
+sparse or symmetric, and on whether you need one eigenpair or
+the whole spectrum. Do not form $\det(A-\lambda I)$ as a
+numerical primitive.
+
+[EE Animations, 6 September 2026](https://www.instagram.com/p/Dc8mHiMj7og/).
 
 {{< include ../_includes/galleries/Dc8mHiMj7og.qmd >}}
 
-## Factorisations by job {#sec-table}
+### Factorisations by job {#sec-table}
 
 | Decomposition | Shape / hypotheses | Typical use |
 |---------------|--------------------|-------------|
 | LU (with pivoting) | Square, generic | Solve $Ax=b$; determinant |
 | QR | Full column rank | Least squares; orthonormal bases |
 | Cholesky | Hermitian positive definite | Fast $Ax=b$; covariance |
-| Eigen $A = X\Lambda X^{-1}$ | Square, diagonalisable | Powers, linear ODEs $\dot x = Ax$ |
-| Spectral $A = Q\Lambda Q^\top$ | Symmetric / Hermitian | Axes of a quadratic form |
-| SVD $A = U\Sigma V^\top$ | Any | Rank, condition, PCA, low-rank approx. |
+| Eigen $A = PDP^{-1}$ | Square, $n$ free eigenvectors | Powers, linear ODEs $\dot x = Ax$ |
+| Spectral $A = Q\Lambda Q^{\mathsf T}$ | Symmetric / Hermitian | Axes of a quadratic form; PCA |
+| SVD $A = U\Sigma V^{\mathsf T}$ | Any | Rank, condition, low-rank approximation |
 | Polar | Square, invertible | Closest rotation times stretch |
-| Schur | Square | Numerically stable “eigen” form |
+| Schur | Square | Numerically stable eigen form |
 | Jordan | Square, over $\mathbb C$ | Theoretical canonical form (unstable) |
 
 After you linearise a vector field
 ([differential equations](../dynamics/differential-equations.qmd)),
-the local picture is $\dot x = Ax$. The eigen- or Schur form of $A$
-is the dynamical classification.
+the local picture is $\dot x = Ax$. The eigen- or Schur form of
+$A$ is the dynamical classification.

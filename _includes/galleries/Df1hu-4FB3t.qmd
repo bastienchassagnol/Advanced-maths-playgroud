@@ -1,0 +1,19 @@
+::: {layout-ncol=2}
+
+![A linear map sends the unit square to the parallelogram spanned by T(e1) and T(e2).](../figures/instagram/crafted_note-Df1hu-4FB3t/01.jpg){group="Df1hu-4FB3t" fig-alt="Title card: a unit square and its image under a linear map T."}
+
+![The matrix of T relative to a domain basis and a codomain basis, and the change-of-basis matrix.](../figures/instagram/crafted_note-Df1hu-4FB3t/02.jpg){group="Df1hu-4FB3t" fig-alt="Change of coordinates x = P_B times the coordinate column, and composition of maps."}
+
+![Scaling, rotation, reflection, projection, and shear, with the matrix of each.](../figures/instagram/crafted_note-Df1hu-4FB3t/03.jpg){group="Df1hu-4FB3t" fig-alt="Five geometric linear maps and the rule that columns are the images of the unit vectors."}
+
+![Rank-nullity: dimension equals rank plus nullity. A 2 by 3 example is onto and not one-to-one.](../figures/instagram/crafted_note-Df1hu-4FB3t/04.jpg){group="Df1hu-4FB3t" fig-alt="Rank-nullity theorem, with a 2 by 3 matrix of rank 2 and nullity 1."}
+
+![A map is linear when it preserves linear combinations. The domain and the codomain are named.](../figures/instagram/crafted_note-Df1hu-4FB3t/05.jpg){group="Df1hu-4FB3t" fig-alt="Definition of a linear map, and a translation that fails because F of 0 is not 0."}
+
+![The matrix of T has columns T(e1) and T(e2).](../figures/instagram/crafted_note-Df1hu-4FB3t/06.jpg){group="Df1hu-4FB3t" fig-alt="Worked matrix for T of (x, y) = (2x - y, 3x + 4y)."}
+
+![An inverse exists when T is bijective. Eigenvectors are the lines T only stretches.](../figures/instagram/crafted_note-Df1hu-4FB3t/07.jpg){group="Df1hu-4FB3t" fig-alt="Diagonal matrix with eigenvalues 2 and -1, and the checklist for kernel, range, and composition."}
+
+![The kernel collapses to 0. The range is the column space.](../figures/instagram/crafted_note-Df1hu-4FB3t/08.jpg){group="Df1hu-4FB3t" fig-alt="Kernel and range of a 2 by 3 matrix, with nullity 2 and rank 1."}
+
+:::

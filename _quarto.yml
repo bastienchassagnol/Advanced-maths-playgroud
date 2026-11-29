@@ -15,6 +15,7 @@ project:
     - linear-algebra/matrix-decompositions.qmd
     - analysis/calculus-and-complex.qmd
     - statistics/probability.qmd
+    - statistics/dynamic-modelling.qmd
 
 # =========================
 # Website metadata and nav
@@ -42,6 +43,8 @@ website:
         text: Analysis
       - href: statistics/probability.qmd
         text: Statistics
+      - href: statistics/dynamic-modelling.qmd
+        text: Dynamic modelling
   sidebar:
     style: docked
     contents:
@@ -51,6 +54,7 @@ website:
           - linear-algebra/matrix-decompositions.qmd
           - analysis/calculus-and-complex.qmd
           - statistics/probability.qmd
+          - statistics/dynamic-modelling.qmd
   page-footer:
     center: |
       Notes built with [Quarto](https://quarto.org).

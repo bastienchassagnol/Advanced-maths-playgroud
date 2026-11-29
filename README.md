@@ -16,6 +16,7 @@ the project type is a
 | Linear algebra | `linear-algebra/matrix-decompositions.qmd` |
 | Analysis | `analysis/calculus-and-complex.qmd` |
 | Statistics and probability | `statistics/probability.qmd` |
+| Dynamic modelling | `statistics/dynamic-modelling.qmd` |
 
 Instagram stills (from [@eeanimation](https://www.instagram.com/eeanimation/))
 are lightbox galleries. Re-fetch with `/instagram-carousel`.

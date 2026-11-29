@@ -2,10 +2,6 @@
 
 ![Nine vector products on one sheet.](../figures/instagram/eeanimation-DdRMj3FjIGR/01.jpg){group="DdRMj3FjIGR" fig-alt="Nine vector products on one sheet."}
 
-![Scalar multiplication.](../figures/instagram/eeanimation-DdRMj3FjIGR/02.jpg){group="DdRMj3FjIGR" fig-alt="Scalar multiplication."}
-
-![Dot product.](../figures/instagram/eeanimation-DdRMj3FjIGR/03.jpg){group="DdRMj3FjIGR" fig-alt="Dot product."}
-
 ![Cross product.](../figures/instagram/eeanimation-DdRMj3FjIGR/04.jpg){group="DdRMj3FjIGR" fig-alt="Cross product."}
 
 ![Outer product.](../figures/instagram/eeanimation-DdRMj3FjIGR/05.jpg){group="DdRMj3FjIGR" fig-alt="Outer product."}

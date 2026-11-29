@@ -1,0 +1,23 @@
+---
+title: "Dynamic modelling"
+subtitle: "Markov chains, and when the state is hidden"
+---
+
+Markov chains are the simplest dynamics with noise: the next state
+depends on the present, not on the path that got you there. They
+are classified by time (discrete or continuous), by the size of the
+state space, by transition structure (absorbing, irreducible,
+ergodic), and by whether the state is observed. The types overlap:
+a discrete-time chain can also be finite and absorbing. Hidden
+Markov models keep the chain latent and emit observations.
+
+The probability language these chains sit on is on the
+[statistics page](probability.qmd). Continuous-time flows without
+noise are on the
+[differential equations page](../dynamics/differential-equations.qmd).
+
+Carousel from
+[EE Animations](https://www.instagram.com/eeanimation/),
+[13 September 2026](https://www.instagram.com/p/DdOnxmeDdZK/).
+
+{{< include ../_includes/galleries/DdOnxmeDdZK.qmd >}}

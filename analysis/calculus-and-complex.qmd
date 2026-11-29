@@ -1,5 +1,5 @@
 ---
-title: "Analysis"
+title: "Complex Analysis, calculus, and differential analysis"
 subtitle: "Calculus on the line, then a first look at $\\mathbb C$"
 ---
 

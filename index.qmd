@@ -23,16 +23,19 @@ not a book. There is no PDF target.
 4. **Statistics and probability.** Random variables, conditioning, and
    the usual limit theorems
    ([Statistics](statistics/probability.qmd)).
+5. **Dynamic modelling.** Markov chains, hidden or observed
+   ([Dynamic modelling](statistics/dynamic-modelling.qmd)).
 
 ```{mermaid}
 %%| label: fig-site-map
-%%| fig-cap: "Four topic pages hanging off a single website home."
+%%| fig-cap: "Topic pages hanging off a single website home."
 %%{init: {'theme': 'sandstone'}}%%
 flowchart TD
   H["Home"] --> D["Differential equations"]
   H --> L["Linear algebra"]
   H --> A["Analysis"]
   H --> S["Statistics and probability"]
+  H --> M["Dynamic modelling"]
 ```
 
 ## Build locally {#sec-build}
@@ -55,7 +58,7 @@ are frozen locally (`_freeze/`) if you later turn `execute.eval` on.
 ├── dynamics/                 # ODEs, dynamical systems
 ├── linear-algebra/           # decompositions
 ├── analysis/                 # calculus and complex analysis
-├── statistics/               # probability
+├── statistics/               # probability, Markov chains
 ├── figures/                  # shared images (including Instagram galleries)
 ├── _freeze/                  # local computation cache (commit if used)
 └── docs/                     # rendered HTML (gitignored)

@@ -30,21 +30,56 @@ Working objects:
 Bayes' theorem is that last idea written for a parameter and a
 likelihood.
 
-## The usual limit theorems {#sec-limits}
+## Means {#sec-means}
 
-Three statements do most of the daily work.
+The expectation above is an integral. For numbers
+$x_1,\ldots,x_n$ the matching estimator is the arithmetic mean
 
-1. **Law of large numbers.** Sample means converge (in probability,
-   or almost surely) to $\mathbb E[X]$ when the mean exists.
-2. **Central limit theorem.** Fluctuations of the mean, after
-   $\sqrt n$ scaling, become Gaussian under a second-moment
-   hypothesis.
-3. **Concentration.** Tail bounds (Hoeffding, Bernstein, …) when
-   you need finite-$n$ control, not only an asymptotic shape.
+$$
+A_n = \frac{x_1+\cdots+x_n}{n}.
+$$
 
-These are analysis theorems about measures. The
-[analysis page](../analysis/calculus-and-complex.qmd) is where
-characteristic functions and inversion live.
+When every $x_i>0$, the geometric mean estimates
+$\exp(\mathbb E[\ln X])$:
+
+$$
+G_n = (x_1 \cdots x_n)^{1/n}.
+$$
+
+The arithmetic mean is never smaller than the geometric mean.
+Equality holds only when the numbers are equal. Give each number a weight $p_i\ge 0$ with
+$\sum_i p_i = 1$ and the same comparison is Jensen's inequality
+for the concave logarithm,
+
+$$
+\mathbb E[X] \ge \exp(\mathbb E[\ln X]),
+$$
+
+with equality when $X$ is almost surely constant. Write
+$A = \mathbb E[X]$ and $G = \exp(\mathbb E[\ln X])$. The gap
+$\ln(A/G)$ is about $\tfrac12 \mathrm{CV}^2$ when the coefficient
+of variation is small. For the log-normal drawing on the third
+still, $X = e^{\mu + \sigma Z}$ with $Z$ standard normal, the
+ratios are exact: $A/G = e^{\sigma^2/2}$.
+
+A fair coin separates the two means. Heads multiplies wealth by
+$1.5$, tails by $0.6$. One round then has arithmetic factor
+$A = 1.05$ and geometric factor
+$G = \sqrt{1.5 \times 0.6} \approx 0.9487$. After $n$ independent
+rounds, expected wealth is $A^n$. The typical path is the one the
+law of large numbers describes through $\frac1n\sum \ln X_k$, so
+it grows like $G^n$. At $n = 100$ the still gives expected wealth
+$131.5$ and typical wealth $0.00515$. The chance of finishing
+above the start is $13.6\%$. The arithmetic mean describes the
+crowd. The geometric mean describes one player, and on this bet
+that player is usually poorer.
+
+Four stills from
+[Eulerism, 27 November 2026](https://www.instagram.com/p/DgPvQk3CK2k/).
+The caption asks how an investment can have a positive expected
+return while most paths lose money.
+
+{{< include ../_includes/galleries/DgPvQk3CK2k.qmd >}}
 
 ## Statistics, as inverse probability {#sec-stats}
 
@@ -62,18 +97,19 @@ Linear models later reuse
 [matrix decompositions](../linear-algebra/matrix-decompositions.qmd)
 (QR for least squares, SVD for PCA, Cholesky for covariances).
 
-## Dynamic modelling {#sec-dynamic}
+### The usual limit theorems {#sec-limits}
 
-Markov chains are the simplest dynamics with noise: the next state
-depends on the present, not on the path that got you there. They
-are classified by time (discrete or continuous), by the size of the
-state space, by transition structure (absorbing, irreducible,
-ergodic), and by whether the state is observed. The types overlap:
-a discrete-time chain can also be finite and absorbing. Hidden
-Markov models keep the chain latent and emit observations.
+Three statements do most of the daily work.
 
-Carousel from [@eeanimation](https://www.instagram.com/eeanimation/),
-[13 September 2026](https://www.instagram.com/p/DdOnxmeDdZK/).
+1. **Law of large numbers.** Sample means converge (in probability,
+   or almost surely) to $\mathbb E[X]$ when the mean exists.
+2. **Central limit theorem.** Fluctuations of the mean, after
+   $\sqrt n$ scaling, become Gaussian under a second-moment
+   hypothesis.
+3. **Concentration.** Tail bounds (Hoeffding, Bernstein, …) when
+   you need finite-$n$ control, not only an asymptotic shape.
 
-{{< include ../_includes/galleries/DdOnxmeDdZK.qmd >}}
-
+These are analysis theorems about measures. The
+[analysis page](../analysis/calculus-and-complex.qmd) is where
+characteristic functions and inversion live. Markov chains are on
+the [dynamic modelling](dynamic-modelling.qmd) page.

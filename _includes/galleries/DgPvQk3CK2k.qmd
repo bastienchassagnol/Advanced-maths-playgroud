@@ -1,0 +1,11 @@
+::: {layout-ncol=2}
+
+![AM–GM for positive numbers, and Jensen's form E[X] at least exp(E[ln X]).](../figures/instagram/eulerism_-DgPvQk3CK2k/01.jpg){group="DgPvQk3CK2k" fig-alt="Title slide stating the AM-GM inequality and E of X at least exp of E of ln X."}
+
+![Arithmetic mean, geometric mean, and the weighted AM–GM inequality.](../figures/instagram/eulerism_-DgPvQk3CK2k/02.jpg){group="DgPvQk3CK2k" fig-alt="Weighted AM-GM with a one-line proof from the concavity of the logarithm."}
+
+![Arithmetic, geometric and harmonic means, and the Jensen gap in terms of the coefficient of variation.](../figures/instagram/eulerism_-DgPvQk3CK2k/03.jpg){group="DgPvQk3CK2k" fig-alt="Sandwich H less than or equal to G less than or equal to A, with a table over the spread of ln X."}
+
+![A fair coin multiplies wealth by 1.5 or by 0.6. Expected wealth grows; typical wealth falls.](../figures/instagram/eulerism_-DgPvQk3CK2k/04.jpg){group="DgPvQk3CK2k" fig-alt="After 100 rounds, expected wealth 131.5 and typical wealth 0.00515."}
+
+:::

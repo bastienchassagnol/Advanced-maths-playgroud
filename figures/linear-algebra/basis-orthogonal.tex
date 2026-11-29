@@ -1,0 +1,32 @@
+\input{standalone-head.tex}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\footnotesize, line cap=round, ink/.style={text=ink}]
+  \node[font=\small\bfseries, text=ink, anchor=west] at (0,3.55) {Same vector, orthonormal bases};
+  % Standard basis. v = (1,1).
+  \begin{scope}[scale=1.15]
+    \draw[->, black!45] (-0.35,0) -- (2.15,0) node[right, text=ink] {$x$};
+    \draw[->, black!45] (0,-0.35) -- (0,2.15) node[above, text=ink] {$y$};
+    \draw[->, very thick, axisblue] (0,0) -- (1,0) node[below right, text=axisblue] {$e_1$};
+    \draw[->, very thick, axisorange] (0,0) -- (0,1) node[above left, text=axisorange] {$e_2$};
+    \draw[dashed, axisblue] (1,0) -- (1,1);
+    \draw[dashed, axisorange] (0,1) -- (1,1);
+    \draw[->, very thick, vechteal] (0,0) -- (1,1) node[above right, text=vechteal] {$v$};
+    \node[anchor=north, align=center, text=ink] at (1.05,-0.55)
+      {standard basis\\ $[v]=(1,1)$};
+  \end{scope}
+  % Rotated orthonormal basis, 45 degrees. v = \sqrt{2}\, u_1.
+  \begin{scope}[xshift=5.6cm, scale=1.15]
+    \draw[->, black!45] (-1.7,0) -- (2.05,0);
+    \draw[->, black!45] (0,-0.35) -- (0,2.15);
+    \draw[->, very thick, axisblue] (0,0) -- ({cos(45)},{sin(45)})
+      node[below right, text=axisblue] {$u_1$};
+    \draw[->, very thick, axisorange] (0,0) -- ({-sin(45)},{cos(45)})
+      node[above left, text=axisorange] {$u_2$};
+    \draw[->, very thick, vechteal] (0,0) -- (1,1) node[above right, text=vechteal] {$v$};
+    \node[anchor=north, align=center, text=ink] at (0.15,-0.55)
+      {$u_1\perp u_2$, both of norm $1$\\ $[v]_B=(\sqrt{2},\,0)$};
+  \end{scope}
+  \node[anchor=north west, text=ink, align=left] at (0,-1.85)
+    {$P=[u_1\ u_2]$ is orthogonal, so $[v]_B=P^{\mathsf T}v$.};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,19 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage{iftex}
+\ifPDFTeX
+  \PackageError{project}{Use LuaLaTeX or XeLaTeX}{}
+\fi
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmathfont{STIX Two Math}
+\setmainfont{Noto Sans}[Ligatures=CommonOff]
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{1B3A4B}
+\definecolor{axisblue}{HTML}{1D4E89}
+\definecolor{axisorange}{HTML}{D4652F}
+\definecolor{vechteal}{HTML}{0E7C66}
+\definecolor{soft}{HTML}{E4F0F6}
+\definecolor{softorange}{HTML}{FDE8DC}
