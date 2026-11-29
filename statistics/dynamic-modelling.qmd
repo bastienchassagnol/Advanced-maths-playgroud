@@ -1,6 +1,6 @@
 ---
 title: "Dynamic modelling"
-subtitle: "Markov chains, and when the state is hidden"
+subtitle: "Markov chains, and stochastic differential equations"
 ---
 
 Markov chains are the simplest dynamics with noise: the next state
@@ -21,3 +21,371 @@ Carousel from
 [13 September 2026](https://www.instagram.com/p/DdOnxmeDdZK/).
 
 {{< include ../_includes/galleries/DdOnxmeDdZK.qmd >}}
+
+A Markov chain jumps. The continuous-time object with a noise
+increment is a stochastic differential equation. The account below
+follows [Dipak Munshi](https://dipakmunshi87.github.io/ML_Stat_Notes/),
+*Stochastic differential equations: an illustrated introduction*
+([September 2026](https://dipakmunshi87.github.io/ML_Stat_Notes/sde/index.html)).
+The site footer credits those pages to Munshi, prepared with Claude
+(Anthropic). The Wiener process and Itô's formula for a function of
+Brownian motion alone are also on the
+[differential equations page](../dynamics/differential-equations.qmd#sec-ito),
+from a different set of notes. Munshi's lemma is the general drift
+and diffusion case.
+
+## Brownian motion {#sec-wiener}
+
+[Munshi, Brownian motion](https://dipakmunshi87.github.io/ML_Stat_Notes/sde/basics.html)
+defines standard Brownian motion $W(t)$ by four properties:
+$W(0)=0$; independent increments; stationary Gaussian increments
+$W(t+\tau)-W(t)\sim\mathcal N(0,\tau)$; continuous paths. The
+variance of an increment grows with the elapsed time, so the
+increment itself scales as $\Delta W\sim\sqrt{\Delta t}$. A smooth
+increment is of order $\Delta t$, and its square is negligible.
+$(\Delta W)^2$ is of order $\Delta t$, so it survives in the chain
+rule. The same scaling sends $\Delta W/\Delta t$ to infinity:
+paths are continuous and nowhere differentiable. White noise
+$\xi=dW/dt$ is not a function. The object that is integrated is
+the increment $dW$.
+
+Munshi records the bookkeeping rules
+$\mathbb E[dW]=0$, $\mathbb E[dW^2]=dt$, $dW\,dt\to 0$ and
+$dt^2\to 0$. Partition $[0,T]$ and set
+
+$$
+Q_n=\sum_{k=1}^{n}\big(W(t_k)-W(t_{k-1})\big)^2.
+$$
+
+Each term has mean $\Delta t$ and variance $2(\Delta t)^2$, and the
+terms are independent, so $\mathbb E[Q_n]=T$ and
+$\mathrm{Var}(Q_n)=2T^2/n\to 0$. Thus $Q_n\to T$ with probability
+one. For a smooth path the same sum goes to zero. Quadratic
+variation is what separates Brownian motion from a differentiable
+path. Einstein's 1905 pollen grain, as Munshi states it, is the
+same third property: $\langle x^2\rangle=2Dt$.
+
+The differential
+
+$$
+dX_t=a(X_t,t)\,dt+b(X_t,t)\,dW_t
+$$
+
+is shorthand for the integral equation
+
+$$
+X_T=X_0+\int_0^T a(X_t,t)\,dt+\int_0^T b(X_t,t)\,dW_t.
+$$
+
+The second integral is a limit of sums in which $b$ is evaluated
+at $\tau_k=(1-\alpha)t_k+\alpha t_{k+1}$. The limit depends on
+$\alpha$. The left endpoint $\alpha=0$ is the Itô integral. The
+midpoint $\alpha=\tfrac12$ is the Stratonovich integral, written
+$b\circ dW$. Itô looks only backwards, so the integral is a
+martingale and has mean zero. Stratonovich obeys the ordinary
+chain rule. The Wong–Zakai theorem, as Munshi states it, says that
+ordinary calculus applied to noise with a short correlation time
+$\tau$, followed by $\tau\to 0$, converges to the Stratonovich
+solution. When $b$ does not depend on $X$ the two integrals agree.
+
+Two processes recur. Ornstein–Uhlenbeck,
+
+$$
+dX=-\theta(X-m)\,dt+\sigma\,dW,
+$$
+
+has additive noise, so the two calculi agree. The mean reverts
+with time constant $1/\theta$, and the stationary variance is
+$\sigma^2/(2\theta)$. Geometric Brownian motion,
+
+$$
+dX=\mu X\,dt+\sigma X\,dW,
+$$
+
+has multiplicative noise. The exact solutions differ:
+
+$$
+X^{\mathrm{Itô}}=X_0\,e^{(\mu-\sigma^2/2)t+\sigma W},\qquad
+X^{\mathrm{Strat}}=X_0\,e^{\mu t+\sigma W}.
+$$
+
+The factor $e^{-\sigma^2 t/2}$ is the Itô correction. At
+$\sigma=1$ and $t=1$ it is $e^{-1/2}\approx 1.65$.
+
+## Itô's lemma {#sec-ito-lemma}
+
+[Munshi, Itô's lemma](https://dipakmunshi87.github.io/ML_Stat_Notes/sde/calculus.html)
+expands a smooth $f(X,t)$ to every term of order $dt$, including
+$(dX)^2$. With $dX=a\,dt+b\,dW$,
+
+$$
+(dX)^2=b^2\,dt,
+$$
+
+because $dt^2$ and $dt\,dW$ vanish faster than $dt$. The chain
+rule becomes
+
+$$
+df=\left(\frac{\partial f}{\partial t}
++a\frac{\partial f}{\partial x}
++\frac{b^2}{2}\frac{\partial^2 f}{\partial x^2}\right)dt
++b\frac{\partial f}{\partial x}\,dW.
+$$
+
+The term $\tfrac12 b^2 f_{xx}$ is Itô's correction. The operator
+in the drift,
+
+$$
+\mathcal L=a\partial_x+\tfrac12 b^2\partial_x^2,
+$$
+
+is the generator of the process. It returns as the Fokker–Planck
+operator below. In the Stratonovich reading there is no
+correction: $df=f_x\circ dX$.
+
+The one-line check in the notes takes $f=W^2$, so $a=0$ and
+$b=1$. Itô gives $d(W^2)=dt+2W\,dW$, hence
+$\mathbb E[W^2]=t$. Dropping the $dt$ would give
+$\mathbb E[W^2]=0$.
+
+For geometric Brownian motion and $f=\log X$, the same expansion
+produces
+
+$$
+d(\log X)=\Big(\mu-\frac{\sigma^2}{2}\Big)dt+\sigma\,dW,
+$$
+
+which integrates to the Itô solution above. Under Itô,
+$\mathbb E[X_t]=X_0 e^{\mu t}$. With $\mu=0$ the mean stays
+constant while almost every path decays to zero: the mean is
+carried by rare large values of a log-normal.
+
+A Stratonovich equation $dX=\tilde a\,dt+b\circ dW$ is the Itô
+equation
+
+$$
+dX=\Big(\tilde a+\tfrac12 b\,\partial_x b\Big)dt+b\,dW.
+$$
+
+For geometric Brownian motion,
+$\tfrac12 b\,\partial_x b=\tfrac12\sigma^2 X$, which is the gap
+between the two solutions. Munshi's rule is to name the integral
+in the equation. On the same Brownian path, his page integrates
+$dX=X\,dW$ by Euler–Maruyama and by Heun and reports ensemble
+means in the ratio $2.71$, against
+$e^{\sigma^2 T/2}=2.72$.
+
+## Fokker–Planck equation {#sec-fokker-planck}
+
+[Munshi, Fokker–Planck](https://dipakmunshi87.github.io/ML_Stat_Notes/sde/density.html)
+passes from one path to the density $p(x,t)$ of $X_t$. For the
+Itô equation $dX=a\,dt+b\,dW$,
+
+$$
+\frac{\partial p}{\partial t}
+=-\frac{\partial}{\partial x}\big[a(x)\,p\big]
++\frac12\frac{\partial^2}{\partial x^2}\big[b^2(x)\,p\big].
+$$
+
+The derivation he gives is short. Itô's lemma yields
+$\frac{d}{dt}\mathbb E[f]=\mathbb E[af'+\tfrac12 b^2 f'']$ for
+smooth $f$. Both sides are integrals against $p$. Integration by
+parts moves the derivatives onto $p$, and $f$ was arbitrary, so
+the integrands match. The Fokker–Planck operator is the adjoint
+of the generator. The equation is the conservation law
+$\partial_t p=-\partial_x J$ with probability current
+
+$$
+J=ap-\tfrac12\partial_x(b^2 p).
+$$
+
+With $a=0$ and $b$ constant this is the diffusion equation
+$\partial_t p=D\partial_x^2 p$ with $D=b^2/2$. For multiplicative
+noise the Stratonovich reading replaces the second term by
+$\tfrac12\partial_x\big(b\,\partial_x(bp)\big)$. The two agree
+when $b$ is constant.
+
+In one dimension, a stationary density with zero current
+integrates to
+
+$$
+p_\infty(x)\propto\frac{1}{b^2(x)}
+\exp\left[\int^x\frac{2a(y)}{b^2(y)}\,dy\right].
+$$
+
+Overdamped Langevin dynamics in a potential $U$ at temperature
+$T$,
+
+$$
+dX=-U'(X)\,dt+\sqrt{2T}\,dW,
+$$
+
+has $p_\infty(x)\propto e^{-U(x)/T}$. For the
+Ornstein–Uhlenbeck process with $m=0$, that stationary law is
+$\mathcal N(0,\sigma^2/(2\theta))$, and the variance at finite
+time is $\frac{\sigma^2}{2\theta}(1-e^{-2\theta t})$. Munshi's
+demonstration runs $20{,}000$ such trajectories and reports a
+settled variance of $0.5006$ against $\sigma^2/(2\theta)=0.5000$.
+Above one dimension a stationary state can carry a nonzero
+current, and $p_\infty$ need not be Boltzmann.
+
+## Langevin dynamics {#sec-langevin}
+
+[Munshi, Langevin dynamics](https://dipakmunshi87.github.io/ML_Stat_Notes/sde/langevin.html)
+starts from Newton's law for a particle in a fluid, split into
+drag and a random force:
+
+$$
+m\ddot x=-\nabla U(x)-\gamma\dot x+\sqrt{2\gamma T}\,\xi(t).
+$$
+
+The noise amplitude is fixed by the requirement that the
+stationary state be thermal: the fluctuation–dissipation
+relation. Changing the noise and the damping separately
+equilibrates the simulation at the wrong temperature. When
+inertia is negligible, drop $m\ddot x$ and rescale time. The
+overdamped equation is the one in the Fokker–Planck section,
+$dX=-\nabla U(X)\,dt+\sqrt{2T}\,dW$, with
+$p_\infty\propto e^{-U/T}$.
+
+Set $U=-\log p$. The drift becomes the score $\nabla\log p$, and
+
+$$
+dX=\nabla\log p(X)\,dt+\sqrt{2}\,dW
+$$
+
+has stationary density $p$. Euler–Maruyama on that equation is
+the unadjusted Langevin algorithm
+
+$$
+X_{n+1}=X_n+\nabla\log p(X_n)\,\Delta t+\sqrt{2\Delta t}\,\xi_n.
+$$
+
+Its stationary distribution differs from $p$ by a bias of order
+$\Delta t$. The Metropolis-adjusted Langevin algorithm proposes
+from that step and accepts with probability
+
+$$
+\alpha=\min\left(1,\ 
+\frac{p(y)\,q(x\mid y)}{p(x)\,q(y\mid x)}\right),
+$$
+
+where $q$ is the Gaussian proposal. Detailed balance then holds
+for any $\Delta t$. Munshi quotes target acceptance rates of
+about $57\%$ for this algorithm, $23\%$ for random-walk
+Metropolis, and $65\%$ for Hamiltonian Monte Carlo. Adding
+momentum gives underdamped Langevin, whose adjusted
+discretisation is Hamiltonian Monte Carlo. Replacing the
+gradient by a minibatch estimate gives stochastic-gradient
+Langevin dynamics.
+
+For a barrier $\Delta U$ large compared with $T$, the escape
+rate from a well is Kramers' formula as written in the notes,
+
+$$
+k=\frac{\sqrt{|U''(x_b)|\,U''(x_w)}}{2\pi\gamma}\,e^{-\Delta U/T},
+$$
+
+with curvatures at the barrier top $x_b$ and the well bottom
+$x_w$. The demonstration uses the double well
+$U=\tfrac14(x^2-1)^2$, whose barrier is $\Delta U=\tfrac14$ at
+the origin.
+
+## Feynman–Kac {#sec-feynman-kac}
+
+[Munshi, Feynman–Kac](https://dipakmunshi87.github.io/ML_Stat_Notes/sde/feynmankac.html)
+runs the bridge the other way. The backward equation
+
+$$
+\frac{\partial u}{\partial t}
+=\frac{\sigma^2}{2}\frac{\partial^2 u}{\partial x^2}-V(x)\,u,
+\qquad u(x,0)=f(x),
+$$
+
+has the solution
+
+$$
+u(x,T)=\mathbb E_x\left[
+f(X_T)\exp\left(-\int_0^T V(X_s)\,ds\right)
+\right],
+$$
+
+an average over Brownian paths started at $x$. The proof he
+sketches applies Itô's lemma to
+$u(X_t,T-t)\exp(-\int_0^t V)$. The drift cancels because $u$
+solves the PDE, so the process is a martingale, and the
+expectation is constant from $t=0$ to $t=T$.
+
+With $\sigma=1$ and $f=1$ this is the imaginary-time Schrödinger
+equation for $\hat H=-\tfrac12\partial_x^2+V$. Expanding in
+eigenstates,
+
+$$
+Z(T)=\mathbb E_x\big[e^{-\int_0^T V}\big]
+=\sum_n c_n\psi_n(x)\,e^{-E_n T},
+$$
+
+and as $T\to\infty$ only the ground state remains, with
+$E_0=-\frac{d}{dT}\log Z(T)$. The weighted endpoints are
+proportional to $\psi_0$, since one propagator appears. For the
+harmonic oscillator $V=\tfrac12 x^2$ with $\hbar=m=\omega=1$,
+the exact values are $E_0=\tfrac12$ and
+$\psi_0\propto e^{-x^2/2}$. Munshi's page reports a fit of
+$0.503$ against $0.5$, obtained from the weighted walks alone.
+Branching of the walks is diffusion Monte Carlo. The weight has
+to stay positive: an antisymmetric wavefunction changes sign,
+and the variance then grows exponentially with system size.
+
+## Where the equation is used {#sec-sde-uses}
+
+[Munshi, applications](https://dipakmunshi87.github.io/ML_Stat_Notes/sde/applications.html#s1)
+lists six places the same equation appears in physics.
+
+Thermal and electrical noise, including Brownian motion,
+Johnson–Nyquist noise and thermal noise in a mirror suspension,
+are Ornstein–Uhlenbeck or free diffusion, with the amplitude
+fixed by fluctuation–dissipation. Two-body relaxation in a star
+cluster is a Fokker–Planck problem in energy and angular
+momentum; Coulomb collisions in a plasma use the same drift and
+diffusion coefficients. Quasar optical light curves are
+described there as a damped random walk, an
+Ornstein–Uhlenbeck process, whose timescale correlates with
+black-hole mass. The chemical Langevin equation is the
+large-copy-number limit of a master equation, with noise
+amplitude $\sqrt{\mathrm{rate}}$; the noise is multiplicative,
+so the Itô–Stratonovich choice changes the result. Demographic
+stochasticity is written $dN=rN\,dt+\sigma\sqrt{N}\,dW$, and
+environmental noise as $\sigma N\,dW$; Munshi states that the
+extinction behaviour of the two differs. In finance the
+equation is geometric Brownian motion, Black–Scholes is a
+backward Kolmogorov equation, and the option price is a
+Feynman–Kac expectation. That field uses the Itô integral.
+
+The same pages then give one name for the equation in each
+field:
+
+| Field | Name used there |
+| --- | --- |
+| statistical physics | Langevin equation |
+| kinetic theory | Fokker–Planck / Kramers equation |
+| quantum many-body | diffusion Monte Carlo |
+| chemistry | chemical Langevin equation |
+| astrophysics | damped random walk |
+| finance | geometric Brownian motion |
+| Bayesian computation | Langevin Monte Carlo, Hamiltonian Monte Carlo |
+| generative modelling | score-based diffusion |
+
+On the learning half of the same page, data $X_0\sim p_{\mathrm{data}}$
+are destroyed by a forward equation
+$dX=f(X,t)\,dt+g(t)\,dW$ until $X_T$ is nearly standard normal.
+Anderson's theorem (1982), which Munshi says should be cited as
+such, states that the process run backwards is again an SDE,
+with an extra drift $-g^2(t)\nabla_x\log p_t(X)$. The unknown is
+that score, the same drift as the Langevin sampler above. A
+diffusion model learns the score and integrates the reverse
+equation from noise. If the drift and diffusion are unknown
+functions, Munshi writes them as networks,
+$dX=f_\theta(X,t)\,dt+g_\theta(X,t)\,dW$. Gradients through the
+solver either store every step or use the stochastic adjoint of
+Li et al. (2020), which keeps memory constant and regenerates
+the same Brownian path.
