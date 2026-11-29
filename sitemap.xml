@@ -1,23 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://bastienchassagnol.github.io/Advanced-maths-playgroud/statistics/probability.html</loc>
-    <lastmod>2026-11-29T16:19:34.118Z</lastmod>
-  </url>
-  <url>
-    <loc>https://bastienchassagnol.github.io/Advanced-maths-playgroud/linear-algebra/matrix-decompositions.html</loc>
-    <lastmod>2026-11-29T16:19:34.118Z</lastmod>
-  </url>
-  <url>
-    <loc>https://bastienchassagnol.github.io/Advanced-maths-playgroud/index.html</loc>
-    <lastmod>2026-11-29T16:19:34.118Z</lastmod>
-  </url>
-  <url>
-    <loc>https://bastienchassagnol.github.io/Advanced-maths-playgroud/dynamics/differential-equations.html</loc>
-    <lastmod>2026-11-29T16:19:33.997Z</lastmod>
+    <loc>https://bastienchassagnol.github.io/Advanced-maths-playgroud/statistics/dynamic-modelling.html</loc>
+    <lastmod>2026-11-29T17:34:27.332Z</lastmod>
   </url>
   <url>
     <loc>https://bastienchassagnol.github.io/Advanced-maths-playgroud/analysis/calculus-and-complex.html</loc>
-    <lastmod>2026-11-29T16:19:33.997Z</lastmod>
+    <lastmod>2026-11-29T17:34:27.192Z</lastmod>
+  </url>
+  <url>
+    <loc>https://bastienchassagnol.github.io/Advanced-maths-playgroud/dynamics/differential-equations.html</loc>
+    <lastmod>2026-11-29T17:34:27.192Z</lastmod>
+  </url>
+  <url>
+    <loc>https://bastienchassagnol.github.io/Advanced-maths-playgroud/index.html</loc>
+    <lastmod>2026-11-29T17:34:27.332Z</lastmod>
+  </url>
+  <url>
+    <loc>https://bastienchassagnol.github.io/Advanced-maths-playgroud/linear-algebra/matrix-decompositions.html</loc>
+    <lastmod>2026-11-29T17:34:27.332Z</lastmod>
+  </url>
+  <url>
+    <loc>https://bastienchassagnol.github.io/Advanced-maths-playgroud/statistics/probability.html</loc>
+    <lastmod>2026-11-29T17:34:27.333Z</lastmod>
   </url>
 </urlset>

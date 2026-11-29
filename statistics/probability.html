@@ -146,11 +146,11 @@ window.Quarto = {
 
 <meta property="og:title" content="Statistics and probability – Advanced maths playground">
 <meta property="og:description" content="Random variables, conditioning, and limit theorems">
-<meta property="og:image" content="https://bastienchassagnol.github.io/Advanced-maths-playgroud/figures/instagram/eeanimation-DdOnxmeDdZK/01.jpg">
+<meta property="og:image" content="https://bastienchassagnol.github.io/Advanced-maths-playgroud/figures/instagram/eulerism_-DgPvQk3CK2k/01.jpg">
 <meta property="og:site_name" content="Advanced maths playground">
-<meta property="og:image:alt" content="Types of Markov chain (not mutually exclusive).">
-<meta property="og:image:height" content="1254">
-<meta property="og:image:width" content="1254">
+<meta property="og:image:alt" content="Title slide stating the AM-GM inequality and E of X at least exp of E of ln X.">
+<meta property="og:image:height" content="1292">
+<meta property="og:image:width" content="1080">
 </head>
 
 <body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -188,6 +188,10 @@ window.Quarto = {
   <li class="nav-item">
     <a class="nav-link" href="../statistics/probability.html"> 
 <span class="menu-text">Statistics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../statistics/dynamic-modelling.html"> 
+<span class="menu-text">Dynamic modelling</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -234,13 +238,19 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../analysis/calculus-and-complex.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Analysis</span></a>
+ <span class="menu-text">Complex Analysis, calculus, and differential analysis</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../statistics/probability.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">Statistics and probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../statistics/dynamic-modelling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dynamic modelling</span></a>
   </div>
 </li>
       </ul>
@@ -256,9 +266,11 @@ window.Quarto = {
    
   <ul>
   <li><a href="#sec-prob" id="toc-sec-prob" class="nav-link active" data-scroll-target="#sec-prob"><span class="header-section-number">1</span> Probability, as a machine</a></li>
-  <li><a href="#sec-limits" id="toc-sec-limits" class="nav-link" data-scroll-target="#sec-limits"><span class="header-section-number">2</span> The usual limit theorems</a></li>
-  <li><a href="#sec-stats" id="toc-sec-stats" class="nav-link" data-scroll-target="#sec-stats"><span class="header-section-number">3</span> Statistics, as inverse probability</a></li>
-  <li><a href="#sec-dynamic" id="toc-sec-dynamic" class="nav-link" data-scroll-target="#sec-dynamic"><span class="header-section-number">4</span> Dynamic modelling</a></li>
+  <li><a href="#sec-means" id="toc-sec-means" class="nav-link" data-scroll-target="#sec-means"><span class="header-section-number">2</span> Means</a></li>
+  <li><a href="#sec-stats" id="toc-sec-stats" class="nav-link" data-scroll-target="#sec-stats"><span class="header-section-number">3</span> Statistics, as inverse probability</a>
+  <ul class="collapse">
+  <li><a href="#sec-limits" id="toc-sec-limits" class="nav-link" data-scroll-target="#sec-limits"><span class="header-section-number">3.1</span> The usual limit theorems</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/bastienchassagnol/Advanced-maths-playgroud/edit/main/statistics/probability.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/bastienchassagnol/Advanced-maths-playgroud/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/bastienchassagnol/Advanced-maths-playgroud/blob/main/statistics/probability.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
@@ -298,15 +310,61 @@ window.Quarto = {
 </ul>
 <p>Bayes’ theorem is that last idea written for a parameter and a likelihood.</p>
 </section>
-<section id="sec-limits" class="level2" data-number="2">
-<h2 data-number="2" class="anchored" data-anchor-id="sec-limits"><span class="header-section-number">2</span> The usual limit theorems</h2>
-<p>Three statements do most of the daily work.</p>
-<ol type="1">
-<li><strong>Law of large numbers.</strong> Sample means converge (in probability, or almost surely) to <span class="math inline">\(\mathbb E[X]\)</span> when the mean exists.</li>
-<li><strong>Central limit theorem.</strong> Fluctuations of the mean, after <span class="math inline">\(\sqrt n\)</span> scaling, become Gaussian under a second-moment hypothesis.</li>
-<li><strong>Concentration.</strong> Tail bounds (Hoeffding, Bernstein, …) when you need finite-<span class="math inline">\(n\)</span> control, not only an asymptotic shape.</li>
-</ol>
-<p>These are analysis theorems about measures. The <a href="../analysis/calculus-and-complex.html">analysis page</a> is where characteristic functions and inversion live.</p>
+<section id="sec-means" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="sec-means"><span class="header-section-number">2</span> Means</h2>
+<p>The expectation above is an integral. For numbers <span class="math inline">\(x_1,\ldots,x_n\)</span> the matching estimator is the arithmetic mean</p>
+<p><span class="math display">\[
+A_n = \frac{x_1+\cdots+x_n}{n}.
+\]</span></p>
+<p>When every <span class="math inline">\(x_i&gt;0\)</span>, the geometric mean estimates <span class="math inline">\(\exp(\mathbb E[\ln X])\)</span>:</p>
+<p><span class="math display">\[
+G_n = (x_1 \cdots x_n)^{1/n}.
+\]</span></p>
+<p>The arithmetic mean is never smaller than the geometric mean. Equality holds only when the numbers are equal. Give each number a weight <span class="math inline">\(p_i\ge 0\)</span> with <span class="math inline">\(\sum_i p_i = 1\)</span> and the same comparison is Jensen’s inequality for the concave logarithm,</p>
+<p><span class="math display">\[
+\mathbb E[X] \ge \exp(\mathbb E[\ln X]),
+\]</span></p>
+<p>with equality when <span class="math inline">\(X\)</span> is almost surely constant. Write <span class="math inline">\(A = \mathbb E[X]\)</span> and <span class="math inline">\(G = \exp(\mathbb E[\ln X])\)</span>. The gap <span class="math inline">\(\ln(A/G)\)</span> is about <span class="math inline">\(\tfrac12 \mathrm{CV}^2\)</span> when the coefficient of variation is small. For the log-normal drawing on the third still, <span class="math inline">\(X = e^{\mu + \sigma Z}\)</span> with <span class="math inline">\(Z\)</span> standard normal, the ratios are exact: <span class="math inline">\(A/G = e^{\sigma^2/2}\)</span>.</p>
+<p>A fair coin separates the two means. Heads multiplies wealth by <span class="math inline">\(1.5\)</span>, tails by <span class="math inline">\(0.6\)</span>. One round then has arithmetic factor <span class="math inline">\(A = 1.05\)</span> and geometric factor <span class="math inline">\(G = \sqrt{1.5 \times 0.6} \approx 0.9487\)</span>. After <span class="math inline">\(n\)</span> independent rounds, expected wealth is <span class="math inline">\(A^n\)</span>. The typical path is the one the law of large numbers describes through <span class="math inline">\(\frac1n\sum \ln X_k\)</span>, so it grows like <span class="math inline">\(G^n\)</span>. At <span class="math inline">\(n = 100\)</span> the still gives expected wealth <span class="math inline">\(131.5\)</span> and typical wealth <span class="math inline">\(0.00515\)</span>. The chance of finishing above the start is <span class="math inline">\(13.6\%\)</span>. The arithmetic mean describes the crowd. The geometric mean describes one player, and on this bet that player is usually poorer.</p>
+<p>Four stills from <a href="https://www.instagram.com/p/DgPvQk3CK2k/">Eulerism, 27 November 2026</a>. The caption asks how an investment can have a positive expected return while most paths lose money.</p>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/instagram/eulerism_-DgPvQk3CK2k/01.jpg" class="lightbox" data-gallery="DgPvQk3CK2k" title="AM–GM for positive numbers, and Jensen’s form E[X] at least exp(E[ln X])."><img src="../figures/instagram/eulerism_-DgPvQk3CK2k/01.jpg" class="img-fluid figure-img" alt="Title slide stating the AM-GM inequality and E of X at least exp of E of ln X."></a></p>
+<figcaption>AM–GM for positive numbers, and Jensen’s form E[X] at least exp(E[ln X]).</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/instagram/eulerism_-DgPvQk3CK2k/02.jpg" class="lightbox" data-gallery="DgPvQk3CK2k" title="Arithmetic mean, geometric mean, and the weighted AM–GM inequality."><img src="../figures/instagram/eulerism_-DgPvQk3CK2k/02.jpg" class="img-fluid figure-img" alt="Weighted AM-GM with a one-line proof from the concavity of the logarithm."></a></p>
+<figcaption>Arithmetic mean, geometric mean, and the weighted AM–GM inequality.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/instagram/eulerism_-DgPvQk3CK2k/03.jpg" class="lightbox" data-gallery="DgPvQk3CK2k" title="Arithmetic, geometric and harmonic means, and the Jensen gap in terms of the coefficient of variation."><img src="../figures/instagram/eulerism_-DgPvQk3CK2k/03.jpg" class="img-fluid figure-img" alt="Sandwich H less than or equal to G less than or equal to A, with a table over the spread of ln X."></a></p>
+<figcaption>Arithmetic, geometric and harmonic means, and the Jensen gap in terms of the coefficient of variation.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/instagram/eulerism_-DgPvQk3CK2k/04.jpg" class="lightbox" data-gallery="DgPvQk3CK2k" title="A fair coin multiplies wealth by 1.5 or by 0.6. Expected wealth grows; typical wealth falls."><img src="../figures/instagram/eulerism_-DgPvQk3CK2k/04.jpg" class="img-fluid figure-img" alt="After 100 rounds, expected wealth 131.5 and typical wealth 0.00515."></a></p>
+<figcaption>A fair coin multiplies wealth by 1.5 or by 0.6. Expected wealth grows; typical wealth falls.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="sec-stats" class="level2" data-number="3">
 <h2 data-number="3" class="anchored" data-anchor-id="sec-stats"><span class="header-section-number">3</span> Statistics, as inverse probability</h2>
@@ -338,99 +396,20 @@ window.Quarto = {
 </tbody>
 </table>
 <p>Linear models later reuse <a href="../linear-algebra/matrix-decompositions.html">matrix decompositions</a> (QR for least squares, SVD for PCA, Cholesky for covariances).</p>
-</section>
-<section id="sec-dynamic" class="level2" data-number="4">
-<h2 data-number="4" class="anchored" data-anchor-id="sec-dynamic"><span class="header-section-number">4</span> Dynamic modelling</h2>
-<p>Markov chains are the simplest dynamics with noise: the next state depends on the present, not on the path that got you there. They are classified by time (discrete or continuous), by the size of the state space, by transition structure (absorbing, irreducible, ergodic), and by whether the state is observed. The types overlap: a discrete-time chain can also be finite and absorbing. Hidden Markov models keep the chain latent and emit observations.</p>
-<p>Carousel from <a href="https://www.instagram.com/eeanimation/"><span class="citation" data-cites="eeanimation">@eeanimation</span></a>, <a href="https://www.instagram.com/p/DdOnxmeDdZK/">13 September 2026</a>.</p>
-<div class="quarto-layout-panel" data-layout-ncol="2">
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../figures/instagram/eeanimation-DdOnxmeDdZK/01.jpg" class="lightbox" data-gallery="DdOnxmeDdZK" title="Types of Markov chain (not mutually exclusive)."><img src="../figures/instagram/eeanimation-DdOnxmeDdZK/01.jpg" class="img-fluid figure-img" alt="Types of Markov chain (not mutually exclusive)."></a></p>
-<figcaption>Types of Markov chain (not mutually exclusive).</figcaption>
-</figure>
-</div>
-</div>
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../figures/instagram/eeanimation-DdOnxmeDdZK/02.jpg" class="lightbox" data-gallery="DdOnxmeDdZK" title="Discrete time."><img src="../figures/instagram/eeanimation-DdOnxmeDdZK/02.jpg" class="img-fluid figure-img" alt="Discrete time."></a></p>
-<figcaption>Discrete time.</figcaption>
-</figure>
-</div>
-</div>
-</div>
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../figures/instagram/eeanimation-DdOnxmeDdZK/03.jpg" class="lightbox" data-gallery="DdOnxmeDdZK" title="Continuous time."><img src="../figures/instagram/eeanimation-DdOnxmeDdZK/03.jpg" class="img-fluid figure-img" alt="Continuous time."></a></p>
-<figcaption>Continuous time.</figcaption>
-</figure>
-</div>
-</div>
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../figures/instagram/eeanimation-DdOnxmeDdZK/04.jpg" class="lightbox" data-gallery="DdOnxmeDdZK" title="Finite state space."><img src="../figures/instagram/eeanimation-DdOnxmeDdZK/04.jpg" class="img-fluid figure-img" alt="Finite state space."></a></p>
-<figcaption>Finite state space.</figcaption>
-</figure>
-</div>
-</div>
-</div>
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../figures/instagram/eeanimation-DdOnxmeDdZK/05.jpg" class="lightbox" data-gallery="DdOnxmeDdZK" title="Countable state space."><img src="../figures/instagram/eeanimation-DdOnxmeDdZK/05.jpg" class="img-fluid figure-img" alt="Countable state space."></a></p>
-<figcaption>Countable state space.</figcaption>
-</figure>
-</div>
-</div>
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../figures/instagram/eeanimation-DdOnxmeDdZK/06.jpg" class="lightbox" data-gallery="DdOnxmeDdZK" title="Absorbing chains."><img src="../figures/instagram/eeanimation-DdOnxmeDdZK/06.jpg" class="img-fluid figure-img" alt="Absorbing chains."></a></p>
-<figcaption>Absorbing chains.</figcaption>
-</figure>
-</div>
-</div>
-</div>
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../figures/instagram/eeanimation-DdOnxmeDdZK/07.jpg" class="lightbox" data-gallery="DdOnxmeDdZK" title="Irreducible chains."><img src="../figures/instagram/eeanimation-DdOnxmeDdZK/07.jpg" class="img-fluid figure-img" alt="Irreducible chains."></a></p>
-<figcaption>Irreducible chains.</figcaption>
-</figure>
-</div>
-</div>
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../figures/instagram/eeanimation-DdOnxmeDdZK/08.jpg" class="lightbox" data-gallery="DdOnxmeDdZK" title="Ergodic chains."><img src="../figures/instagram/eeanimation-DdOnxmeDdZK/08.jpg" class="img-fluid figure-img" alt="Ergodic chains."></a></p>
-<figcaption>Ergodic chains.</figcaption>
-</figure>
-</div>
-</div>
-</div>
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../figures/instagram/eeanimation-DdOnxmeDdZK/09.jpg" class="lightbox" data-gallery="DdOnxmeDdZK" title="Hidden Markov models."><img src="../figures/instagram/eeanimation-DdOnxmeDdZK/09.jpg" class="img-fluid figure-img" alt="Hidden Markov models."></a></p>
-<figcaption>Hidden Markov models.</figcaption>
-</figure>
-</div>
-</div>
-</div>
-</div>
+<section id="sec-limits" class="level3" data-number="3.1">
+<h3 data-number="3.1" class="anchored" data-anchor-id="sec-limits"><span class="header-section-number">3.1</span> The usual limit theorems</h3>
+<p>Three statements do most of the daily work.</p>
+<ol type="1">
+<li><strong>Law of large numbers.</strong> Sample means converge (in probability, or almost surely) to <span class="math inline">\(\mathbb E[X]\)</span> when the mean exists.</li>
+<li><strong>Central limit theorem.</strong> Fluctuations of the mean, after <span class="math inline">\(\sqrt n\)</span> scaling, become Gaussian under a second-moment hypothesis.</li>
+<li><strong>Concentration.</strong> Tail bounds (Hoeffding, Bernstein, …) when you need finite-<span class="math inline">\(n\)</span> control, not only an asymptotic shape.</li>
+</ol>
+<p>These are analysis theorems about measures. The <a href="../analysis/calculus-and-complex.html">analysis page</a> is where characteristic functions and inversion live. Markov chains are on the <a href="../statistics/dynamic-modelling.html">dynamic modelling</a> page.</p>
 
 
 <!-- -->
 
+</section>
 </section>
 
 <div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-reuse"><h2 class="anchored quarto-appendix-heading">Reuse</h2><div class="quarto-appendix-contents"><div>GPL-3.0</div></div></section><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><div class="code-copy-outer-scaffold"><pre class="sourceCode quarto-appendix-bibtex code-with-copy"><code class="sourceCode bibtex">@online{untitled,
@@ -1001,52 +980,89 @@ window.Quarto = {
 <span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>Bayes' theorem is that last idea written for a parameter and a</span>
 <span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>likelihood.</span>
 <span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="fu">## The usual limit theorems {#sec-limits}</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="fu">## Means {#sec-means}</span></span>
 <span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>Three statements do most of the daily work.</span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Law of large numbers.** Sample means converge (in probability,</span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>   or almost surely) to $\mathbb E<span class="co">[</span><span class="ot">X</span><span class="co">]</span>$ when the mean exists.</span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Central limit theorem.** Fluctuations of the mean, after</span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>   $\sqrt n$ scaling, become Gaussian under a second-moment</span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>   hypothesis.</span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Concentration.** Tail bounds (Hoeffding, Bernstein, …) when</span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>   you need finite-$n$ control, not only an asymptotic shape.</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>The expectation above is an integral. For numbers</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>$x_1,\ldots,x_n$ the matching estimator is the arithmetic mean</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>A_n = \frac{x_1+\cdots+x_n}{n}.</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>When every $x_i&gt;0$, the geometric mean estimates</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>$\exp(\mathbb E<span class="co">[</span><span class="ot">\ln X</span><span class="co">]</span>)$:</span>
 <span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>These are analysis theorems about measures. The</span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">analysis page</span><span class="co">](../analysis/calculus-and-complex.qmd)</span> is where</span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>characteristic functions and inversion live.</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>G_n = (x_1 \cdots x_n)^{1/n}.</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a><span class="fu">## Statistics, as inverse probability {#sec-stats}</span></span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>A **model** is a family of laws $<span class="sc">\{</span>P_\theta<span class="sc">\}</span>$. Data $x$ is treated</span>
-<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>as a realisation of $X\sim P_\theta$. Standard jobs:</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>The arithmetic mean is never smaller than the geometric mean.</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>Equality holds only when the numbers are equal. Give each number a weight $p_i\ge 0$ with</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>$\sum_i p_i = 1$ and the same comparison is Jensen's inequality</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>for the concave logarithm,</span>
 <span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Job <span class="pp">|</span> Typical object <span class="pp">|</span></span>
-<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a><span class="pp">|-----|----------------|</span></span>
-<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Point estimate <span class="pp">|</span> MLE, method of moments, Bayes posterior mean <span class="pp">|</span></span>
-<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Interval <span class="pp">|</span> Confidence set or credible set <span class="pp">|</span></span>
-<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Test <span class="pp">|</span> $H_0$ versus $H_1$; $p$-value as a tail of a null <span class="pp">|</span></span>
-<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Prediction <span class="pp">|</span> A law for a new $X$, not only for $\theta$ <span class="pp">|</span></span>
-<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>Linear models later reuse</span>
-<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">matrix decompositions</span><span class="co">](../linear-algebra/matrix-decompositions.qmd)</span></span>
-<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>(QR for least squares, SVD for PCA, Cholesky for covariances).</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>\mathbb E<span class="co">[</span><span class="ot">X</span><span class="co">]</span> \ge \exp(\mathbb E<span class="co">[</span><span class="ot">\ln X</span><span class="co">]</span>),</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>with equality when $X$ is almost surely constant. Write</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>$A = \mathbb E<span class="co">[</span><span class="ot">X</span><span class="co">]</span>$ and $G = \exp(\mathbb E<span class="co">[</span><span class="ot">\ln X</span><span class="co">]</span>)$. The gap</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>$\ln(A/G)$ is about $\tfrac12 \mathrm{CV}^2$ when the coefficient</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>of variation is small. For the log-normal drawing on the third</span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>still, $X = e^{\mu + \sigma Z}$ with $Z$ standard normal, the</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>ratios are exact: $A/G = e^{\sigma^2/2}$.</span>
 <span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a><span class="fu">## Dynamic modelling {#sec-dynamic}</span></span>
-<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>Markov chains are the simplest dynamics with noise: the next state</span>
-<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>depends on the present, not on the path that got you there. They</span>
-<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>are classified by time (discrete or continuous), by the size of the</span>
-<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>state space, by transition structure (absorbing, irreducible,</span>
-<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>ergodic), and by whether the state is observed. The types overlap:</span>
-<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>a discrete-time chain can also be finite and absorbing. Hidden</span>
-<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>Markov models keep the chain latent and emit observations.</span>
-<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a>Carousel from <span class="co">[</span><span class="ot">@eeanimation</span><span class="co">](https://www.instagram.com/eeanimation/)</span>,</span>
-<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">13 September 2026</span><span class="co">](https://www.instagram.com/p/DdOnxmeDdZK/)</span>.</span>
-<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_includes/galleries/DdOnxmeDdZK.qmd &gt;}}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>A fair coin separates the two means. Heads multiplies wealth by</span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>$1.5$, tails by $0.6$. One round then has arithmetic factor</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>$A = 1.05$ and geometric factor</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>$G = \sqrt{1.5 \times 0.6} \approx 0.9487$. After $n$ independent</span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>rounds, expected wealth is $A^n$. The typical path is the one the</span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>law of large numbers describes through $\frac1n\sum \ln X_k$, so</span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>it grows like $G^n$. At $n = 100$ the still gives expected wealth</span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>$131.5$ and typical wealth $0.00515$. The chance of finishing</span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>above the start is $13.6\%$. The arithmetic mean describes the</span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>crowd. The geometric mean describes one player, and on this bet</span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a>that player is usually poorer.</span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a>Four stills from</span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Eulerism, 27 November 2026</span><span class="co">](https://www.instagram.com/p/DgPvQk3CK2k/)</span>.</span>
+<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a>The caption asks how an investment can have a positive expected</span>
+<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a>return while most paths lose money.</span>
+<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_includes/galleries/DgPvQk3CK2k.qmd &gt;}}</span>
+<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a><span class="fu">## Statistics, as inverse probability {#sec-stats}</span></span>
+<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a>A **model** is a family of laws $<span class="sc">\{</span>P_\theta<span class="sc">\}</span>$. Data $x$ is treated</span>
+<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a>as a realisation of $X\sim P_\theta$. Standard jobs:</span>
+<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Job <span class="pp">|</span> Typical object <span class="pp">|</span></span>
+<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a><span class="pp">|-----|----------------|</span></span>
+<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Point estimate <span class="pp">|</span> MLE, method of moments, Bayes posterior mean <span class="pp">|</span></span>
+<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Interval <span class="pp">|</span> Confidence set or credible set <span class="pp">|</span></span>
+<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Test <span class="pp">|</span> $H_0$ versus $H_1$; $p$-value as a tail of a null <span class="pp">|</span></span>
+<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Prediction <span class="pp">|</span> A law for a new $X$, not only for $\theta$ <span class="pp">|</span></span>
+<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a>Linear models later reuse</span>
+<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">matrix decompositions</span><span class="co">](../linear-algebra/matrix-decompositions.qmd)</span></span>
+<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a>(QR for least squares, SVD for PCA, Cholesky for covariances).</span>
+<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a><span class="fu">### The usual limit theorems {#sec-limits}</span></span>
+<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a>Three statements do most of the daily work.</span>
+<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Law of large numbers.** Sample means converge (in probability,</span>
+<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a>   or almost surely) to $\mathbb E<span class="co">[</span><span class="ot">X</span><span class="co">]</span>$ when the mean exists.</span>
+<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Central limit theorem.** Fluctuations of the mean, after</span>
+<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a>   $\sqrt n$ scaling, become Gaussian under a second-moment</span>
+<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a>   hypothesis.</span>
+<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Concentration.** Tail bounds (Hoeffding, Bernstein, …) when</span>
+<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a>   you need finite-$n$ control, not only an asymptotic shape.</span>
+<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a>These are analysis theorems about measures. The</span>
+<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">analysis page</span><span class="co">](../analysis/calculus-and-complex.qmd)</span> is where</span>
+<span id="cb1-114"><a href="#cb1-114" aria-hidden="true" tabindex="-1"></a>characteristic functions and inversion live. Markov chains are on</span>
+<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a>the <span class="co">[</span><span class="ot">dynamic modelling</span><span class="co">](dynamic-modelling.qmd)</span> page.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">

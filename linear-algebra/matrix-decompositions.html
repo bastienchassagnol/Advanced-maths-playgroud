@@ -145,7 +145,7 @@ window.Quarto = {
 </script>
 
 <meta property="og:title" content="Linear algebra – Advanced maths playground">
-<meta property="og:description" content="Vectors, products, inverses, and the spectrum">
+<meta property="og:description" content="Bases, linear maps, inverses, and the spectrum">
 <meta property="og:image" content="https://bastienchassagnol.github.io/Advanced-maths-playgroud/figures/instagram/eeanimation-Dc_K49eDQMh/01.jpg">
 <meta property="og:site_name" content="Advanced maths playground">
 <meta property="og:image:alt" content="What is a vector?">
@@ -188,6 +188,10 @@ window.Quarto = {
   <li class="nav-item">
     <a class="nav-link" href="../statistics/probability.html"> 
 <span class="menu-text">Statistics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../statistics/dynamic-modelling.html"> 
+<span class="menu-text">Dynamic modelling</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -234,13 +238,19 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../analysis/calculus-and-complex.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Analysis</span></a>
+ <span class="menu-text">Complex Analysis, calculus, and differential analysis</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../statistics/probability.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Statistics and probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../statistics/dynamic-modelling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dynamic modelling</span></a>
   </div>
 </li>
       </ul>
@@ -255,12 +265,14 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#sec-vectors" id="toc-sec-vectors" class="nav-link active" data-scroll-target="#sec-vectors"><span class="header-section-number">1</span> Introduction to vectors</a></li>
-  <li><a href="#sec-products" id="toc-sec-products" class="nav-link" data-scroll-target="#sec-products"><span class="header-section-number">2</span> Vector multiplications</a></li>
-  <li><a href="#sec-inverse" id="toc-sec-inverse" class="nav-link" data-scroll-target="#sec-inverse"><span class="header-section-number">3</span> Methods of matrix inversion</a></li>
-  <li><a href="#sec-oblique" id="toc-sec-oblique" class="nav-link" data-scroll-target="#sec-oblique"><span class="header-section-number">4</span> Free families that are not orthogonal</a></li>
-  <li><a href="#sec-eigen" id="toc-sec-eigen" class="nav-link" data-scroll-target="#sec-eigen"><span class="header-section-number">5</span> Eigenvalue algorithms</a></li>
-  <li><a href="#sec-table" id="toc-sec-table" class="nav-link" data-scroll-target="#sec-table"><span class="header-section-number">6</span> Factorisations by job</a></li>
+  <li><a href="#sec-notation" id="toc-sec-notation" class="nav-link active" data-scroll-target="#sec-notation"><span class="header-section-number">1</span> Notation</a></li>
+  <li><a href="#sec-vectors" id="toc-sec-vectors" class="nav-link" data-scroll-target="#sec-vectors"><span class="header-section-number">2</span> Vectors and products</a></li>
+  <li><a href="#sec-oblique" id="toc-sec-oblique" class="nav-link" data-scroll-target="#sec-oblique"><span class="header-section-number">3</span> Free families and a change of basis</a></li>
+  <li><a href="#sec-inverse" id="toc-sec-inverse" class="nav-link" data-scroll-target="#sec-inverse"><span class="header-section-number">4</span> Inversion and decompositions</a>
+  <ul class="collapse">
+  <li><a href="#sec-eigen" id="toc-sec-eigen" class="nav-link" data-scroll-target="#sec-eigen"><span class="header-section-number">4.1</span> Eigenvalues</a></li>
+  <li><a href="#sec-table" id="toc-sec-table" class="nav-link" data-scroll-target="#sec-table"><span class="header-section-number">4.2</span> Factorisations by job</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/bastienchassagnol/Advanced-maths-playgroud/edit/main/linear-algebra/matrix-decompositions.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/bastienchassagnol/Advanced-maths-playgroud/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/bastienchassagnol/Advanced-maths-playgroud/blob/main/linear-algebra/matrix-decompositions.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
@@ -270,7 +282,7 @@ window.Quarto = {
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../dynamics/differential-equations.html">Topics</a></li><li class="breadcrumb-item"><a href="../linear-algebra/matrix-decompositions.html">Linear algebra</a></li></ol></nav>
 <div class="quarto-title">
 <div class="quarto-title-block"><div><h1 class="title">Linear algebra</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
-<p class="subtitle lead">Vectors, products, inverses, and the spectrum</p>
+<p class="subtitle lead">Bases, linear maps, inverses, and the spectrum</p>
 </div>
 
 
@@ -287,11 +299,28 @@ window.Quarto = {
 </header>
 
 
-<p>A decomposition is a rewrite <span class="math inline">\(A = \cdots\)</span> that makes a computation, or a geometric fact, cheap. Before the factorisations, the objects being multiplied have to be named. The galleries below are from <a href="https://www.instagram.com/eeanimation/"><span class="citation" data-cites="eeanimation">@eeanimation</span></a>.</p>
-<section id="sec-vectors" class="level2" data-number="1">
-<h2 data-number="1" class="anchored" data-anchor-id="sec-vectors"><span class="header-section-number">1</span> Introduction to vectors</h2>
-<p>A vector is an element of a vector space: you can add two and scale one, and you stay in the space. Arrows in the plane are the first picture, not the definition. Functions, polynomials, and matrices can be vectors too.</p>
-<p>Ten-part series, <a href="https://www.instagram.com/p/Dc_K49eDQMh/">7 September 2026</a>.</p>
+<p>A decomposition is a rewrite <span class="math inline">\(A = \cdots\)</span> that makes a computation, or a geometric fact, cheap. The notation below is the one used on this page. Pictures come from <a href="https://www.instagram.com/eeanimation/">EE Animations</a> and <a href="https://www.instagram.com/crafted_note/">Crafted Note</a>.</p>
+<section id="sec-notation" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="sec-notation"><span class="header-section-number">1</span> Notation</h2>
+<p>A <strong>linear map</strong> <span class="math inline">\(T\colon V\to W\)</span> satisfies <span class="math inline">\(T(\alpha u+\beta v)=\alpha T(u)+\beta T(v)\)</span> for all vectors and scalars. <span class="math inline">\(V\)</span> is the <strong>domain</strong>, <span class="math inline">\(W\)</span> the <strong>codomain</strong>, and the <strong>image</strong> <span class="math inline">\(\operatorname{im} T=\{T(v):v\in V\}\)</span> is a subspace of <span class="math inline">\(W\)</span>. The <strong>kernel</strong> is <span class="math inline">\(\ker T=\{v\in V:T(v)=0\}\)</span>.</p>
+<p>A family is <strong>free</strong> when the only linear combination equal to zero has every coefficient zero. A <strong>basis</strong> is a free family that spans. Coordinates of a vector <span class="math inline">\(x\)</span> in a basis <span class="math inline">\(B=\{v_1,\ldots,v_n\}\)</span> are the column <span class="math inline">\([x]_B\)</span> with</p>
+<p><span class="math display">\[
+x = P_B[x]_B, \qquad P_B = [v_1\ \cdots\ v_n].
+\]</span></p>
+<p>Relative to a basis <span class="math inline">\(B\)</span> of the domain and a basis <span class="math inline">\(C\)</span> of the codomain, the matrix of <span class="math inline">\(T\)</span> is</p>
+<p><span class="math display">\[
+[T(x)]_C = [T]_{C\leftarrow B}\,[x]_B,
+\qquad
+[T]_{C\leftarrow B}
+  = \bigl[[T(v_1)]_C\ \cdots\ [T(v_n)]_C\bigr].
+\]</span></p>
+<p>In the standard basis the columns are simply <span class="math inline">\(T(e_i)\)</span>. The input dimension is the number of columns. The output dimension is the number of rows.</p>
+</section>
+<section id="sec-vectors" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="sec-vectors"><span class="header-section-number">2</span> Vectors and products</h2>
+<p>A vector is an element of a vector space: you can add two and scale one, and you stay in the space. Arrows in the plane are the first picture. Functions, polynomials, and matrices can be vectors too. There is no single product. The symbol decides the output: a scalar (dot), a perpendicular vector (cross), a matrix (outer), a bivector (wedge), or a multivector (geometric product).</p>
+<p>Scaling and the dot product are already on the vector stills (addition, scaling, and the inner-product sheet), so those two product stills are left out of the second gallery.</p>
+<p><a href="https://www.instagram.com/p/Dc_K49eDQMh/">EE Animations, 7 September 2026</a> and <a href="https://www.instagram.com/p/DdRMj3FjIGR/">14 September 2026</a>.</p>
 <div class="quarto-layout-panel" data-layout-ncol="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
@@ -384,11 +413,6 @@ window.Quarto = {
 </div>
 </div>
 </div>
-</section>
-<section id="sec-products" class="level2" data-number="2">
-<h2 data-number="2" class="anchored" data-anchor-id="sec-products"><span class="header-section-number">2</span> Vector multiplications</h2>
-<p>There is no single “times” for vectors. The symbol decides the output: a scalar (dot), a perpendicular vector (cross), a matrix (outer), a bivector (wedge), or a multivector (geometric product).</p>
-<p><a href="https://www.instagram.com/p/DdRMj3FjIGR/">14 September 2026</a>.</p>
 <div class="quarto-layout-panel" data-layout-ncol="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
@@ -396,24 +420,6 @@ window.Quarto = {
 <figure class="figure">
 <p><a href="../figures/instagram/eeanimation-DdRMj3FjIGR/01.jpg" class="lightbox" data-gallery="DdRMj3FjIGR" title="Nine vector products on one sheet."><img src="../figures/instagram/eeanimation-DdRMj3FjIGR/01.jpg" class="img-fluid figure-img" alt="Nine vector products on one sheet."></a></p>
 <figcaption>Nine vector products on one sheet.</figcaption>
-</figure>
-</div>
-</div>
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../figures/instagram/eeanimation-DdRMj3FjIGR/02.jpg" class="lightbox" data-gallery="DdRMj3FjIGR" title="Scalar multiplication."><img src="../figures/instagram/eeanimation-DdRMj3FjIGR/02.jpg" class="img-fluid figure-img" alt="Scalar multiplication."></a></p>
-<figcaption>Scalar multiplication.</figcaption>
-</figure>
-</div>
-</div>
-</div>
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../figures/instagram/eeanimation-DdRMj3FjIGR/03.jpg" class="lightbox" data-gallery="DdRMj3FjIGR" title="Dot product."><img src="../figures/instagram/eeanimation-DdRMj3FjIGR/03.jpg" class="img-fluid figure-img" alt="Dot product."></a></p>
-<figcaption>Dot product.</figcaption>
 </figure>
 </div>
 </div>
@@ -482,99 +488,16 @@ window.Quarto = {
 </div>
 </div>
 </section>
-<section id="sec-inverse" class="level2" data-number="3">
-<h2 data-number="3" class="anchored" data-anchor-id="sec-inverse"><span class="header-section-number">3</span> Methods of matrix inversion</h2>
-<p>There is no single best inverse. Gauss–Jordan is pedagogical; adjugate is for small symbolic work; LU, QR, Cholesky, and SVD are the numerical defaults. Forming <span class="math inline">\(A^{-1}\)</span> is often the wrong move: solve <span class="math inline">\(Ax=b\)</span> with a factorisation instead.</p>
-<p><a href="https://www.instagram.com/p/Dc3ckPsD-uA/">4 September 2026</a>.</p>
-<div class="quarto-layout-panel" data-layout-ncol="2">
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../figures/instagram/eeanimation-Dc3ckPsD-uA/01.jpg" class="lightbox" data-gallery="Dc3ckPsD-uA" title="Six routes to a matrix inverse, or to solving Ax=b."><img src="../figures/instagram/eeanimation-Dc3ckPsD-uA/01.jpg" class="img-fluid figure-img" alt="Six routes to a matrix inverse, or to solving Ax=b."></a></p>
-<figcaption>Six routes to a matrix inverse, or to solving Ax=b.</figcaption>
-</figure>
-</div>
-</div>
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../figures/instagram/eeanimation-Dc3ckPsD-uA/02.jpg" class="lightbox" data-gallery="Dc3ckPsD-uA" title="Gauss–Jordan."><img src="../figures/instagram/eeanimation-Dc3ckPsD-uA/02.jpg" class="img-fluid figure-img" alt="Gauss–Jordan."></a></p>
-<figcaption>Gauss–Jordan.</figcaption>
-</figure>
-</div>
-</div>
-</div>
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../figures/instagram/eeanimation-Dc3ckPsD-uA/03.jpg" class="lightbox" data-gallery="Dc3ckPsD-uA" title="Adjugate."><img src="../figures/instagram/eeanimation-Dc3ckPsD-uA/03.jpg" class="img-fluid figure-img" alt="Adjugate."></a></p>
-<figcaption>Adjugate.</figcaption>
-</figure>
-</div>
-</div>
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../figures/instagram/eeanimation-Dc3ckPsD-uA/04.jpg" class="lightbox" data-gallery="Dc3ckPsD-uA" title="LU."><img src="../figures/instagram/eeanimation-Dc3ckPsD-uA/04.jpg" class="img-fluid figure-img" alt="LU."></a></p>
-<figcaption>LU.</figcaption>
-</figure>
-</div>
-</div>
-</div>
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../figures/instagram/eeanimation-Dc3ckPsD-uA/05.jpg" class="lightbox" data-gallery="Dc3ckPsD-uA" title="QR."><img src="../figures/instagram/eeanimation-Dc3ckPsD-uA/05.jpg" class="img-fluid figure-img" alt="QR."></a></p>
-<figcaption>QR.</figcaption>
-</figure>
-</div>
-</div>
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../figures/instagram/eeanimation-Dc3ckPsD-uA/06.jpg" class="lightbox" data-gallery="Dc3ckPsD-uA" title="Cholesky."><img src="../figures/instagram/eeanimation-Dc3ckPsD-uA/06.jpg" class="img-fluid figure-img" alt="Cholesky."></a></p>
-<figcaption>Cholesky.</figcaption>
-</figure>
-</div>
-</div>
-</div>
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../figures/instagram/eeanimation-Dc3ckPsD-uA/07.jpg" class="lightbox" data-gallery="Dc3ckPsD-uA" title="SVD and the pseudoinverse."><img src="../figures/instagram/eeanimation-Dc3ckPsD-uA/07.jpg" class="img-fluid figure-img" alt="SVD and the pseudoinverse."></a></p>
-<figcaption>SVD and the pseudoinverse.</figcaption>
-</figure>
-</div>
-</div>
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../figures/instagram/eeanimation-Dc3ckPsD-uA/08.jpg" class="lightbox" data-gallery="Dc3ckPsD-uA" title="Why you often should not form A inverse."><img src="../figures/instagram/eeanimation-Dc3ckPsD-uA/08.jpg" class="img-fluid figure-img" alt="Why you often should not form A inverse."></a></p>
-<figcaption>Why you often should not form A inverse.</figcaption>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section id="sec-oblique" class="level2" data-number="4">
-<h2 data-number="4" class="anchored" data-anchor-id="sec-oblique"><span class="header-section-number">4</span> Free families that are not orthogonal</h2>
-<p>A family is <strong>free</strong> when it is linearly independent: the only linear combination that gives zero has every coefficient zero. Orthogonality is a stronger demand. Two vectors can meet at <span class="math inline">\(60^\circ\)</span> and still be a basis. Every point is then</p>
-<p><span class="math display">\[
-\mathbf r = u\,\mathbf a_1 + v\,\mathbf a_2,
-\]</span></p>
-<p>with unique coordinates <span class="math inline">\((u,v)\)</span>, even though <span class="math inline">\(\mathbf a_1\cdot\mathbf a_2 \neq 0\)</span>.</p>
-<p>What fails is Pythagoras on those coordinates. Lengths and angles need the Gram matrix <span class="math inline">\(g_{ij} = \mathbf a_i\cdot\mathbf a_j\)</span>. For a unit basis at angle <span class="math inline">\(\theta\)</span>,</p>
+<section id="sec-oblique" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="sec-oblique"><span class="header-section-number">3</span> Free families and a change of basis</h2>
+<p>Orthogonality is stronger than being free. Two vectors of norm <span class="math inline">\(1\)</span> can meet at <span class="math inline">\(60^\circ\)</span> and still be a basis, so every point is <span class="math inline">\(\mathbf r = u\,\mathbf a_1 + v\,\mathbf a_2\)</span> with unique coordinates <span class="math inline">\((u,v)\)</span>, even though <span class="math inline">\(\mathbf a_1\cdot\mathbf a_2\neq 0\)</span>.</p>
+<p>Lengths and angles then need the Gram matrix <span class="math inline">\(g_{ij}=\mathbf a_i\cdot\mathbf a_j\)</span>. For a unit basis at angle <span class="math inline">\(\theta\)</span>,</p>
 <p><span class="math display">\[
 \mathbf r\cdot\mathbf s = \mathbf u^\top g\mathbf v, \qquad
 ds^2 = du^2 + 2\cos\theta\,du\,dv + dv^2.
 \]</span></p>
-<p>The slides’ worked vector <span class="math inline">\(\mathbf r = 2\mathbf a_1 + \mathbf a_2\)</span> has squared length <span class="math inline">\(4 + 1 + 2\cdot 2\cdot 1\cdot\cos 60^\circ = 7\)</span>, not <span class="math inline">\(4+1\)</span>. The reciprocal basis, defined by <span class="math inline">\(\mathbf a^i\cdot\mathbf a_j = \delta^i_j\)</span>, is what reads the oblique components back off: <span class="math inline">\(u = \mathbf r\cdot\mathbf a^1\)</span>. Contravariant components are the expansion coefficients; covariant components are the dot products with the primal basis. They agree only when <span class="math inline">\(g = I\)</span>.</p>
-<p>Ten stills from <a href="https://www.instagram.com/p/Df7PttMBQlv/">EE Animations, 19 November 2026</a>. The caption: independent directions need not meet at <span class="math inline">\(90^\circ\)</span>; the geometry is the same once the basis is accounted for.</p>
+<p>The worked vector <span class="math inline">\(\mathbf r = 2\mathbf a_1 + \mathbf a_2\)</span> on those stills has squared length <span class="math inline">\(4+1+2\cdot 2\cdot 1\cdot\cos 60^\circ = 7\)</span>. The reciprocal basis, <span class="math inline">\(\mathbf a^i\cdot\mathbf a_j=\delta^i_j\)</span>, reads the oblique components back off. Contravariant components are the expansion coefficients. Covariant components are the dot products with the primal basis. They agree when <span class="math inline">\(g=I\)</span>.</p>
+<p><a href="https://www.instagram.com/p/Df7PttMBQlv/">EE Animations, 19 November 2026</a>.</p>
 <div class="quarto-layout-panel" data-layout-ncol="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
@@ -667,11 +590,247 @@ ds^2 = du^2 + 2\cos\theta\,du\,dv + dv^2.
 </div>
 </div>
 </div>
+<p>The same distinction is a change of basis. Take <span class="math inline">\(v=(1,1)\)</span>. In the standard basis the coordinates are <span class="math inline">\((1,1)\)</span>. In the orthonormal basis rotated by <span class="math inline">\(45^\circ\)</span>,</p>
+<p><span class="math display">\[
+u_1=\Bigl(\frac{\sqrt2}{2},\frac{\sqrt2}{2}\Bigr),\qquad
+u_2=\Bigl(-\frac{\sqrt2}{2},\frac{\sqrt2}{2}\Bigr),
+\]</span></p>
+<p>the same arrow lies on <span class="math inline">\(u_1\)</span>, with coordinates <span class="math inline">\((\sqrt2,\,0)\)</span>. Here <span class="math inline">\(P=[u_1\ u_2]\)</span> is orthogonal, so <span class="math inline">\([v]_B=P^{\mathsf T}v\)</span>.</p>
+<div id="fig-basis-on" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The vector (1,1) in the standard basis, and the same vector along the first axis of a 45 degree orthonormal basis.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-basis-on-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../figures/linear-algebra/basis-orthogonal.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-29" title="Figure&nbsp;1: One vector in the standard basis and in a rotated orthonormal basis."><img src="../figures/linear-algebra/basis-orthogonal.svg" class="img-fluid figure-img" alt="The vector (1,1) in the standard basis, and the same vector along the first axis of a 45 degree orthonormal basis."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-basis-on-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: One vector in the standard basis and in a rotated orthonormal basis.
+</figcaption>
+</figure>
+</div>
+<p>Replace that pair by the unit vectors at <span class="math inline">\(60^\circ\)</span>, <span class="math inline">\(a_1=(1,0)\)</span> and <span class="math inline">\(a_2=\bigl(\tfrac12,\tfrac{\sqrt3}{2}\bigr)\)</span>, and take <span class="math inline">\(v=a_1+a_2\)</span>. The coordinates are <span class="math inline">\((1,1)\)</span> in this basis and <span class="math inline">\(\bigl(\tfrac32,\tfrac{\sqrt3}{2}\bigr)\)</span> in the standard basis. <span class="math inline">\(P=[a_1\ a_2]\)</span> has <span class="math inline">\(P^{-1}\neq P^{\mathsf T}\)</span>, which is why the Gram matrix is not <span class="math inline">\(I\)</span>.</p>
+<div id="fig-basis-ob" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Unit vectors at 60 degrees, the vector a1 plus a2, and the Gram matrix with off-diagonal 1/2.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-basis-ob-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../figures/linear-algebra/basis-oblique.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-30" title="Figure&nbsp;2: The same construction with two unit vectors at 60 degrees."><img src="../figures/linear-algebra/basis-oblique.svg" class="img-fluid figure-img" alt="Unit vectors at 60 degrees, the vector a1 plus a2, and the Gram matrix with off-diagonal 1/2."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-basis-ob-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: The same construction with two unit vectors at 60 degrees.
+</figcaption>
+</figure>
+</div>
+<p>A linear map is determined by where the basis goes. On the standard basis the four maps below are scaling by <span class="math inline">\((2,\tfrac12)\)</span>, rotation by <span class="math inline">\(90^\circ\)</span>, shear with <span class="math inline">\(k=1\)</span>, and reflection in the <span class="math inline">\(x\)</span>-axis. A translation is the map the notes mark as not linear: it fails <span class="math inline">\(T(0)=0\)</span>.</p>
+<div id="fig-maps" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Four linear images of the unit square: scaled, rotated, sheared, and reflected.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-maps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../figures/linear-algebra/geometric-maps.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-31" title="Figure&nbsp;3: Scaling, rotation by 90 degrees, shear, and reflection of the unit square."><img src="../figures/linear-algebra/geometric-maps.svg" class="img-fluid figure-img" alt="Four linear images of the unit square: scaled, rotated, sheared, and reflected."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-maps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Scaling, rotation by 90 degrees, shear, and reflection of the unit square.
+</figcaption>
+</figure>
+</div>
+<p>For <span class="math inline">\(T(x,y)=(2x-y,\,3x+4y)\)</span> the columns are those images:</p>
+<p><span class="math display">\[
+T(e_1)=(2,3),\qquad T(e_2)=(-1,4),\qquad
+A=\begin{bmatrix}2&amp;-1\\3&amp;4\end{bmatrix}.
+\]</span></p>
+<div id="fig-columns" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The matrix with columns (2,3) and (-1,4), each drawn as an arrow.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-columns-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../figures/linear-algebra/coloured-matrix.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-32" title="Figure&nbsp;4: Blue and orange columns of a matrix, drawn as the images of e1 and e2."><img src="../figures/linear-algebra/coloured-matrix.svg" class="img-fluid figure-img" alt="The matrix with columns (2,3) and (-1,4), each drawn as an arrow."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-columns-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Blue and orange columns of a matrix, drawn as the images of e1 and e2.
+</figcaption>
+</figure>
+</div>
+<p>Composition multiplies in that order. If <span class="math inline">\(S\)</span> has matrix <span class="math inline">\(B\)</span> and <span class="math inline">\(T\)</span> has matrix <span class="math inline">\(A\)</span>, the matrix of <span class="math inline">\(S\circ T\)</span> is <span class="math inline">\(BA\)</span>: the right-hand map acts first. <span class="math inline">\(AB\)</span> and <span class="math inline">\(BA\)</span> differ in general.</p>
+<div id="def-rank" class="definition theorem">
+<p><span class="theorem-title"><strong>Definition 1 (Rank and nullity)</strong></span> The <strong>rank</strong> of <span class="math inline">\(T\)</span> is <span class="math inline">\(\dim\operatorname{im} T\)</span>. The <strong>nullity</strong> is <span class="math inline">\(\dim\ker T\)</span>.</p>
+</div>
+<div id="thm-rank-nullity" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 1 (Rank-nullity)</strong></span> If <span class="math inline">\(V\)</span> is finite-dimensional, <span class="math inline">\(\dim V = \operatorname{rank}(T)+\operatorname{nullity}(T)\)</span>. For an <span class="math inline">\(m\times n\)</span> matrix, <span class="math inline">\(n=\operatorname{rank}(A)+\operatorname{nullity}(A)\)</span>.</p>
+</div>
+<p>The <span class="math inline">\(2\times 3\)</span> map on the still,</p>
+<p><span class="math display">\[
+A=\begin{bmatrix}1&amp;2&amp;0\\0&amp;1&amp;1\end{bmatrix},
+\]</span></p>
+<p>has rank <span class="math inline">\(2\)</span> and nullity <span class="math inline">\(1\)</span>. It is onto <span class="math inline">\(\mathbb R^2\)</span> and not one-to-one. The kernel is a line. The image is the whole plane. A square map is invertible precisely when it is one-to-one, equivalently onto, equivalently <span class="math inline">\(\operatorname{rank} A=n\)</span>, equivalently <span class="math inline">\(\det A\neq 0\)</span>.</p>
+<div id="fig-rank" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A line in R^3 mapped to the origin, and a complementary plane mapped onto R^2.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rank-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../figures/linear-algebra/rank-nullity.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-33" title="Figure&nbsp;5: The domain R^3, a kernel line, and the image plane R^2."><img src="../figures/linear-algebra/rank-nullity.svg" class="img-fluid figure-img" alt="A line in R^3 mapped to the origin, and a complementary plane mapped onto R^2."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rank-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: The domain R^3, a kernel line, and the image plane R^2.
+</figcaption>
+</figure>
+</div>
+<div id="thm-spectral" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 2 (Spectral theorem)</strong></span> A real symmetric matrix satisfies <span class="math inline">\(A=Q\Lambda Q^{\mathsf T}\)</span> with <span class="math inline">\(Q\)</span> orthogonal and <span class="math inline">\(\Lambda\)</span> real diagonal. The columns of <span class="math inline">\(Q\)</span> are orthonormal eigenvectors.</p>
+</div>
+<p>Principal component analysis is this theorem applied to a covariance, or to a Gram matrix: the columns of <span class="math inline">\(Q\)</span> are the axes, and the diagonal entries are the variances along them. A Gaussian factor model writes an observation as <span class="math inline">\(x=\Lambda f+\varepsilon\)</span> with <span class="math inline">\(f\)</span> a standard Gaussian latent vector and <span class="math inline">\(\varepsilon\)</span> independent noise. The covariance is <span class="math inline">\(\Lambda\Lambda^{\mathsf T}+\Psi\)</span>. When the noise is small, or spherical, the leading eigenvectors of that covariance are the column space PCA keeps.</p>
+<p>Eight stills from <a href="https://www.instagram.com/p/Df1hu-4FB3t/">Crafted Note, 17 November 2026</a>. The series runs from the definition of <span class="math inline">\(T\)</span> through geometry, rank-nullity, the matrix of <span class="math inline">\(T\)</span>, and eigenvectors.</p>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/instagram/crafted_note-Df1hu-4FB3t/01.jpg" class="lightbox" data-gallery="Df1hu-4FB3t" title="A linear map sends the unit square to the parallelogram spanned by T(e1) and T(e2)."><img src="../figures/instagram/crafted_note-Df1hu-4FB3t/01.jpg" class="img-fluid figure-img" alt="Title card: a unit square and its image under a linear map T."></a></p>
+<figcaption>A linear map sends the unit square to the parallelogram spanned by T(e1) and T(e2).</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/instagram/crafted_note-Df1hu-4FB3t/02.jpg" class="lightbox" data-gallery="Df1hu-4FB3t" title="The matrix of T relative to a domain basis and a codomain basis, and the change-of-basis matrix."><img src="../figures/instagram/crafted_note-Df1hu-4FB3t/02.jpg" class="img-fluid figure-img" alt="Change of coordinates x = P_B times the coordinate column, and composition of maps."></a></p>
+<figcaption>The matrix of T relative to a domain basis and a codomain basis, and the change-of-basis matrix.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/instagram/crafted_note-Df1hu-4FB3t/03.jpg" class="lightbox" data-gallery="Df1hu-4FB3t" title="Scaling, rotation, reflection, projection, and shear, with the matrix of each."><img src="../figures/instagram/crafted_note-Df1hu-4FB3t/03.jpg" class="img-fluid figure-img" alt="Five geometric linear maps and the rule that columns are the images of the unit vectors."></a></p>
+<figcaption>Scaling, rotation, reflection, projection, and shear, with the matrix of each.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/instagram/crafted_note-Df1hu-4FB3t/04.jpg" class="lightbox" data-gallery="Df1hu-4FB3t" title="Rank-nullity: dimension equals rank plus nullity. A 2 by 3 example is onto and not one-to-one."><img src="../figures/instagram/crafted_note-Df1hu-4FB3t/04.jpg" class="img-fluid figure-img" alt="Rank-nullity theorem, with a 2 by 3 matrix of rank 2 and nullity 1."></a></p>
+<figcaption>Rank-nullity: dimension equals rank plus nullity. A 2 by 3 example is onto and not one-to-one.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/instagram/crafted_note-Df1hu-4FB3t/05.jpg" class="lightbox" data-gallery="Df1hu-4FB3t" title="A map is linear when it preserves linear combinations. The domain and the codomain are named."><img src="../figures/instagram/crafted_note-Df1hu-4FB3t/05.jpg" class="img-fluid figure-img" alt="Definition of a linear map, and a translation that fails because F of 0 is not 0."></a></p>
+<figcaption>A map is linear when it preserves linear combinations. The domain and the codomain are named.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/instagram/crafted_note-Df1hu-4FB3t/06.jpg" class="lightbox" data-gallery="Df1hu-4FB3t" title="The matrix of T has columns T(e1) and T(e2)."><img src="../figures/instagram/crafted_note-Df1hu-4FB3t/06.jpg" class="img-fluid figure-img" alt="Worked matrix for T of (x, y) = (2x - y, 3x + 4y)."></a></p>
+<figcaption>The matrix of T has columns T(e1) and T(e2).</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/instagram/crafted_note-Df1hu-4FB3t/07.jpg" class="lightbox" data-gallery="Df1hu-4FB3t" title="An inverse exists when T is bijective. Eigenvectors are the lines T only stretches."><img src="../figures/instagram/crafted_note-Df1hu-4FB3t/07.jpg" class="img-fluid figure-img" alt="Diagonal matrix with eigenvalues 2 and -1, and the checklist for kernel, range, and composition."></a></p>
+<figcaption>An inverse exists when T is bijective. Eigenvectors are the lines T only stretches.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/instagram/crafted_note-Df1hu-4FB3t/08.jpg" class="lightbox" data-gallery="Df1hu-4FB3t" title="The kernel collapses to 0. The range is the column space."><img src="../figures/instagram/crafted_note-Df1hu-4FB3t/08.jpg" class="img-fluid figure-img" alt="Kernel and range of a 2 by 3 matrix, with nullity 2 and rank 1."></a></p>
+<figcaption>The kernel collapses to 0. The range is the column space.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
 </section>
-<section id="sec-eigen" class="level2" data-number="5">
-<h2 data-number="5" class="anchored" data-anchor-id="sec-eigen"><span class="header-section-number">5</span> Eigenvalue algorithms</h2>
-<p><span class="math inline">\(A v = \lambda v\)</span> is the decomposition <span class="math inline">\(A = X\Lambda X^{-1}\)</span> when <span class="math inline">\(A\)</span> is diagonalisable. Which <em>algorithm</em> you want depends on whether <span class="math inline">\(A\)</span> is sparse or symmetric, and on whether you need one eigenpair or the whole spectrum. Do not form <span class="math inline">\(\det(A-\lambda I)\)</span> as a numerical primitive.</p>
-<p><a href="https://www.instagram.com/p/Dc8mHiMj7og/">6 September 2026</a>.</p>
+<section id="sec-inverse" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="sec-inverse"><span class="header-section-number">4</span> Inversion and decompositions</h2>
+<p>There is no single best inverse. Gauss–Jordan is pedagogical. The adjugate is for small symbolic work. LU, QR, Cholesky, and the SVD are the numerical defaults. Forming <span class="math inline">\(A^{-1}\)</span> is often the wrong move: solve <span class="math inline">\(Ax=b\)</span> with a factorisation instead. An inverse exists only when <span class="math inline">\(T\)</span> is bijective, and then <span class="math inline">\(T^{-1}\circ T=I\)</span>.</p>
+<p><a href="https://www.instagram.com/p/Dc3ckPsD-uA/">EE Animations, 4 September 2026</a>.</p>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/instagram/eeanimation-Dc3ckPsD-uA/01.jpg" class="lightbox" data-gallery="Dc3ckPsD-uA" title="Six routes to a matrix inverse, or to solving Ax=b."><img src="../figures/instagram/eeanimation-Dc3ckPsD-uA/01.jpg" class="img-fluid figure-img" alt="Six routes to a matrix inverse, or to solving Ax=b."></a></p>
+<figcaption>Six routes to a matrix inverse, or to solving Ax=b.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/instagram/eeanimation-Dc3ckPsD-uA/02.jpg" class="lightbox" data-gallery="Dc3ckPsD-uA" title="Gauss–Jordan."><img src="../figures/instagram/eeanimation-Dc3ckPsD-uA/02.jpg" class="img-fluid figure-img" alt="Gauss–Jordan."></a></p>
+<figcaption>Gauss–Jordan.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/instagram/eeanimation-Dc3ckPsD-uA/03.jpg" class="lightbox" data-gallery="Dc3ckPsD-uA" title="Adjugate."><img src="../figures/instagram/eeanimation-Dc3ckPsD-uA/03.jpg" class="img-fluid figure-img" alt="Adjugate."></a></p>
+<figcaption>Adjugate.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/instagram/eeanimation-Dc3ckPsD-uA/04.jpg" class="lightbox" data-gallery="Dc3ckPsD-uA" title="LU."><img src="../figures/instagram/eeanimation-Dc3ckPsD-uA/04.jpg" class="img-fluid figure-img" alt="LU."></a></p>
+<figcaption>LU.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/instagram/eeanimation-Dc3ckPsD-uA/05.jpg" class="lightbox" data-gallery="Dc3ckPsD-uA" title="QR."><img src="../figures/instagram/eeanimation-Dc3ckPsD-uA/05.jpg" class="img-fluid figure-img" alt="QR."></a></p>
+<figcaption>QR.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/instagram/eeanimation-Dc3ckPsD-uA/06.jpg" class="lightbox" data-gallery="Dc3ckPsD-uA" title="Cholesky."><img src="../figures/instagram/eeanimation-Dc3ckPsD-uA/06.jpg" class="img-fluid figure-img" alt="Cholesky."></a></p>
+<figcaption>Cholesky.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/instagram/eeanimation-Dc3ckPsD-uA/07.jpg" class="lightbox" data-gallery="Dc3ckPsD-uA" title="SVD and the pseudoinverse."><img src="../figures/instagram/eeanimation-Dc3ckPsD-uA/07.jpg" class="img-fluid figure-img" alt="SVD and the pseudoinverse."></a></p>
+<figcaption>SVD and the pseudoinverse.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../figures/instagram/eeanimation-Dc3ckPsD-uA/08.jpg" class="lightbox" data-gallery="Dc3ckPsD-uA" title="Why you often should not form A inverse."><img src="../figures/instagram/eeanimation-Dc3ckPsD-uA/08.jpg" class="img-fluid figure-img" alt="Why you often should not form A inverse."></a></p>
+<figcaption>Why you often should not form A inverse.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<section id="sec-eigen" class="level3" data-number="4.1">
+<h3 data-number="4.1" class="anchored" data-anchor-id="sec-eigen"><span class="header-section-number">4.1</span> Eigenvalues</h3>
+<p><span class="math inline">\(Av=\lambda v\)</span> with <span class="math inline">\(v\neq 0\)</span> means <span class="math inline">\(T\)</span> keeps the line of <span class="math inline">\(v\)</span> and only rescales it. If there are <span class="math inline">\(n\)</span> free eigenvectors, put them in the columns of <span class="math inline">\(P\)</span> and the eigenvalues on the diagonal of <span class="math inline">\(D\)</span>. Then <span class="math inline">\(A=PDP^{-1}\)</span> and <span class="math inline">\(A^k=PD^kP^{-1}\)</span>. The worked matrix on the notes is already diagonal,</p>
+<p><span class="math display">\[
+A=\begin{bmatrix}2&amp;0\\0&amp;-1\end{bmatrix},
+\]</span></p>
+<p>so <span class="math inline">\(e_1\)</span> is an eigenvector of eigenvalue <span class="math inline">\(2\)</span> and <span class="math inline">\(e_2\)</span> is an eigenvector of eigenvalue <span class="math inline">\(-1\)</span> (same length, reversed). The spectral theorem, <a href="#thm-spectral" class="quarto-xref">Theorem&nbsp;2</a>, is the case in which <span class="math inline">\(P\)</span> can be chosen orthogonal. That is the row “Spectral” in the table below. Which <em>algorithm</em> you want depends on whether <span class="math inline">\(A\)</span> is sparse or symmetric, and on whether you need one eigenpair or the whole spectrum. Do not form <span class="math inline">\(\det(A-\lambda I)\)</span> as a numerical primitive.</p>
+<p><a href="https://www.instagram.com/p/Dc8mHiMj7og/">EE Animations, 6 September 2026</a>.</p>
 <div class="quarto-layout-panel" data-layout-ncol="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
@@ -685,8 +844,8 @@ ds^2 = du^2 + 2\cos\theta\,du\,dv + dv^2.
 </div>
 </div>
 </section>
-<section id="sec-table" class="level2" data-number="6">
-<h2 data-number="6" class="anchored" data-anchor-id="sec-table"><span class="header-section-number">6</span> Factorisations by job</h2>
+<section id="sec-table" class="level3" data-number="4.2">
+<h3 data-number="4.2" class="anchored" data-anchor-id="sec-table"><span class="header-section-number">4.2</span> Factorisations by job</h3>
 <table class="table">
 <colgroup>
 <col style="width: 31%">
@@ -717,19 +876,19 @@ ds^2 = du^2 + 2\cos\theta\,du\,dv + dv^2.
 <td>Fast <span class="math inline">\(Ax=b\)</span>; covariance</td>
 </tr>
 <tr class="even">
-<td>Eigen <span class="math inline">\(A = X\Lambda X^{-1}\)</span></td>
-<td>Square, diagonalisable</td>
+<td>Eigen <span class="math inline">\(A = PDP^{-1}\)</span></td>
+<td>Square, <span class="math inline">\(n\)</span> free eigenvectors</td>
 <td>Powers, linear ODEs <span class="math inline">\(\dot x = Ax\)</span></td>
 </tr>
 <tr class="odd">
-<td>Spectral <span class="math inline">\(A = Q\Lambda Q^\top\)</span></td>
+<td>Spectral <span class="math inline">\(A = Q\Lambda Q^{\mathsf T}\)</span></td>
 <td>Symmetric / Hermitian</td>
-<td>Axes of a quadratic form</td>
+<td>Axes of a quadratic form; PCA</td>
 </tr>
 <tr class="even">
-<td>SVD <span class="math inline">\(A = U\Sigma V^\top\)</span></td>
+<td>SVD <span class="math inline">\(A = U\Sigma V^{\mathsf T}\)</span></td>
 <td>Any</td>
-<td>Rank, condition, PCA, low-rank approx.</td>
+<td>Rank, condition, low-rank approximation</td>
 </tr>
 <tr class="odd">
 <td>Polar</td>
@@ -739,7 +898,7 @@ ds^2 = du^2 + 2\cos\theta\,du\,dv + dv^2.
 <tr class="even">
 <td>Schur</td>
 <td>Square</td>
-<td>Numerically stable “eigen” form</td>
+<td>Numerically stable eigen form</td>
 </tr>
 <tr class="odd">
 <td>Jordan</td>
@@ -753,6 +912,7 @@ ds^2 = du^2 + 2\cos\theta\,du\,dv + dv^2.
 
 <!-- -->
 
+</section>
 </section>
 
 <div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-reuse"><h2 class="anchored quarto-appendix-heading">Reuse</h2><div class="quarto-appendix-contents"><div>GPL-3.0</div></div></section><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><div class="code-copy-outer-scaffold"><pre class="sourceCode quarto-appendix-bibtex code-with-copy"><code class="sourceCode bibtex">@online{untitled,
@@ -1293,115 +1453,244 @@ ds^2 = du^2 + 2\cos\theta\,du\,dv + dv^2.
   </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Linear algebra"</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Vectors, products, inverses, and the spectrum"</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Bases, linear maps, inverses, and the spectrum"</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>A decomposition is a rewrite $A = \cdots$ that makes a computation,</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>or a geometric fact, cheap. Before the factorisations, the objects</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>being multiplied have to be named. The galleries below are from</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">@eeanimation</span><span class="co">](https://www.instagram.com/eeanimation/)</span>.</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">## Introduction to vectors {#sec-vectors}</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>A vector is an element of a vector space: you can add two and scale</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>one, and you stay in the space. Arrows in the plane are the first</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>picture, not the definition. Functions, polynomials, and matrices</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>can be vectors too.</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>Ten-part series,</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">7 September 2026</span><span class="co">](https://www.instagram.com/p/Dc_K49eDQMh/)</span>.</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_includes/galleries/Dc_K49eDQMh.qmd &gt;}}</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="fu">## Vector multiplications {#sec-products}</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>or a geometric fact, cheap. The notation below is the one used on</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>this page. Pictures come from</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">EE Animations</span><span class="co">](https://www.instagram.com/eeanimation/)</span> and</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Crafted Note</span><span class="co">](https://www.instagram.com/crafted_note/)</span>.</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Notation {#sec-notation}</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>A **linear map** $T\colon V\to W$ satisfies</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>$T(\alpha u+\beta v)=\alpha T(u)+\beta T(v)$ for all vectors and</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>scalars. $V$ is the **domain**, $W$ the **codomain**, and the</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>**image** $\operatorname{im} T=<span class="sc">\{</span>T(v):v\in V<span class="sc">\}</span>$ is a subspace of</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>$W$. The **kernel** is $\ker T=<span class="sc">\{</span>v\in V:T(v)=0<span class="sc">\}</span>$.</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>A family is **free** when the only linear combination equal to</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>zero has every coefficient zero. A **basis** is a free family</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>that spans. Coordinates of a vector $x$ in a basis</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>$B=<span class="sc">\{</span>v_1,\ldots,v_n<span class="sc">\}</span>$ are the column $<span class="co">[</span><span class="ot">x</span><span class="co">]</span>_B$ with</span>
 <span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>There is no single “times” for vectors. The symbol decides the</span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>output: a scalar (dot), a perpendicular vector (cross), a matrix</span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>(outer), a bivector (wedge), or a multivector (geometric product).</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>x = P_B<span class="co">[</span><span class="ot">x</span><span class="co">]</span>_B, \qquad P_B = <span class="co">[</span><span class="ot">v_1\ \cdots\ v_n</span><span class="co">]</span>.</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">14 September 2026</span><span class="co">](https://www.instagram.com/p/DdRMj3FjIGR/)</span>.</span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_includes/galleries/DdRMj3FjIGR.qmd &gt;}}</span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="fu">## Methods of matrix inversion {#sec-inverse}</span></span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>There is no single best inverse. Gauss–Jordan is pedagogical;</span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>adjugate is for small symbolic work; LU, QR, Cholesky, and SVD are</span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>the numerical defaults. Forming $A^{-1}$ is often the wrong move:</span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>solve $Ax=b$ with a factorisation instead.</span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">4 September 2026</span><span class="co">](https://www.instagram.com/p/Dc3ckPsD-uA/)</span>.</span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_includes/galleries/Dc3ckPsD-uA.qmd &gt;}}</span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="fu">## Free families that are not orthogonal {#sec-oblique}</span></span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>A family is **free** when it is linearly independent: the only linear</span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>combination that gives zero has every coefficient zero. Orthogonality</span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>is a stronger demand. Two vectors can meet at $60^\circ$ and still</span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>be a basis. Every point is then</span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>\mathbf r = u\,\mathbf a_1 + v\,\mathbf a_2,</span>
-<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>with unique coordinates $(u,v)$, even though $\mathbf a_1\cdot\mathbf a_2 \neq 0$.</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>Relative to a basis $B$ of the domain and a basis $C$ of the</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>codomain, the matrix of $T$ is</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">T(x)</span><span class="co">]</span>_C = [T]_{C\leftarrow B}\,<span class="co">[</span><span class="ot">x</span><span class="co">]</span>_B,</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>\qquad</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">T</span><span class="co">]</span>_{C\leftarrow B}</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>  = \bigl[<span class="co">[</span><span class="ot">T(v_1)</span><span class="co">]</span>_C\ \cdots\ <span class="co">[</span><span class="ot">T(v_n)</span><span class="co">]</span>_C\bigr].</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>In the standard basis the columns are simply $T(e_i)$. The input</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>dimension is the number of columns. The output dimension is the</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>number of rows.</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="fu">## Vectors and products {#sec-vectors}</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>A vector is an element of a vector space: you can add two and</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>scale one, and you stay in the space. Arrows in the plane are</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>the first picture. Functions, polynomials, and matrices can be</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>vectors too. There is no single product. The symbol decides the</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>output: a scalar (dot), a perpendicular vector (cross), a matrix</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>(outer), a bivector (wedge), or a multivector (geometric</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>product).</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>Scaling and the dot product are already on the vector stills</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>(addition, scaling, and the inner-product sheet), so those two</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>product stills are left out of the second gallery.</span>
 <span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>What fails is Pythagoras on those coordinates. Lengths and angles</span>
-<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>need the Gram matrix $g_{ij} = \mathbf a_i\cdot\mathbf a_j$. For a</span>
-<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>unit basis at angle $\theta$,</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">EE Animations, 7 September 2026</span><span class="co">](https://www.instagram.com/p/Dc_K49eDQMh/)</span></span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>and</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">14 September 2026</span><span class="co">](https://www.instagram.com/p/DdRMj3FjIGR/)</span>.</span>
 <span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>\mathbf r\cdot\mathbf s = \mathbf u^\top g\mathbf v, \qquad</span>
-<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>ds^2 = du^2 + 2\cos\theta\,du\,dv + dv^2.</span>
-<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>The slides’ worked vector $\mathbf r = 2\mathbf a_1 + \mathbf a_2$</span>
-<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>has squared length $4 + 1 + 2\cdot 2\cdot 1\cdot\cos 60^\circ = 7$,</span>
-<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>not $4+1$. The reciprocal basis, defined by</span>
-<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>$\mathbf a^i\cdot\mathbf a_j = \delta^i_j$, is what reads the</span>
-<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>oblique components back off: $u = \mathbf r\cdot\mathbf a^1$.</span>
-<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>Contravariant components are the expansion coefficients;</span>
-<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>covariant components are the dot products with the primal basis.</span>
-<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>They agree only when $g = I$.</span>
-<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a>Ten stills from</span>
-<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">EE Animations, 19 November 2026</span><span class="co">](https://www.instagram.com/p/Df7PttMBQlv/)</span>.</span>
-<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a>The caption: independent directions need not meet at $90^\circ$;</span>
-<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a>the geometry is the same once the basis is accounted for.</span>
-<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_includes/galleries/Df7PttMBQlv.qmd &gt;}}</span>
-<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a><span class="fu">## Eigenvalue algorithms {#sec-eigen}</span></span>
-<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a>$A v = \lambda v$ is the decomposition $A = X\Lambda X^{-1}$ when $A$</span>
-<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a>is diagonalisable. Which *algorithm* you want depends on whether $A$</span>
-<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a>is sparse or symmetric, and on whether you need one eigenpair or the</span>
-<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a>whole spectrum. Do not form $\det(A-\lambda I)$ as a numerical</span>
-<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a>primitive.</span>
-<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">6 September 2026</span><span class="co">](https://www.instagram.com/p/Dc8mHiMj7og/)</span>.</span>
-<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_includes/galleries/Dc8mHiMj7og.qmd &gt;}}</span>
-<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a><span class="fu">## Factorisations by job {#sec-table}</span></span>
-<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Decomposition <span class="pp">|</span> Shape / hypotheses <span class="pp">|</span> Typical use <span class="pp">|</span></span>
-<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a><span class="pp">|---------------|--------------------|-------------|</span></span>
-<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> LU (with pivoting) <span class="pp">|</span> Square, generic <span class="pp">|</span> Solve $Ax=b$; determinant <span class="pp">|</span></span>
-<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> QR <span class="pp">|</span> Full column rank <span class="pp">|</span> Least squares; orthonormal bases <span class="pp">|</span></span>
-<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Cholesky <span class="pp">|</span> Hermitian positive definite <span class="pp">|</span> Fast $Ax=b$; covariance <span class="pp">|</span></span>
-<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Eigen $A = X\Lambda X^{-1}$ <span class="pp">|</span> Square, diagonalisable <span class="pp">|</span> Powers, linear ODEs $\dot x = Ax$ <span class="pp">|</span></span>
-<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Spectral $A = Q\Lambda Q^\top$ <span class="pp">|</span> Symmetric / Hermitian <span class="pp">|</span> Axes of a quadratic form <span class="pp">|</span></span>
-<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> SVD $A = U\Sigma V^\top$ <span class="pp">|</span> Any <span class="pp">|</span> Rank, condition, PCA, low-rank approx. <span class="pp">|</span></span>
-<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Polar <span class="pp">|</span> Square, invertible <span class="pp">|</span> Closest rotation times stretch <span class="pp">|</span></span>
-<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Schur <span class="pp">|</span> Square <span class="pp">|</span> Numerically stable “eigen” form <span class="pp">|</span></span>
-<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Jordan <span class="pp">|</span> Square, over $\mathbb C$ <span class="pp">|</span> Theoretical canonical form (unstable) <span class="pp">|</span></span>
-<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a>After you linearise a vector field</span>
-<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">differential equations</span><span class="co">](../dynamics/differential-equations.qmd)</span>),</span>
-<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a>the local picture is $\dot x = Ax$. The eigen- or Schur form of $A$</span>
-<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a>is the dynamical classification.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_includes/galleries/Dc_K49eDQMh.qmd &gt;}}</span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_includes/galleries/DdRMj3FjIGR.qmd &gt;}}</span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a><span class="fu">## Free families and a change of basis {#sec-oblique}</span></span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>Orthogonality is stronger than being free. Two vectors of norm</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>$1$ can meet at $60^\circ$ and still be a basis, so every point</span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>is $\mathbf r = u\,\mathbf a_1 + v\,\mathbf a_2$ with unique</span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>coordinates $(u,v)$, even though $\mathbf a_1\cdot\mathbf a_2\neq 0$.</span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>Lengths and angles then need the Gram matrix</span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>$g_{ij}=\mathbf a_i\cdot\mathbf a_j$. For a unit basis at angle</span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>$\theta$,</span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a>\mathbf r\cdot\mathbf s = \mathbf u^\top g\mathbf v, \qquad</span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a>ds^2 = du^2 + 2\cos\theta\,du\,dv + dv^2.</span>
+<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a>The worked vector $\mathbf r = 2\mathbf a_1 + \mathbf a_2$ on</span>
+<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a>those stills has squared length</span>
+<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a>$4+1+2\cdot 2\cdot 1\cdot\cos 60^\circ = 7$. The reciprocal</span>
+<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a>basis, $\mathbf a^i\cdot\mathbf a_j=\delta^i_j$, reads the</span>
+<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a>oblique components back off. Contravariant components are the</span>
+<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a>expansion coefficients. Covariant components are the dot products</span>
+<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a>with the primal basis. They agree when $g=I$.</span>
+<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">EE Animations, 19 November 2026</span><span class="co">](https://www.instagram.com/p/Df7PttMBQlv/)</span>.</span>
+<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_includes/galleries/Df7PttMBQlv.qmd &gt;}}</span>
+<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a>The same distinction is a change of basis. Take $v=(1,1)$. In the</span>
+<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a>standard basis the coordinates are $(1,1)$. In the orthonormal</span>
+<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a>basis rotated by $45^\circ$,</span>
+<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a>u_1=\Bigl(\frac{\sqrt2}{2},\frac{\sqrt2}{2}\Bigr),\qquad</span>
+<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a>u_2=\Bigl(-\frac{\sqrt2}{2},\frac{\sqrt2}{2}\Bigr),</span>
+<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a>the same arrow lies on $u_1$, with coordinates $(\sqrt2,\,0)$.</span>
+<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a>Here $P=<span class="co">[</span><span class="ot">u_1\ u_2</span><span class="co">]</span>$ is orthogonal, so $<span class="co">[</span><span class="ot">v</span><span class="co">]</span>_B=P^{\mathsf T}v$.</span>
+<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a><span class="al">![One vector in the standard basis and in a rotated orthonormal basis.](../figures/linear-algebra/basis-orthogonal.svg)</span>{#fig-basis-on fig-alt="The vector (1,1) in the standard basis, and the same vector along the first axis of a 45 degree orthonormal basis."}</span>
+<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a>Replace that pair by the unit vectors at $60^\circ$,</span>
+<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a>$a_1=(1,0)$ and $a_2=\bigl(\tfrac12,\tfrac{\sqrt3}{2}\bigr)$, and</span>
+<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a>take $v=a_1+a_2$. The coordinates are $(1,1)$ in this basis and</span>
+<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a>$\bigl(\tfrac32,\tfrac{\sqrt3}{2}\bigr)$ in the standard basis.</span>
+<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a>$P=<span class="co">[</span><span class="ot">a_1\ a_2</span><span class="co">]</span>$ has $P^{-1}\neq P^{\mathsf T}$, which is why the</span>
+<span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a>Gram matrix is not $I$.</span>
+<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-114"><a href="#cb1-114" aria-hidden="true" tabindex="-1"></a><span class="al">![The same construction with two unit vectors at 60 degrees.](../figures/linear-algebra/basis-oblique.svg)</span>{#fig-basis-ob fig-alt="Unit vectors at 60 degrees, the vector a1 plus a2, and the Gram matrix with off-diagonal 1/2."}</span>
+<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-116"><a href="#cb1-116" aria-hidden="true" tabindex="-1"></a>A linear map is determined by where the basis goes. On the</span>
+<span id="cb1-117"><a href="#cb1-117" aria-hidden="true" tabindex="-1"></a>standard basis the four maps below are scaling by $(2,\tfrac12)$,</span>
+<span id="cb1-118"><a href="#cb1-118" aria-hidden="true" tabindex="-1"></a>rotation by $90^\circ$, shear with $k=1$, and reflection in the</span>
+<span id="cb1-119"><a href="#cb1-119" aria-hidden="true" tabindex="-1"></a>$x$-axis. A translation is the map the notes mark as not linear:</span>
+<span id="cb1-120"><a href="#cb1-120" aria-hidden="true" tabindex="-1"></a>it fails $T(0)=0$.</span>
+<span id="cb1-121"><a href="#cb1-121" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-122"><a href="#cb1-122" aria-hidden="true" tabindex="-1"></a><span class="al">![Scaling, rotation by 90 degrees, shear, and reflection of the unit square.](../figures/linear-algebra/geometric-maps.svg)</span>{#fig-maps fig-alt="Four linear images of the unit square: scaled, rotated, sheared, and reflected."}</span>
+<span id="cb1-123"><a href="#cb1-123" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-124"><a href="#cb1-124" aria-hidden="true" tabindex="-1"></a>For $T(x,y)=(2x-y,\,3x+4y)$ the columns are those images:</span>
+<span id="cb1-125"><a href="#cb1-125" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-126"><a href="#cb1-126" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-127"><a href="#cb1-127" aria-hidden="true" tabindex="-1"></a>T(e_1)=(2,3),\qquad T(e_2)=(-1,4),\qquad</span>
+<span id="cb1-128"><a href="#cb1-128" aria-hidden="true" tabindex="-1"></a>A=\begin{bmatrix}2&amp;-1<span class="sc">\\</span>3&amp;4\end{bmatrix}.</span>
+<span id="cb1-129"><a href="#cb1-129" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-130"><a href="#cb1-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-131"><a href="#cb1-131" aria-hidden="true" tabindex="-1"></a><span class="al">![Blue and orange columns of a matrix, drawn as the images of e1 and e2.](../figures/linear-algebra/coloured-matrix.svg)</span>{#fig-columns fig-alt="The matrix with columns (2,3) and (-1,4), each drawn as an arrow."}</span>
+<span id="cb1-132"><a href="#cb1-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-133"><a href="#cb1-133" aria-hidden="true" tabindex="-1"></a>Composition multiplies in that order. If $S$ has matrix $B$ and</span>
+<span id="cb1-134"><a href="#cb1-134" aria-hidden="true" tabindex="-1"></a>$T$ has matrix $A$, the matrix of $S\circ T$ is $BA$: the</span>
+<span id="cb1-135"><a href="#cb1-135" aria-hidden="true" tabindex="-1"></a>right-hand map acts first. $AB$ and $BA$ differ in general.</span>
+<span id="cb1-136"><a href="#cb1-136" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-137"><a href="#cb1-137" aria-hidden="true" tabindex="-1"></a>::: {#def-rank .definition name="Rank and nullity"}</span>
+<span id="cb1-138"><a href="#cb1-138" aria-hidden="true" tabindex="-1"></a>The **rank** of $T$ is $\dim\operatorname{im} T$. The</span>
+<span id="cb1-139"><a href="#cb1-139" aria-hidden="true" tabindex="-1"></a>**nullity** is $\dim\ker T$.</span>
+<span id="cb1-140"><a href="#cb1-140" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-141"><a href="#cb1-141" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-142"><a href="#cb1-142" aria-hidden="true" tabindex="-1"></a>::: {#thm-rank-nullity .theorem name="Rank-nullity"}</span>
+<span id="cb1-143"><a href="#cb1-143" aria-hidden="true" tabindex="-1"></a>If $V$ is finite-dimensional,</span>
+<span id="cb1-144"><a href="#cb1-144" aria-hidden="true" tabindex="-1"></a>$\dim V = \operatorname{rank}(T)+\operatorname{nullity}(T)$.</span>
+<span id="cb1-145"><a href="#cb1-145" aria-hidden="true" tabindex="-1"></a>For an $m\times n$ matrix, $n=\operatorname{rank}(A)+\operatorname{nullity}(A)$.</span>
+<span id="cb1-146"><a href="#cb1-146" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-147"><a href="#cb1-147" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-148"><a href="#cb1-148" aria-hidden="true" tabindex="-1"></a>The $2\times 3$ map on the still,</span>
+<span id="cb1-149"><a href="#cb1-149" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-150"><a href="#cb1-150" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-151"><a href="#cb1-151" aria-hidden="true" tabindex="-1"></a>A=\begin{bmatrix}1&amp;2&amp;0<span class="sc">\\</span>0&amp;1&amp;1\end{bmatrix},</span>
+<span id="cb1-152"><a href="#cb1-152" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-153"><a href="#cb1-153" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-154"><a href="#cb1-154" aria-hidden="true" tabindex="-1"></a>has rank $2$ and nullity $1$. It is onto $\mathbb R^2$ and not</span>
+<span id="cb1-155"><a href="#cb1-155" aria-hidden="true" tabindex="-1"></a>one-to-one. The kernel is a line. The image is the whole plane.</span>
+<span id="cb1-156"><a href="#cb1-156" aria-hidden="true" tabindex="-1"></a>A square map is invertible precisely when it is one-to-one,</span>
+<span id="cb1-157"><a href="#cb1-157" aria-hidden="true" tabindex="-1"></a>equivalently onto, equivalently $\operatorname{rank} A=n$,</span>
+<span id="cb1-158"><a href="#cb1-158" aria-hidden="true" tabindex="-1"></a>equivalently $\det A\neq 0$.</span>
+<span id="cb1-159"><a href="#cb1-159" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-160"><a href="#cb1-160" aria-hidden="true" tabindex="-1"></a><span class="al">![The domain R^3, a kernel line, and the image plane R^2.](../figures/linear-algebra/rank-nullity.svg)</span>{#fig-rank fig-alt="A line in R^3 mapped to the origin, and a complementary plane mapped onto R^2."}</span>
+<span id="cb1-161"><a href="#cb1-161" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-162"><a href="#cb1-162" aria-hidden="true" tabindex="-1"></a>::: {#thm-spectral .theorem name="Spectral theorem"}</span>
+<span id="cb1-163"><a href="#cb1-163" aria-hidden="true" tabindex="-1"></a>A real symmetric matrix satisfies $A=Q\Lambda Q^{\mathsf T}$ with</span>
+<span id="cb1-164"><a href="#cb1-164" aria-hidden="true" tabindex="-1"></a>$Q$ orthogonal and $\Lambda$ real diagonal. The columns of $Q$</span>
+<span id="cb1-165"><a href="#cb1-165" aria-hidden="true" tabindex="-1"></a>are orthonormal eigenvectors.</span>
+<span id="cb1-166"><a href="#cb1-166" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-167"><a href="#cb1-167" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-168"><a href="#cb1-168" aria-hidden="true" tabindex="-1"></a>Principal component analysis is this theorem applied to a</span>
+<span id="cb1-169"><a href="#cb1-169" aria-hidden="true" tabindex="-1"></a>covariance, or to a Gram matrix: the columns of $Q$ are the</span>
+<span id="cb1-170"><a href="#cb1-170" aria-hidden="true" tabindex="-1"></a>axes, and the diagonal entries are the variances along them.</span>
+<span id="cb1-171"><a href="#cb1-171" aria-hidden="true" tabindex="-1"></a>A Gaussian factor model writes an observation as</span>
+<span id="cb1-172"><a href="#cb1-172" aria-hidden="true" tabindex="-1"></a>$x=\Lambda f+\varepsilon$ with $f$ a standard Gaussian latent</span>
+<span id="cb1-173"><a href="#cb1-173" aria-hidden="true" tabindex="-1"></a>vector and $\varepsilon$ independent noise. The covariance is</span>
+<span id="cb1-174"><a href="#cb1-174" aria-hidden="true" tabindex="-1"></a>$\Lambda\Lambda^{\mathsf T}+\Psi$. When the noise is small, or</span>
+<span id="cb1-175"><a href="#cb1-175" aria-hidden="true" tabindex="-1"></a>spherical, the leading eigenvectors of that covariance are the</span>
+<span id="cb1-176"><a href="#cb1-176" aria-hidden="true" tabindex="-1"></a>column space PCA keeps.</span>
+<span id="cb1-177"><a href="#cb1-177" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-178"><a href="#cb1-178" aria-hidden="true" tabindex="-1"></a>Eight stills from</span>
+<span id="cb1-179"><a href="#cb1-179" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Crafted Note, 17 November 2026</span><span class="co">](https://www.instagram.com/p/Df1hu-4FB3t/)</span>.</span>
+<span id="cb1-180"><a href="#cb1-180" aria-hidden="true" tabindex="-1"></a>The series runs from the definition of $T$ through geometry,</span>
+<span id="cb1-181"><a href="#cb1-181" aria-hidden="true" tabindex="-1"></a>rank-nullity, the matrix of $T$, and eigenvectors.</span>
+<span id="cb1-182"><a href="#cb1-182" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-183"><a href="#cb1-183" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_includes/galleries/Df1hu-4FB3t.qmd &gt;}}</span>
+<span id="cb1-184"><a href="#cb1-184" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-185"><a href="#cb1-185" aria-hidden="true" tabindex="-1"></a><span class="fu">## Inversion and decompositions {#sec-inverse}</span></span>
+<span id="cb1-186"><a href="#cb1-186" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-187"><a href="#cb1-187" aria-hidden="true" tabindex="-1"></a>There is no single best inverse. Gauss–Jordan is pedagogical.</span>
+<span id="cb1-188"><a href="#cb1-188" aria-hidden="true" tabindex="-1"></a>The adjugate is for small symbolic work. LU, QR, Cholesky, and</span>
+<span id="cb1-189"><a href="#cb1-189" aria-hidden="true" tabindex="-1"></a>the SVD are the numerical defaults. Forming $A^{-1}$ is often</span>
+<span id="cb1-190"><a href="#cb1-190" aria-hidden="true" tabindex="-1"></a>the wrong move: solve $Ax=b$ with a factorisation instead. An</span>
+<span id="cb1-191"><a href="#cb1-191" aria-hidden="true" tabindex="-1"></a>inverse exists only when $T$ is bijective, and then</span>
+<span id="cb1-192"><a href="#cb1-192" aria-hidden="true" tabindex="-1"></a>$T^{-1}\circ T=I$.</span>
+<span id="cb1-193"><a href="#cb1-193" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-194"><a href="#cb1-194" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">EE Animations, 4 September 2026</span><span class="co">](https://www.instagram.com/p/Dc3ckPsD-uA/)</span>.</span>
+<span id="cb1-195"><a href="#cb1-195" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-196"><a href="#cb1-196" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_includes/galleries/Dc3ckPsD-uA.qmd &gt;}}</span>
+<span id="cb1-197"><a href="#cb1-197" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-198"><a href="#cb1-198" aria-hidden="true" tabindex="-1"></a><span class="fu">### Eigenvalues {#sec-eigen}</span></span>
+<span id="cb1-199"><a href="#cb1-199" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-200"><a href="#cb1-200" aria-hidden="true" tabindex="-1"></a>$Av=\lambda v$ with $v\neq 0$ means $T$ keeps the line of $v$ and</span>
+<span id="cb1-201"><a href="#cb1-201" aria-hidden="true" tabindex="-1"></a>only rescales it. If there are $n$ free eigenvectors, put them</span>
+<span id="cb1-202"><a href="#cb1-202" aria-hidden="true" tabindex="-1"></a>in the columns of $P$ and the eigenvalues on the diagonal of $D$.</span>
+<span id="cb1-203"><a href="#cb1-203" aria-hidden="true" tabindex="-1"></a>Then $A=PDP^{-1}$ and $A^k=PD^kP^{-1}$. The worked matrix on the</span>
+<span id="cb1-204"><a href="#cb1-204" aria-hidden="true" tabindex="-1"></a>notes is already diagonal,</span>
+<span id="cb1-205"><a href="#cb1-205" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-206"><a href="#cb1-206" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-207"><a href="#cb1-207" aria-hidden="true" tabindex="-1"></a>A=\begin{bmatrix}2&amp;0<span class="sc">\\</span>0&amp;-1\end{bmatrix},</span>
+<span id="cb1-208"><a href="#cb1-208" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-209"><a href="#cb1-209" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-210"><a href="#cb1-210" aria-hidden="true" tabindex="-1"></a>so $e_1$ is an eigenvector of eigenvalue $2$ and $e_2$ is an</span>
+<span id="cb1-211"><a href="#cb1-211" aria-hidden="true" tabindex="-1"></a>eigenvector of eigenvalue $-1$ (same length, reversed). The</span>
+<span id="cb1-212"><a href="#cb1-212" aria-hidden="true" tabindex="-1"></a>spectral theorem, @thm-spectral, is the case in which $P$ can be</span>
+<span id="cb1-213"><a href="#cb1-213" aria-hidden="true" tabindex="-1"></a>chosen orthogonal. That is the row "Spectral" in the table</span>
+<span id="cb1-214"><a href="#cb1-214" aria-hidden="true" tabindex="-1"></a>below. Which *algorithm* you want depends on whether $A$ is</span>
+<span id="cb1-215"><a href="#cb1-215" aria-hidden="true" tabindex="-1"></a>sparse or symmetric, and on whether you need one eigenpair or</span>
+<span id="cb1-216"><a href="#cb1-216" aria-hidden="true" tabindex="-1"></a>the whole spectrum. Do not form $\det(A-\lambda I)$ as a</span>
+<span id="cb1-217"><a href="#cb1-217" aria-hidden="true" tabindex="-1"></a>numerical primitive.</span>
+<span id="cb1-218"><a href="#cb1-218" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-219"><a href="#cb1-219" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">EE Animations, 6 September 2026</span><span class="co">](https://www.instagram.com/p/Dc8mHiMj7og/)</span>.</span>
+<span id="cb1-220"><a href="#cb1-220" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-221"><a href="#cb1-221" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_includes/galleries/Dc8mHiMj7og.qmd &gt;}}</span>
+<span id="cb1-222"><a href="#cb1-222" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-223"><a href="#cb1-223" aria-hidden="true" tabindex="-1"></a><span class="fu">### Factorisations by job {#sec-table}</span></span>
+<span id="cb1-224"><a href="#cb1-224" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-225"><a href="#cb1-225" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Decomposition <span class="pp">|</span> Shape / hypotheses <span class="pp">|</span> Typical use <span class="pp">|</span></span>
+<span id="cb1-226"><a href="#cb1-226" aria-hidden="true" tabindex="-1"></a><span class="pp">|---------------|--------------------|-------------|</span></span>
+<span id="cb1-227"><a href="#cb1-227" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> LU (with pivoting) <span class="pp">|</span> Square, generic <span class="pp">|</span> Solve $Ax=b$; determinant <span class="pp">|</span></span>
+<span id="cb1-228"><a href="#cb1-228" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> QR <span class="pp">|</span> Full column rank <span class="pp">|</span> Least squares; orthonormal bases <span class="pp">|</span></span>
+<span id="cb1-229"><a href="#cb1-229" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Cholesky <span class="pp">|</span> Hermitian positive definite <span class="pp">|</span> Fast $Ax=b$; covariance <span class="pp">|</span></span>
+<span id="cb1-230"><a href="#cb1-230" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Eigen $A = PDP^{-1}$ <span class="pp">|</span> Square, $n$ free eigenvectors <span class="pp">|</span> Powers, linear ODEs $\dot x = Ax$ <span class="pp">|</span></span>
+<span id="cb1-231"><a href="#cb1-231" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Spectral $A = Q\Lambda Q^{\mathsf T}$ <span class="pp">|</span> Symmetric / Hermitian <span class="pp">|</span> Axes of a quadratic form; PCA <span class="pp">|</span></span>
+<span id="cb1-232"><a href="#cb1-232" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> SVD $A = U\Sigma V^{\mathsf T}$ <span class="pp">|</span> Any <span class="pp">|</span> Rank, condition, low-rank approximation <span class="pp">|</span></span>
+<span id="cb1-233"><a href="#cb1-233" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Polar <span class="pp">|</span> Square, invertible <span class="pp">|</span> Closest rotation times stretch <span class="pp">|</span></span>
+<span id="cb1-234"><a href="#cb1-234" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Schur <span class="pp">|</span> Square <span class="pp">|</span> Numerically stable eigen form <span class="pp">|</span></span>
+<span id="cb1-235"><a href="#cb1-235" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Jordan <span class="pp">|</span> Square, over $\mathbb C$ <span class="pp">|</span> Theoretical canonical form (unstable) <span class="pp">|</span></span>
+<span id="cb1-236"><a href="#cb1-236" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-237"><a href="#cb1-237" aria-hidden="true" tabindex="-1"></a>After you linearise a vector field</span>
+<span id="cb1-238"><a href="#cb1-238" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">differential equations</span><span class="co">](../dynamics/differential-equations.qmd)</span>),</span>
+<span id="cb1-239"><a href="#cb1-239" aria-hidden="true" tabindex="-1"></a>the local picture is $\dot x = Ax$. The eigen- or Schur form of</span>
+<span id="cb1-240"><a href="#cb1-240" aria-hidden="true" tabindex="-1"></a>$A$ is the dynamical classification.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">

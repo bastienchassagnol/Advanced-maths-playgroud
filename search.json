@@ -1,175 +1,75 @@
 [
   {
-    "objectID": "statistics/probability.html",
-    "href": "statistics/probability.html",
-    "title": "Statistics and probability",
+    "objectID": "statistics/dynamic-modelling.html",
+    "href": "statistics/dynamic-modelling.html",
+    "title": "Dynamic modelling",
     "section": "",
-    "text": "Probability is a calculus of uncertainty with a measure underneath. Statistics is the inverse problem: data in, statements about a mechanism out. This page keeps the two in one place so the vocabulary stays aligned.",
+    "text": "Markov chains are the simplest dynamics with noise: the next state depends on the present, not on the path that got you there. They are classified by time (discrete or continuous), by the size of the state space, by transition structure (absorbing, irreducible, ergodic), and by whether the state is observed. The types overlap: a discrete-time chain can also be finite and absorbing. Hidden Markov models keep the chain latent and emit observations.\nThe probability language these chains sit on is on the statistics page. Continuous-time flows without noise are on the differential equations page.\nCarousel from EE Animations, 13 September 2026.\n\n\n\n\n\n\nTypes of Markov chain (not mutually exclusive).\n\n\n\n\n\n\n\nDiscrete time.\n\n\n\n\n\n\n\n\n\nContinuous time.\n\n\n\n\n\n\n\nFinite state space.\n\n\n\n\n\n\n\n\n\nCountable state space.\n\n\n\n\n\n\n\nAbsorbing chains.\n\n\n\n\n\n\n\n\n\nIrreducible chains.\n\n\n\n\n\n\n\nErgodic chains.\n\n\n\n\n\n\n\n\n\nHidden Markov models.\n\n\n\n\n\n\n\n\n\n\nReuseGPL-3.0CitationBibTeX citation:@online{untitled,\n  author = {},\n  title = {Dynamic Modelling},\n  url = {https://bastienchassagnol.github.io/Advanced-maths-playgroud/statistics/dynamic-modelling.html},\n  langid = {en-GB}\n}\nFor attribution, please cite this work as:\n“Dynamic Modelling.” n.d. https://bastienchassagnol.github.io/Advanced-maths-playgroud/statistics/dynamic-modelling.html.",
     "crumbs": [
       "Home",
       "Topics",
-      "Statistics and probability"
+      "Dynamic modelling"
     ]
   },
   {
-    "objectID": "statistics/probability.html#sec-prob",
-    "href": "statistics/probability.html#sec-prob",
-    "title": "Statistics and probability",
-    "section": "1 Probability, as a machine",
-    "text": "1 Probability, as a machine\nA probability space \\((\\Omega,\\mathcal F,\\mathbb P)\\) is the stage. A random variable is a measurable map \\(X:\\Omega\\to\\mathbb R\\) (or \\(\\mathbb R^d\\)). The law of \\(X\\) is the push-forward \\(\\mathbb P\\circ X^{-1}\\).\nWorking objects:\n\nExpectation \\(\\mathbb E[X]\\) as an integral; linearity does not need independence.\nVariance as the \\(L^2\\) distance to the mean.\nIndependence as factorisation of joint laws (or of \\(\\sigma\\)-algebras).\nConditioning as “restrict, then renormalise”: \\(\\mathbb P(A\\mid B) = \\mathbb P(A\\cap B)/\\mathbb P(B)\\) when \\(\\mathbb P(B)&gt;0\\), and the conditional-expectation version when \\(B\\) is a \\(\\sigma\\)-algebra.\n\nBayes’ theorem is that last idea written for a parameter and a likelihood.",
-    "crumbs": [
-      "Home",
-      "Topics",
-      "Statistics and probability"
-    ]
-  },
-  {
-    "objectID": "statistics/probability.html#sec-limits",
-    "href": "statistics/probability.html#sec-limits",
-    "title": "Statistics and probability",
-    "section": "2 The usual limit theorems",
-    "text": "2 The usual limit theorems\nThree statements do most of the daily work.\n\nLaw of large numbers. Sample means converge (in probability, or almost surely) to \\(\\mathbb E[X]\\) when the mean exists.\nCentral limit theorem. Fluctuations of the mean, after \\(\\sqrt n\\) scaling, become Gaussian under a second-moment hypothesis.\nConcentration. Tail bounds (Hoeffding, Bernstein, …) when you need finite-\\(n\\) control, not only an asymptotic shape.\n\nThese are analysis theorems about measures. The analysis page is where characteristic functions and inversion live.",
-    "crumbs": [
-      "Home",
-      "Topics",
-      "Statistics and probability"
-    ]
-  },
-  {
-    "objectID": "statistics/probability.html#sec-stats",
-    "href": "statistics/probability.html#sec-stats",
-    "title": "Statistics and probability",
-    "section": "3 Statistics, as inverse probability",
-    "text": "3 Statistics, as inverse probability\nA model is a family of laws \\(\\{P_\\theta\\}\\). Data \\(x\\) is treated as a realisation of \\(X\\sim P_\\theta\\). Standard jobs:\n\n\n\nJob\nTypical object\n\n\n\n\nPoint estimate\nMLE, method of moments, Bayes posterior mean\n\n\nInterval\nConfidence set or credible set\n\n\nTest\n\\(H_0\\) versus \\(H_1\\); \\(p\\)-value as a tail of a null\n\n\nPrediction\nA law for a new \\(X\\), not only for \\(\\theta\\)\n\n\n\nLinear models later reuse matrix decompositions (QR for least squares, SVD for PCA, Cholesky for covariances).",
-    "crumbs": [
-      "Home",
-      "Topics",
-      "Statistics and probability"
-    ]
-  },
-  {
-    "objectID": "statistics/probability.html#sec-dynamic",
-    "href": "statistics/probability.html#sec-dynamic",
-    "title": "Statistics and probability",
-    "section": "4 Dynamic modelling",
-    "text": "4 Dynamic modelling\nMarkov chains are the simplest dynamics with noise: the next state depends on the present, not on the path that got you there. They are classified by time (discrete or continuous), by the size of the state space, by transition structure (absorbing, irreducible, ergodic), and by whether the state is observed. The types overlap: a discrete-time chain can also be finite and absorbing. Hidden Markov models keep the chain latent and emit observations.\nCarousel from @eeanimation, 13 September 2026.\n\n\n\n\n\n\nTypes of Markov chain (not mutually exclusive).\n\n\n\n\n\n\n\nDiscrete time.\n\n\n\n\n\n\n\n\n\nContinuous time.\n\n\n\n\n\n\n\nFinite state space.\n\n\n\n\n\n\n\n\n\nCountable state space.\n\n\n\n\n\n\n\nAbsorbing chains.\n\n\n\n\n\n\n\n\n\nIrreducible chains.\n\n\n\n\n\n\n\nErgodic chains.\n\n\n\n\n\n\n\n\n\nHidden Markov models.",
-    "crumbs": [
-      "Home",
-      "Topics",
-      "Statistics and probability"
-    ]
-  },
-  {
-    "objectID": "linear-algebra/matrix-decompositions.html",
-    "href": "linear-algebra/matrix-decompositions.html",
-    "title": "Linear algebra",
+    "objectID": "analysis/calculus-and-complex.html",
+    "href": "analysis/calculus-and-complex.html",
+    "title": "Complex Analysis, calculus, and differential analysis",
     "section": "",
-    "text": "A decomposition is a rewrite \\(A = \\cdots\\) that makes a computation, or a geometric fact, cheap. Before the factorisations, the objects being multiplied have to be named. The galleries below are from @eeanimation.",
+    "text": "Analysis is the study of limits, and of the operations that survive them: derivatives, integrals, infinite sums. The three galleries below, from @eeanimation, are the introduction to this page: branches of the subject, the standard calculus theorems, then complex analysis in more detail.",
     "crumbs": [
       "Home",
       "Topics",
-      "Linear algebra"
+      "Complex Analysis, calculus, and differential analysis"
     ]
   },
   {
-    "objectID": "linear-algebra/matrix-decompositions.html#sec-vectors",
-    "href": "linear-algebra/matrix-decompositions.html#sec-vectors",
-    "title": "Linear algebra",
-    "section": "1 Introduction to vectors",
-    "text": "1 Introduction to vectors\nA vector is an element of a vector space: you can add two and scale one, and you stay in the space. Arrows in the plane are the first picture, not the definition. Functions, polynomials, and matrices can be vectors too.\nTen-part series, 7 September 2026.\n\n\n\n\n\n\nWhat is a vector?\n\n\n\n\n\n\n\nVector operations.\n\n\n\n\n\n\n\n\n\nVector spaces.\n\n\n\n\n\n\n\nLinear combinations and span.\n\n\n\n\n\n\n\n\n\nLinear independence.\n\n\n\n\n\n\n\nBasis and dimension.\n\n\n\n\n\n\n\n\n\nSubspaces.\n\n\n\n\n\n\n\nCoordinates and change of basis.\n\n\n\n\n\n\n\n\n\nInner products and orthogonality.\n\n\n\n\n\n\n\nLinear transformations.",
+    "objectID": "analysis/calculus-and-complex.html#sec-intro",
+    "href": "analysis/calculus-and-complex.html#sec-intro",
+    "title": "Complex Analysis, calculus, and differential analysis",
+    "section": "1 Branches of mathematical analysis",
+    "text": "1 Branches of mathematical analysis\nReal analysis builds the foundations. Complex analysis studies functions of \\(z = x+iy\\). Functional analysis moves to infinite dimensions; harmonic analysis reads frequency; numerical and asymptotic analysis approximate; variational and nonlinear analysis handle extrema and \\(F(x)=0\\).\n23 August 2026.\n\n\n\n\n\n\nBranches of mathematical analysis.\n\n\n\n\n\n\n\nReal analysis.\n\n\n\n\n\n\n\n\n\nComplex analysis.\n\n\n\n\n\n\n\nFunctional analysis.\n\n\n\n\n\n\n\n\n\nHarmonic analysis.\n\n\n\n\n\n\n\nNumerical analysis.\n\n\n\n\n\n\n\n\n\nAsymptotic analysis.\n\n\n\n\n\n\n\nVariational analysis.\n\n\n\n\n\n\n\n\n\nNonlinear analysis.",
     "crumbs": [
       "Home",
       "Topics",
-      "Linear algebra"
+      "Complex Analysis, calculus, and differential analysis"
     ]
   },
   {
-    "objectID": "linear-algebra/matrix-decompositions.html#sec-products",
-    "href": "linear-algebra/matrix-decompositions.html#sec-products",
-    "title": "Linear algebra",
-    "section": "2 Vector multiplications",
-    "text": "2 Vector multiplications\nThere is no single “times” for vectors. The symbol decides the output: a scalar (dot), a perpendicular vector (cross), a matrix (outer), a bivector (wedge), or a multivector (geometric product).\n14 September 2026.\n\n\n\n\n\n\nNine vector products on one sheet.\n\n\n\n\n\n\n\nScalar multiplication.\n\n\n\n\n\n\n\n\n\nDot product.\n\n\n\n\n\n\n\nCross product.\n\n\n\n\n\n\n\n\n\nOuter product.\n\n\n\n\n\n\n\nHadamard product.\n\n\n\n\n\n\n\n\n\nWedge product.\n\n\n\n\n\n\n\nGeometric product.\n\n\n\n\n\n\n\n\n\nScalar triple product.\n\n\n\n\n\n\n\nVector triple product.",
+    "objectID": "analysis/calculus-and-complex.html#sec-theorems",
+    "href": "analysis/calculus-and-complex.html#sec-theorems",
+    "title": "Complex Analysis, calculus, and differential analysis",
+    "section": "2 Calculus theorems",
+    "text": "2 Calculus theorems\nA useful habit: every interchange of a limit and an operation is a theorem. The series runs from the squeeze theorem through the divergence theorem — hypotheses first, formula second.\n12 September 2026.\n\n\n\n\n\n\nNineteen calculus theorems on one sheet.\n\n\n\n\n\n\n\nSqueeze theorem.\n\n\n\n\n\n\n\n\n\nIntermediate value theorem.\n\n\n\n\n\n\n\nExtreme value theorem.\n\n\n\n\n\n\n\n\n\nFermat’s theorem.\n\n\n\n\n\n\n\nRolle’s theorem.\n\n\n\n\n\n\n\n\n\nMean value theorem.\n\n\n\n\n\n\n\nCauchy’s mean value theorem.\n\n\n\n\n\n\n\n\n\nTaylor’s theorem.\n\n\n\n\n\n\n\nL’Hôpital’s rule.\n\n\n\n\n\n\n\n\n\nInverse function theorem.\n\n\n\n\n\n\n\nImplicit function theorem.\n\n\n\n\n\n\n\n\n\nClairaut’s theorem.\n\n\n\n\n\n\n\nFundamental theorem of calculus.\n\n\n\n\n\n\n\n\n\nIntegration by parts.\n\n\n\n\n\n\n\nLeibniz integral rule.\n\n\n\n\n\n\n\n\n\nFubini’s theorem.\n\n\n\n\n\n\n\nGreen’s theorem.\n\n\n\n\n\n\n\n\n\nStokes’ theorem.\n\n\n\n\n\n\n\nDivergence theorem.",
     "crumbs": [
       "Home",
       "Topics",
-      "Linear algebra"
+      "Complex Analysis, calculus, and differential analysis"
     ]
   },
   {
-    "objectID": "linear-algebra/matrix-decompositions.html#sec-inverse",
-    "href": "linear-algebra/matrix-decompositions.html#sec-inverse",
-    "title": "Linear algebra",
-    "section": "3 Methods of matrix inversion",
-    "text": "3 Methods of matrix inversion\nThere is no single best inverse. Gauss–Jordan is pedagogical; adjugate is for small symbolic work; LU, QR, Cholesky, and SVD are the numerical defaults. Forming \\(A^{-1}\\) is often the wrong move: solve \\(Ax=b\\) with a factorisation instead.\n4 September 2026.\n\n\n\n\n\n\nSix routes to a matrix inverse, or to solving Ax=b.\n\n\n\n\n\n\n\nGauss–Jordan.\n\n\n\n\n\n\n\n\n\nAdjugate.\n\n\n\n\n\n\n\nLU.\n\n\n\n\n\n\n\n\n\nQR.\n\n\n\n\n\n\n\nCholesky.\n\n\n\n\n\n\n\n\n\nSVD and the pseudoinverse.\n\n\n\n\n\n\n\nWhy you often should not form A inverse.",
+    "objectID": "analysis/calculus-and-complex.html#sec-complex",
+    "href": "analysis/calculus-and-complex.html#sec-complex",
+    "title": "Complex Analysis, calculus, and differential analysis",
+    "section": "3 Complex analysis",
+    "text": "3 Complex analysis\nA function \\(f:\\Omega\\subset\\mathbb C\\to\\mathbb C\\) is holomorphic if it is complex-differentiable on an open set. That single requirement is much stronger than real differentiability in two variables: Cauchy–Riemann, power series, contour integrals, residues, conformal maps.\n6 September 2026.\n\n\n\n\n\n\nMap of complex-analysis topics.\n\n\n\n\n\n\n\nThe complex plane.\n\n\n\n\n\n\n\n\n\nFunctions and mappings.\n\n\n\n\n\n\n\nLimits and continuity.\n\n\n\n\n\n\n\n\n\nComplex differentiation.\n\n\n\n\n\n\n\nCauchy–Riemann equations.\n\n\n\n\n\n\n\n\n\nAnalytic and harmonic functions.\n\n\n\n\n\n\n\nContour integration.\n\n\n\n\n\n\n\n\n\nCauchy’s theorem.\n\n\n\n\n\n\n\nCauchy’s integral formula.\n\n\n\n\n\n\n\n\n\nTaylor and Laurent series.\n\n\n\n\n\n\n\nSingularities and residues.\n\n\n\n\n\n\n\n\n\nConformal mapping.",
     "crumbs": [
       "Home",
       "Topics",
-      "Linear algebra"
+      "Complex Analysis, calculus, and differential analysis"
     ]
   },
   {
-    "objectID": "linear-algebra/matrix-decompositions.html#sec-oblique",
-    "href": "linear-algebra/matrix-decompositions.html#sec-oblique",
-    "title": "Linear algebra",
-    "section": "4 Free families that are not orthogonal",
-    "text": "4 Free families that are not orthogonal\nA family is free when it is linearly independent: the only linear combination that gives zero has every coefficient zero. Orthogonality is a stronger demand. Two vectors can meet at \\(60^\\circ\\) and still be a basis. Every point is then\n\\[\n\\mathbf r = u\\,\\mathbf a_1 + v\\,\\mathbf a_2,\n\\]\nwith unique coordinates \\((u,v)\\), even though \\(\\mathbf a_1\\cdot\\mathbf a_2 \\neq 0\\).\nWhat fails is Pythagoras on those coordinates. Lengths and angles need the Gram matrix \\(g_{ij} = \\mathbf a_i\\cdot\\mathbf a_j\\). For a unit basis at angle \\(\\theta\\),\n\\[\n\\mathbf r\\cdot\\mathbf s = \\mathbf u^\\top g\\mathbf v, \\qquad\nds^2 = du^2 + 2\\cos\\theta\\,du\\,dv + dv^2.\n\\]\nThe slides’ worked vector \\(\\mathbf r = 2\\mathbf a_1 + \\mathbf a_2\\) has squared length \\(4 + 1 + 2\\cdot 2\\cdot 1\\cdot\\cos 60^\\circ = 7\\), not \\(4+1\\). The reciprocal basis, defined by \\(\\mathbf a^i\\cdot\\mathbf a_j = \\delta^i_j\\), is what reads the oblique components back off: \\(u = \\mathbf r\\cdot\\mathbf a^1\\). Contravariant components are the expansion coefficients; covariant components are the dot products with the primal basis. They agree only when \\(g = I\\).\nTen stills from EE Animations, 19 November 2026. The caption: independent directions need not meet at \\(90^\\circ\\); the geometry is the same once the basis is accounted for.\n\n\n\n\n\n\nCartesian axes at 90 degrees beside an oblique basis at 60 degrees. A point is still r = u a1 + v a2.\n\n\n\n\n\n\n\nOblique coordinates (2, 1) for r = 2 a1 + a2, read along parallel grid lines.\n\n\n\n\n\n\n\n\n\nChange of coordinates between the oblique frame and Cartesian coordinates. The vector is unchanged.\n\n\n\n\n\n\n\nThe Gram matrix of a unit 60-degree basis, and the norm of r = 2 a1 + a2.\n\n\n\n\n\n\n\n\n\nLine element and angle from the metric. Orthogonal axes are the special case cos theta = 0.\n\n\n\n\n\n\n\nReciprocal basis defined by a^i dot a_j = delta^i_j, used to read oblique components.\n\n\n\n\n\n\n\n\n\nContravariant components (2, 1) and covariant components (5/2, 2) of the same vector.\n\n\n\n\n\n\n\nA curved grid whose tangent vectors are not orthogonal once u is positive.\n\n\n\n\n\n\n\n\n\nGradient along the reciprocal basis, and area sqrt(det g) du dv.\n\n\n\n\n\n\n\nSkew coordinates in a crystal lattice, a sheared mesh, and a finite-element map.",
+    "objectID": "analysis/calculus-and-complex.html#sec-bridges",
+    "href": "analysis/calculus-and-complex.html#sec-bridges",
+    "title": "Complex Analysis, calculus, and differential analysis",
+    "section": "4 Bridges to the rest of the site",
+    "text": "4 Bridges to the rest of the site\n\nLinear ODEs with constant coefficients are solved by characteristic polynomials — that is linear algebra over \\(\\mathbb C\\).\nGenerating functions and characteristic functions in probability are analytic objects first, probabilistic ones second.\nHamilton–Jacobi theory on the dynamics page is a first-order nonlinear PDE.",
     "crumbs": [
       "Home",
       "Topics",
-      "Linear algebra"
+      "Complex Analysis, calculus, and differential analysis"
     ]
-  },
-  {
-    "objectID": "linear-algebra/matrix-decompositions.html#sec-eigen",
-    "href": "linear-algebra/matrix-decompositions.html#sec-eigen",
-    "title": "Linear algebra",
-    "section": "5 Eigenvalue algorithms",
-    "text": "5 Eigenvalue algorithms\n\\(A v = \\lambda v\\) is the decomposition \\(A = X\\Lambda X^{-1}\\) when \\(A\\) is diagonalisable. Which algorithm you want depends on whether \\(A\\) is sparse or symmetric, and on whether you need one eigenpair or the whole spectrum. Do not form \\(\\det(A-\\lambda I)\\) as a numerical primitive.\n6 September 2026.\n\n\n\n\n\n\nEigenvalue algorithms: match the method to the matrix.",
-    "crumbs": [
-      "Home",
-      "Topics",
-      "Linear algebra"
-    ]
-  },
-  {
-    "objectID": "linear-algebra/matrix-decompositions.html#sec-table",
-    "href": "linear-algebra/matrix-decompositions.html#sec-table",
-    "title": "Linear algebra",
-    "section": "6 Factorisations by job",
-    "text": "6 Factorisations by job\n\n\n\n\n\n\n\n\nDecomposition\nShape / hypotheses\nTypical use\n\n\n\n\nLU (with pivoting)\nSquare, generic\nSolve \\(Ax=b\\); determinant\n\n\nQR\nFull column rank\nLeast squares; orthonormal bases\n\n\nCholesky\nHermitian positive definite\nFast \\(Ax=b\\); covariance\n\n\nEigen \\(A = X\\Lambda X^{-1}\\)\nSquare, diagonalisable\nPowers, linear ODEs \\(\\dot x = Ax\\)\n\n\nSpectral \\(A = Q\\Lambda Q^\\top\\)\nSymmetric / Hermitian\nAxes of a quadratic form\n\n\nSVD \\(A = U\\Sigma V^\\top\\)\nAny\nRank, condition, PCA, low-rank approx.\n\n\nPolar\nSquare, invertible\nClosest rotation times stretch\n\n\nSchur\nSquare\nNumerically stable “eigen” form\n\n\nJordan\nSquare, over \\(\\mathbb C\\)\nTheoretical canonical form (unstable)\n\n\n\nAfter you linearise a vector field (differential equations), the local picture is \\(\\dot x = Ax\\). The eigen- or Schur form of \\(A\\) is the dynamical classification.",
-    "crumbs": [
-      "Home",
-      "Topics",
-      "Linear algebra"
-    ]
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Welcome",
-    "section": "",
-    "text": "These notes are a website of visual mathematical tricks: short maps of ideas, then figures you can zoom. The layout follows the Quarto project pattern used in Rag-llm-playground (topic folders, shared _quarto.yml, freeze for later computations), but the project type is a website, not a book. There is no PDF target."
-  },
-  {
-    "objectID": "index.html#sec-how-to-read",
-    "href": "index.html#sec-how-to-read",
-    "title": "Welcome",
-    "section": "1 How to read this site",
-    "text": "1 How to read this site\n\nDifferential equations. Dynamics as ODEs and equivalent mechanical languages: Newton, Lagrange, Hamilton, Hamilton–Jacobi (Differential equations).\nLinear algebra. How a matrix can be factored, and what each factorisation is for (Linear algebra).\nAnalysis. Calculus on the line, then a first look at complex analysis (Analysis).\nStatistics and probability. Random variables, conditioning, and the usual limit theorems (Statistics).\n\n\n%%{init: {'theme': 'sandstone'}}%%\nflowchart TD\n  H[\"Home\"] --&gt; D[\"Differential equations\"]\n  H --&gt; L[\"Linear algebra\"]\n  H --&gt; A[\"Analysis\"]\n  H --&gt; S[\"Statistics and probability\"]\n\n\n\n\n\n\n\n\n\nFigure 1: Four topic pages hanging off a single website home."
-  },
-  {
-    "objectID": "index.html#sec-build",
-    "href": "index.html#sec-build",
-    "title": "Welcome",
-    "section": "2 Build locally",
-    "text": "2 Build locally\nFrom the repository root:\nquarto preview         # live HTML\nquarto render          # writes HTML under docs/\nRequirements: Quarto 1.8 or newer. Computations are frozen locally (_freeze/) if you later turn execute.eval on."
-  },
-  {
-    "objectID": "index.html#sec-map",
-    "href": "index.html#sec-map",
-    "title": "Welcome",
-    "section": "3 Repository map",
-    "text": "3 Repository map\n.\n├── index.qmd\n├── dynamics/                 # ODEs, dynamical systems\n├── linear-algebra/           # decompositions\n├── analysis/                 # calculus and complex analysis\n├── statistics/               # probability\n├── figures/                  # shared images (including Instagram galleries)\n├── _freeze/                  # local computation cache (commit if used)\n└── docs/                     # rendered HTML (gitignored)"
   },
   {
     "objectID": "dynamics/differential-equations.html",
@@ -244,63 +144,139 @@
     ]
   },
   {
-    "objectID": "analysis/calculus-and-complex.html",
-    "href": "analysis/calculus-and-complex.html",
-    "title": "Analysis",
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Welcome",
     "section": "",
-    "text": "Analysis is the study of limits, and of the operations that survive them: derivatives, integrals, infinite sums. The three galleries below, from @eeanimation, are the introduction to this page: branches of the subject, the standard calculus theorems, then complex analysis in more detail.",
+    "text": "These notes are a website of visual mathematical tricks: short maps of ideas, then figures you can zoom. The layout follows the Quarto project pattern used in Rag-llm-playground (topic folders, shared _quarto.yml, freeze for later computations), but the project type is a website, not a book. There is no PDF target."
+  },
+  {
+    "objectID": "index.html#sec-how-to-read",
+    "href": "index.html#sec-how-to-read",
+    "title": "Welcome",
+    "section": "1 How to read this site",
+    "text": "1 How to read this site\n\nDifferential equations. Dynamics as ODEs and equivalent mechanical languages: Newton, Lagrange, Hamilton, Hamilton–Jacobi (Differential equations).\nLinear algebra. How a matrix can be factored, and what each factorisation is for (Linear algebra).\nAnalysis. Calculus on the line, then a first look at complex analysis (Analysis).\nStatistics and probability. Random variables, conditioning, and the usual limit theorems (Statistics).\nDynamic modelling. Markov chains, hidden or observed (Dynamic modelling).\n\n\n%%{init: {'theme': 'sandstone'}}%%\nflowchart TD\n  H[\"Home\"] --&gt; D[\"Differential equations\"]\n  H --&gt; L[\"Linear algebra\"]\n  H --&gt; A[\"Analysis\"]\n  H --&gt; S[\"Statistics and probability\"]\n  H --&gt; M[\"Dynamic modelling\"]\n\n\n\n\n\n\n\n\n\nFigure 1: Topic pages hanging off a single website home."
+  },
+  {
+    "objectID": "index.html#sec-build",
+    "href": "index.html#sec-build",
+    "title": "Welcome",
+    "section": "2 Build locally",
+    "text": "2 Build locally\nFrom the repository root:\nquarto preview         # live HTML\nquarto render          # writes HTML under docs/\nRequirements: Quarto 1.8 or newer. Computations are frozen locally (_freeze/) if you later turn execute.eval on."
+  },
+  {
+    "objectID": "index.html#sec-map",
+    "href": "index.html#sec-map",
+    "title": "Welcome",
+    "section": "3 Repository map",
+    "text": "3 Repository map\n.\n├── index.qmd\n├── dynamics/                 # ODEs, dynamical systems\n├── linear-algebra/           # decompositions\n├── analysis/                 # calculus and complex analysis\n├── statistics/               # probability, Markov chains\n├── figures/                  # shared images (including Instagram galleries)\n├── _freeze/                  # local computation cache (commit if used)\n└── docs/                     # rendered HTML (gitignored)"
+  },
+  {
+    "objectID": "linear-algebra/matrix-decompositions.html",
+    "href": "linear-algebra/matrix-decompositions.html",
+    "title": "Linear algebra",
+    "section": "",
+    "text": "A decomposition is a rewrite \\(A = \\cdots\\) that makes a computation, or a geometric fact, cheap. The notation below is the one used on this page. Pictures come from EE Animations and Crafted Note.",
     "crumbs": [
       "Home",
       "Topics",
-      "Analysis"
+      "Linear algebra"
     ]
   },
   {
-    "objectID": "analysis/calculus-and-complex.html#sec-intro",
-    "href": "analysis/calculus-and-complex.html#sec-intro",
-    "title": "Analysis",
-    "section": "1 Branches of mathematical analysis",
-    "text": "1 Branches of mathematical analysis\nReal analysis builds the foundations. Complex analysis studies functions of \\(z = x+iy\\). Functional analysis moves to infinite dimensions; harmonic analysis reads frequency; numerical and asymptotic analysis approximate; variational and nonlinear analysis handle extrema and \\(F(x)=0\\).\n23 August 2026.\n\n\n\n\n\n\nBranches of mathematical analysis.\n\n\n\n\n\n\n\nReal analysis.\n\n\n\n\n\n\n\n\n\nComplex analysis.\n\n\n\n\n\n\n\nFunctional analysis.\n\n\n\n\n\n\n\n\n\nHarmonic analysis.\n\n\n\n\n\n\n\nNumerical analysis.\n\n\n\n\n\n\n\n\n\nAsymptotic analysis.\n\n\n\n\n\n\n\nVariational analysis.\n\n\n\n\n\n\n\n\n\nNonlinear analysis.",
+    "objectID": "linear-algebra/matrix-decompositions.html#sec-notation",
+    "href": "linear-algebra/matrix-decompositions.html#sec-notation",
+    "title": "Linear algebra",
+    "section": "1 Notation",
+    "text": "1 Notation\nA linear map \\(T\\colon V\\to W\\) satisfies \\(T(\\alpha u+\\beta v)=\\alpha T(u)+\\beta T(v)\\) for all vectors and scalars. \\(V\\) is the domain, \\(W\\) the codomain, and the image \\(\\operatorname{im} T=\\{T(v):v\\in V\\}\\) is a subspace of \\(W\\). The kernel is \\(\\ker T=\\{v\\in V:T(v)=0\\}\\).\nA family is free when the only linear combination equal to zero has every coefficient zero. A basis is a free family that spans. Coordinates of a vector \\(x\\) in a basis \\(B=\\{v_1,\\ldots,v_n\\}\\) are the column \\([x]_B\\) with\n\\[\nx = P_B[x]_B, \\qquad P_B = [v_1\\ \\cdots\\ v_n].\n\\]\nRelative to a basis \\(B\\) of the domain and a basis \\(C\\) of the codomain, the matrix of \\(T\\) is\n\\[\n[T(x)]_C = [T]_{C\\leftarrow B}\\,[x]_B,\n\\qquad\n[T]_{C\\leftarrow B}\n  = \\bigl[[T(v_1)]_C\\ \\cdots\\ [T(v_n)]_C\\bigr].\n\\]\nIn the standard basis the columns are simply \\(T(e_i)\\). The input dimension is the number of columns. The output dimension is the number of rows.",
     "crumbs": [
       "Home",
       "Topics",
-      "Analysis"
+      "Linear algebra"
     ]
   },
   {
-    "objectID": "analysis/calculus-and-complex.html#sec-theorems",
-    "href": "analysis/calculus-and-complex.html#sec-theorems",
-    "title": "Analysis",
-    "section": "2 Calculus theorems",
-    "text": "2 Calculus theorems\nA useful habit: every interchange of a limit and an operation is a theorem. The series runs from the squeeze theorem through the divergence theorem — hypotheses first, formula second.\n12 September 2026.\n\n\n\n\n\n\nNineteen calculus theorems on one sheet.\n\n\n\n\n\n\n\nSqueeze theorem.\n\n\n\n\n\n\n\n\n\nIntermediate value theorem.\n\n\n\n\n\n\n\nExtreme value theorem.\n\n\n\n\n\n\n\n\n\nFermat’s theorem.\n\n\n\n\n\n\n\nRolle’s theorem.\n\n\n\n\n\n\n\n\n\nMean value theorem.\n\n\n\n\n\n\n\nCauchy’s mean value theorem.\n\n\n\n\n\n\n\n\n\nTaylor’s theorem.\n\n\n\n\n\n\n\nL’Hôpital’s rule.\n\n\n\n\n\n\n\n\n\nInverse function theorem.\n\n\n\n\n\n\n\nImplicit function theorem.\n\n\n\n\n\n\n\n\n\nClairaut’s theorem.\n\n\n\n\n\n\n\nFundamental theorem of calculus.\n\n\n\n\n\n\n\n\n\nIntegration by parts.\n\n\n\n\n\n\n\nLeibniz integral rule.\n\n\n\n\n\n\n\n\n\nFubini’s theorem.\n\n\n\n\n\n\n\nGreen’s theorem.\n\n\n\n\n\n\n\n\n\nStokes’ theorem.\n\n\n\n\n\n\n\nDivergence theorem.",
+    "objectID": "linear-algebra/matrix-decompositions.html#sec-vectors",
+    "href": "linear-algebra/matrix-decompositions.html#sec-vectors",
+    "title": "Linear algebra",
+    "section": "2 Vectors and products",
+    "text": "2 Vectors and products\nA vector is an element of a vector space: you can add two and scale one, and you stay in the space. Arrows in the plane are the first picture. Functions, polynomials, and matrices can be vectors too. There is no single product. The symbol decides the output: a scalar (dot), a perpendicular vector (cross), a matrix (outer), a bivector (wedge), or a multivector (geometric product).\nScaling and the dot product are already on the vector stills (addition, scaling, and the inner-product sheet), so those two product stills are left out of the second gallery.\nEE Animations, 7 September 2026 and 14 September 2026.\n\n\n\n\n\n\nWhat is a vector?\n\n\n\n\n\n\n\nVector operations.\n\n\n\n\n\n\n\n\n\nVector spaces.\n\n\n\n\n\n\n\nLinear combinations and span.\n\n\n\n\n\n\n\n\n\nLinear independence.\n\n\n\n\n\n\n\nBasis and dimension.\n\n\n\n\n\n\n\n\n\nSubspaces.\n\n\n\n\n\n\n\nCoordinates and change of basis.\n\n\n\n\n\n\n\n\n\nInner products and orthogonality.\n\n\n\n\n\n\n\nLinear transformations.\n\n\n\n\n\n\n\n\n\n\n\nNine vector products on one sheet.\n\n\n\n\n\n\n\nCross product.\n\n\n\n\n\n\n\n\n\nOuter product.\n\n\n\n\n\n\n\nHadamard product.\n\n\n\n\n\n\n\n\n\nWedge product.\n\n\n\n\n\n\n\nGeometric product.\n\n\n\n\n\n\n\n\n\nScalar triple product.\n\n\n\n\n\n\n\nVector triple product.",
     "crumbs": [
       "Home",
       "Topics",
-      "Analysis"
+      "Linear algebra"
     ]
   },
   {
-    "objectID": "analysis/calculus-and-complex.html#sec-complex",
-    "href": "analysis/calculus-and-complex.html#sec-complex",
-    "title": "Analysis",
-    "section": "3 Complex analysis",
-    "text": "3 Complex analysis\nA function \\(f:\\Omega\\subset\\mathbb C\\to\\mathbb C\\) is holomorphic if it is complex-differentiable on an open set. That single requirement is much stronger than real differentiability in two variables: Cauchy–Riemann, power series, contour integrals, residues, conformal maps.\n6 September 2026.\n\n\n\n\n\n\nMap of complex-analysis topics.\n\n\n\n\n\n\n\nThe complex plane.\n\n\n\n\n\n\n\n\n\nFunctions and mappings.\n\n\n\n\n\n\n\nLimits and continuity.\n\n\n\n\n\n\n\n\n\nComplex differentiation.\n\n\n\n\n\n\n\nCauchy–Riemann equations.\n\n\n\n\n\n\n\n\n\nAnalytic and harmonic functions.\n\n\n\n\n\n\n\nContour integration.\n\n\n\n\n\n\n\n\n\nCauchy’s theorem.\n\n\n\n\n\n\n\nCauchy’s integral formula.\n\n\n\n\n\n\n\n\n\nTaylor and Laurent series.\n\n\n\n\n\n\n\nSingularities and residues.\n\n\n\n\n\n\n\n\n\nConformal mapping.",
+    "objectID": "linear-algebra/matrix-decompositions.html#sec-oblique",
+    "href": "linear-algebra/matrix-decompositions.html#sec-oblique",
+    "title": "Linear algebra",
+    "section": "3 Free families and a change of basis",
+    "text": "3 Free families and a change of basis\nOrthogonality is stronger than being free. Two vectors of norm \\(1\\) can meet at \\(60^\\circ\\) and still be a basis, so every point is \\(\\mathbf r = u\\,\\mathbf a_1 + v\\,\\mathbf a_2\\) with unique coordinates \\((u,v)\\), even though \\(\\mathbf a_1\\cdot\\mathbf a_2\\neq 0\\).\nLengths and angles then need the Gram matrix \\(g_{ij}=\\mathbf a_i\\cdot\\mathbf a_j\\). For a unit basis at angle \\(\\theta\\),\n\\[\n\\mathbf r\\cdot\\mathbf s = \\mathbf u^\\top g\\mathbf v, \\qquad\nds^2 = du^2 + 2\\cos\\theta\\,du\\,dv + dv^2.\n\\]\nThe worked vector \\(\\mathbf r = 2\\mathbf a_1 + \\mathbf a_2\\) on those stills has squared length \\(4+1+2\\cdot 2\\cdot 1\\cdot\\cos 60^\\circ = 7\\). The reciprocal basis, \\(\\mathbf a^i\\cdot\\mathbf a_j=\\delta^i_j\\), reads the oblique components back off. Contravariant components are the expansion coefficients. Covariant components are the dot products with the primal basis. They agree when \\(g=I\\).\nEE Animations, 19 November 2026.\n\n\n\n\n\n\nCartesian axes at 90 degrees beside an oblique basis at 60 degrees. A point is still r = u a1 + v a2.\n\n\n\n\n\n\n\nOblique coordinates (2, 1) for r = 2 a1 + a2, read along parallel grid lines.\n\n\n\n\n\n\n\n\n\nChange of coordinates between the oblique frame and Cartesian coordinates. The vector is unchanged.\n\n\n\n\n\n\n\nThe Gram matrix of a unit 60-degree basis, and the norm of r = 2 a1 + a2.\n\n\n\n\n\n\n\n\n\nLine element and angle from the metric. Orthogonal axes are the special case cos theta = 0.\n\n\n\n\n\n\n\nReciprocal basis defined by a^i dot a_j = delta^i_j, used to read oblique components.\n\n\n\n\n\n\n\n\n\nContravariant components (2, 1) and covariant components (5/2, 2) of the same vector.\n\n\n\n\n\n\n\nA curved grid whose tangent vectors are not orthogonal once u is positive.\n\n\n\n\n\n\n\n\n\nGradient along the reciprocal basis, and area sqrt(det g) du dv.\n\n\n\n\n\n\n\nSkew coordinates in a crystal lattice, a sheared mesh, and a finite-element map.\n\n\n\n\n\nThe same distinction is a change of basis. Take \\(v=(1,1)\\). In the standard basis the coordinates are \\((1,1)\\). In the orthonormal basis rotated by \\(45^\\circ\\),\n\\[\nu_1=\\Bigl(\\frac{\\sqrt2}{2},\\frac{\\sqrt2}{2}\\Bigr),\\qquad\nu_2=\\Bigl(-\\frac{\\sqrt2}{2},\\frac{\\sqrt2}{2}\\Bigr),\n\\]\nthe same arrow lies on \\(u_1\\), with coordinates \\((\\sqrt2,\\,0)\\). Here \\(P=[u_1\\ u_2]\\) is orthogonal, so \\([v]_B=P^{\\mathsf T}v\\).\n\n\n\n\n\n\nFigure 1: One vector in the standard basis and in a rotated orthonormal basis.\n\n\n\nReplace that pair by the unit vectors at \\(60^\\circ\\), \\(a_1=(1,0)\\) and \\(a_2=\\bigl(\\tfrac12,\\tfrac{\\sqrt3}{2}\\bigr)\\), and take \\(v=a_1+a_2\\). The coordinates are \\((1,1)\\) in this basis and \\(\\bigl(\\tfrac32,\\tfrac{\\sqrt3}{2}\\bigr)\\) in the standard basis. \\(P=[a_1\\ a_2]\\) has \\(P^{-1}\\neq P^{\\mathsf T}\\), which is why the Gram matrix is not \\(I\\).\n\n\n\n\n\n\nFigure 2: The same construction with two unit vectors at 60 degrees.\n\n\n\nA linear map is determined by where the basis goes. On the standard basis the four maps below are scaling by \\((2,\\tfrac12)\\), rotation by \\(90^\\circ\\), shear with \\(k=1\\), and reflection in the \\(x\\)-axis. A translation is the map the notes mark as not linear: it fails \\(T(0)=0\\).\n\n\n\n\n\n\nFigure 3: Scaling, rotation by 90 degrees, shear, and reflection of the unit square.\n\n\n\nFor \\(T(x,y)=(2x-y,\\,3x+4y)\\) the columns are those images:\n\\[\nT(e_1)=(2,3),\\qquad T(e_2)=(-1,4),\\qquad\nA=\\begin{bmatrix}2&-1\\\\3&4\\end{bmatrix}.\n\\]\n\n\n\n\n\n\nFigure 4: Blue and orange columns of a matrix, drawn as the images of e1 and e2.\n\n\n\nComposition multiplies in that order. If \\(S\\) has matrix \\(B\\) and \\(T\\) has matrix \\(A\\), the matrix of \\(S\\circ T\\) is \\(BA\\): the right-hand map acts first. \\(AB\\) and \\(BA\\) differ in general.\n\nDefinition 1 (Rank and nullity) The rank of \\(T\\) is \\(\\dim\\operatorname{im} T\\). The nullity is \\(\\dim\\ker T\\).\n\n\nTheorem 1 (Rank-nullity) If \\(V\\) is finite-dimensional, \\(\\dim V = \\operatorname{rank}(T)+\\operatorname{nullity}(T)\\). For an \\(m\\times n\\) matrix, \\(n=\\operatorname{rank}(A)+\\operatorname{nullity}(A)\\).\n\nThe \\(2\\times 3\\) map on the still,\n\\[\nA=\\begin{bmatrix}1&2&0\\\\0&1&1\\end{bmatrix},\n\\]\nhas rank \\(2\\) and nullity \\(1\\). It is onto \\(\\mathbb R^2\\) and not one-to-one. The kernel is a line. The image is the whole plane. A square map is invertible precisely when it is one-to-one, equivalently onto, equivalently \\(\\operatorname{rank} A=n\\), equivalently \\(\\det A\\neq 0\\).\n\n\n\n\n\n\nFigure 5: The domain R^3, a kernel line, and the image plane R^2.\n\n\n\n\nTheorem 2 (Spectral theorem) A real symmetric matrix satisfies \\(A=Q\\Lambda Q^{\\mathsf T}\\) with \\(Q\\) orthogonal and \\(\\Lambda\\) real diagonal. The columns of \\(Q\\) are orthonormal eigenvectors.\n\nPrincipal component analysis is this theorem applied to a covariance, or to a Gram matrix: the columns of \\(Q\\) are the axes, and the diagonal entries are the variances along them. A Gaussian factor model writes an observation as \\(x=\\Lambda f+\\varepsilon\\) with \\(f\\) a standard Gaussian latent vector and \\(\\varepsilon\\) independent noise. The covariance is \\(\\Lambda\\Lambda^{\\mathsf T}+\\Psi\\). When the noise is small, or spherical, the leading eigenvectors of that covariance are the column space PCA keeps.\nEight stills from Crafted Note, 17 November 2026. The series runs from the definition of \\(T\\) through geometry, rank-nullity, the matrix of \\(T\\), and eigenvectors.\n\n\n\n\n\n\nA linear map sends the unit square to the parallelogram spanned by T(e1) and T(e2).\n\n\n\n\n\n\n\nThe matrix of T relative to a domain basis and a codomain basis, and the change-of-basis matrix.\n\n\n\n\n\n\n\n\n\nScaling, rotation, reflection, projection, and shear, with the matrix of each.\n\n\n\n\n\n\n\nRank-nullity: dimension equals rank plus nullity. A 2 by 3 example is onto and not one-to-one.\n\n\n\n\n\n\n\n\n\nA map is linear when it preserves linear combinations. The domain and the codomain are named.\n\n\n\n\n\n\n\nThe matrix of T has columns T(e1) and T(e2).\n\n\n\n\n\n\n\n\n\nAn inverse exists when T is bijective. Eigenvectors are the lines T only stretches.\n\n\n\n\n\n\n\nThe kernel collapses to 0. The range is the column space.",
     "crumbs": [
       "Home",
       "Topics",
-      "Analysis"
+      "Linear algebra"
     ]
   },
   {
-    "objectID": "analysis/calculus-and-complex.html#sec-bridges",
-    "href": "analysis/calculus-and-complex.html#sec-bridges",
-    "title": "Analysis",
-    "section": "4 Bridges to the rest of the site",
-    "text": "4 Bridges to the rest of the site\n\nLinear ODEs with constant coefficients are solved by characteristic polynomials — that is linear algebra over \\(\\mathbb C\\).\nGenerating functions and characteristic functions in probability are analytic objects first, probabilistic ones second.\nHamilton–Jacobi theory on the dynamics page is a first-order nonlinear PDE.",
+    "objectID": "linear-algebra/matrix-decompositions.html#sec-inverse",
+    "href": "linear-algebra/matrix-decompositions.html#sec-inverse",
+    "title": "Linear algebra",
+    "section": "4 Inversion and decompositions",
+    "text": "4 Inversion and decompositions\nThere is no single best inverse. Gauss–Jordan is pedagogical. The adjugate is for small symbolic work. LU, QR, Cholesky, and the SVD are the numerical defaults. Forming \\(A^{-1}\\) is often the wrong move: solve \\(Ax=b\\) with a factorisation instead. An inverse exists only when \\(T\\) is bijective, and then \\(T^{-1}\\circ T=I\\).\nEE Animations, 4 September 2026.\n\n\n\n\n\n\nSix routes to a matrix inverse, or to solving Ax=b.\n\n\n\n\n\n\n\nGauss–Jordan.\n\n\n\n\n\n\n\n\n\nAdjugate.\n\n\n\n\n\n\n\nLU.\n\n\n\n\n\n\n\n\n\nQR.\n\n\n\n\n\n\n\nCholesky.\n\n\n\n\n\n\n\n\n\nSVD and the pseudoinverse.\n\n\n\n\n\n\n\nWhy you often should not form A inverse.\n\n\n\n\n\n\n4.1 Eigenvalues\n\\(Av=\\lambda v\\) with \\(v\\neq 0\\) means \\(T\\) keeps the line of \\(v\\) and only rescales it. If there are \\(n\\) free eigenvectors, put them in the columns of \\(P\\) and the eigenvalues on the diagonal of \\(D\\). Then \\(A=PDP^{-1}\\) and \\(A^k=PD^kP^{-1}\\). The worked matrix on the notes is already diagonal,\n\\[\nA=\\begin{bmatrix}2&0\\\\0&-1\\end{bmatrix},\n\\]\nso \\(e_1\\) is an eigenvector of eigenvalue \\(2\\) and \\(e_2\\) is an eigenvector of eigenvalue \\(-1\\) (same length, reversed). The spectral theorem, Theorem 2, is the case in which \\(P\\) can be chosen orthogonal. That is the row “Spectral” in the table below. Which algorithm you want depends on whether \\(A\\) is sparse or symmetric, and on whether you need one eigenpair or the whole spectrum. Do not form \\(\\det(A-\\lambda I)\\) as a numerical primitive.\nEE Animations, 6 September 2026.\n\n\n\n\n\n\nEigenvalue algorithms: match the method to the matrix.\n\n\n\n\n\n\n\n4.2 Factorisations by job\n\n\n\n\n\n\n\n\nDecomposition\nShape / hypotheses\nTypical use\n\n\n\n\nLU (with pivoting)\nSquare, generic\nSolve \\(Ax=b\\); determinant\n\n\nQR\nFull column rank\nLeast squares; orthonormal bases\n\n\nCholesky\nHermitian positive definite\nFast \\(Ax=b\\); covariance\n\n\nEigen \\(A = PDP^{-1}\\)\nSquare, \\(n\\) free eigenvectors\nPowers, linear ODEs \\(\\dot x = Ax\\)\n\n\nSpectral \\(A = Q\\Lambda Q^{\\mathsf T}\\)\nSymmetric / Hermitian\nAxes of a quadratic form; PCA\n\n\nSVD \\(A = U\\Sigma V^{\\mathsf T}\\)\nAny\nRank, condition, low-rank approximation\n\n\nPolar\nSquare, invertible\nClosest rotation times stretch\n\n\nSchur\nSquare\nNumerically stable eigen form\n\n\nJordan\nSquare, over \\(\\mathbb C\\)\nTheoretical canonical form (unstable)\n\n\n\nAfter you linearise a vector field (differential equations), the local picture is \\(\\dot x = Ax\\). The eigen- or Schur form of \\(A\\) is the dynamical classification.",
     "crumbs": [
       "Home",
       "Topics",
-      "Analysis"
+      "Linear algebra"
+    ]
+  },
+  {
+    "objectID": "statistics/probability.html",
+    "href": "statistics/probability.html",
+    "title": "Statistics and probability",
+    "section": "",
+    "text": "Probability is a calculus of uncertainty with a measure underneath. Statistics is the inverse problem: data in, statements about a mechanism out. This page keeps the two in one place so the vocabulary stays aligned.",
+    "crumbs": [
+      "Home",
+      "Topics",
+      "Statistics and probability"
+    ]
+  },
+  {
+    "objectID": "statistics/probability.html#sec-prob",
+    "href": "statistics/probability.html#sec-prob",
+    "title": "Statistics and probability",
+    "section": "1 Probability, as a machine",
+    "text": "1 Probability, as a machine\nA probability space \\((\\Omega,\\mathcal F,\\mathbb P)\\) is the stage. A random variable is a measurable map \\(X:\\Omega\\to\\mathbb R\\) (or \\(\\mathbb R^d\\)). The law of \\(X\\) is the push-forward \\(\\mathbb P\\circ X^{-1}\\).\nWorking objects:\n\nExpectation \\(\\mathbb E[X]\\) as an integral; linearity does not need independence.\nVariance as the \\(L^2\\) distance to the mean.\nIndependence as factorisation of joint laws (or of \\(\\sigma\\)-algebras).\nConditioning as “restrict, then renormalise”: \\(\\mathbb P(A\\mid B) = \\mathbb P(A\\cap B)/\\mathbb P(B)\\) when \\(\\mathbb P(B)&gt;0\\), and the conditional-expectation version when \\(B\\) is a \\(\\sigma\\)-algebra.\n\nBayes’ theorem is that last idea written for a parameter and a likelihood.",
+    "crumbs": [
+      "Home",
+      "Topics",
+      "Statistics and probability"
+    ]
+  },
+  {
+    "objectID": "statistics/probability.html#sec-means",
+    "href": "statistics/probability.html#sec-means",
+    "title": "Statistics and probability",
+    "section": "2 Means",
+    "text": "2 Means\nThe expectation above is an integral. For numbers \\(x_1,\\ldots,x_n\\) the matching estimator is the arithmetic mean\n\\[\nA_n = \\frac{x_1+\\cdots+x_n}{n}.\n\\]\nWhen every \\(x_i&gt;0\\), the geometric mean estimates \\(\\exp(\\mathbb E[\\ln X])\\):\n\\[\nG_n = (x_1 \\cdots x_n)^{1/n}.\n\\]\nThe arithmetic mean is never smaller than the geometric mean. Equality holds only when the numbers are equal. Give each number a weight \\(p_i\\ge 0\\) with \\(\\sum_i p_i = 1\\) and the same comparison is Jensen’s inequality for the concave logarithm,\n\\[\n\\mathbb E[X] \\ge \\exp(\\mathbb E[\\ln X]),\n\\]\nwith equality when \\(X\\) is almost surely constant. Write \\(A = \\mathbb E[X]\\) and \\(G = \\exp(\\mathbb E[\\ln X])\\). The gap \\(\\ln(A/G)\\) is about \\(\\tfrac12 \\mathrm{CV}^2\\) when the coefficient of variation is small. For the log-normal drawing on the third still, \\(X = e^{\\mu + \\sigma Z}\\) with \\(Z\\) standard normal, the ratios are exact: \\(A/G = e^{\\sigma^2/2}\\).\nA fair coin separates the two means. Heads multiplies wealth by \\(1.5\\), tails by \\(0.6\\). One round then has arithmetic factor \\(A = 1.05\\) and geometric factor \\(G = \\sqrt{1.5 \\times 0.6} \\approx 0.9487\\). After \\(n\\) independent rounds, expected wealth is \\(A^n\\). The typical path is the one the law of large numbers describes through \\(\\frac1n\\sum \\ln X_k\\), so it grows like \\(G^n\\). At \\(n = 100\\) the still gives expected wealth \\(131.5\\) and typical wealth \\(0.00515\\). The chance of finishing above the start is \\(13.6\\%\\). The arithmetic mean describes the crowd. The geometric mean describes one player, and on this bet that player is usually poorer.\nFour stills from Eulerism, 27 November 2026. The caption asks how an investment can have a positive expected return while most paths lose money.\n\n\n\n\n\n\nAM–GM for positive numbers, and Jensen’s form E[X] at least exp(E[ln X]).\n\n\n\n\n\n\n\nArithmetic mean, geometric mean, and the weighted AM–GM inequality.\n\n\n\n\n\n\n\n\n\nArithmetic, geometric and harmonic means, and the Jensen gap in terms of the coefficient of variation.\n\n\n\n\n\n\n\nA fair coin multiplies wealth by 1.5 or by 0.6. Expected wealth grows; typical wealth falls.",
+    "crumbs": [
+      "Home",
+      "Topics",
+      "Statistics and probability"
+    ]
+  },
+  {
+    "objectID": "statistics/probability.html#sec-stats",
+    "href": "statistics/probability.html#sec-stats",
+    "title": "Statistics and probability",
+    "section": "3 Statistics, as inverse probability",
+    "text": "3 Statistics, as inverse probability\nA model is a family of laws \\(\\{P_\\theta\\}\\). Data \\(x\\) is treated as a realisation of \\(X\\sim P_\\theta\\). Standard jobs:\n\n\n\nJob\nTypical object\n\n\n\n\nPoint estimate\nMLE, method of moments, Bayes posterior mean\n\n\nInterval\nConfidence set or credible set\n\n\nTest\n\\(H_0\\) versus \\(H_1\\); \\(p\\)-value as a tail of a null\n\n\nPrediction\nA law for a new \\(X\\), not only for \\(\\theta\\)\n\n\n\nLinear models later reuse matrix decompositions (QR for least squares, SVD for PCA, Cholesky for covariances).\n\n3.1 The usual limit theorems\nThree statements do most of the daily work.\n\nLaw of large numbers. Sample means converge (in probability, or almost surely) to \\(\\mathbb E[X]\\) when the mean exists.\nCentral limit theorem. Fluctuations of the mean, after \\(\\sqrt n\\) scaling, become Gaussian under a second-moment hypothesis.\nConcentration. Tail bounds (Hoeffding, Bernstein, …) when you need finite-\\(n\\) control, not only an asymptotic shape.\n\nThese are analysis theorems about measures. The analysis page is where characteristic functions and inversion live. Markov chains are on the dynamic modelling page.",
+    "crumbs": [
+      "Home",
+      "Topics",
+      "Statistics and probability"
     ]
   }
 ]
