@@ -114,9 +114,38 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <meta property="og:title" content="Dynamic modelling – Advanced maths playground">
-<meta property="og:description" content="Markov chains, and when the state is hidden">
+<meta property="og:description" content="Markov chains, and stochastic differential equations">
 <meta property="og:image" content="https://bastienchassagnol.github.io/Advanced-maths-playgroud/figures/instagram/eeanimation-DdOnxmeDdZK/01.jpg">
 <meta property="og:site_name" content="Advanced maths playground">
 <meta property="og:image:alt" content="Types of Markov chain (not mutually exclusive).">
@@ -231,21 +260,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-wiener" id="toc-sec-wiener" class="nav-link active" data-scroll-target="#sec-wiener"><span class="header-section-number">1</span> Brownian motion</a></li>
+  <li><a href="#sec-ito-lemma" id="toc-sec-ito-lemma" class="nav-link" data-scroll-target="#sec-ito-lemma"><span class="header-section-number">2</span> Itô’s lemma</a></li>
+  <li><a href="#sec-fokker-planck" id="toc-sec-fokker-planck" class="nav-link" data-scroll-target="#sec-fokker-planck"><span class="header-section-number">3</span> Fokker–Planck equation</a></li>
+  <li><a href="#sec-langevin" id="toc-sec-langevin" class="nav-link" data-scroll-target="#sec-langevin"><span class="header-section-number">4</span> Langevin dynamics</a></li>
+  <li><a href="#sec-feynman-kac" id="toc-sec-feynman-kac" class="nav-link" data-scroll-target="#sec-feynman-kac"><span class="header-section-number">5</span> Feynman–Kac</a></li>
+  <li><a href="#sec-sde-uses" id="toc-sec-sde-uses" class="nav-link" data-scroll-target="#sec-sde-uses"><span class="header-section-number">6</span> Where the equation is used</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/bastienchassagnol/Advanced-maths-playgroud/edit/main/statistics/dynamic-modelling.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/bastienchassagnol/Advanced-maths-playgroud/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/bastienchassagnol/Advanced-maths-playgroud/blob/main/statistics/dynamic-modelling.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content column-page-right" id="quarto-document-content" tabindex="-1">
+<main class="content column-body" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../dynamics/differential-equations.html">Topics</a></li><li class="breadcrumb-item"><a href="../statistics/dynamic-modelling.html">Dynamic modelling</a></li></ol></nav>
 <div class="quarto-title">
 <div class="quarto-title-block"><div><h1 class="title">Dynamic modelling</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
-<p class="subtitle lead">Markov chains, and when the state is hidden</p>
+<p class="subtitle lead">Markov chains, and stochastic differential equations</p>
 </div>
 
 
 
-<div class="quarto-title-meta column-page-right">
+<div class="quarto-title-meta column-body">
 
     
   
@@ -344,10 +384,195 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
+<p>A Markov chain jumps. The continuous-time object with a noise increment is a stochastic differential equation. The account below follows <a href="https://dipakmunshi87.github.io/ML_Stat_Notes/">Dipak Munshi</a>, <em>Stochastic differential equations: an illustrated introduction</em> (<a href="https://dipakmunshi87.github.io/ML_Stat_Notes/sde/index.html">September 2026</a>). The site footer credits those pages to Munshi, prepared with Claude (Anthropic). The Wiener process and Itô’s formula for a function of Brownian motion alone are also on the <a href="../dynamics/differential-equations.html#sec-ito">differential equations page</a>, from a different set of notes. Munshi’s lemma is the general drift and diffusion case.</p>
+<section id="sec-wiener" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="sec-wiener"><span class="header-section-number">1</span> Brownian motion</h2>
+<p><a href="https://dipakmunshi87.github.io/ML_Stat_Notes/sde/basics.html">Munshi, Brownian motion</a> defines standard Brownian motion <span class="math inline">\(W(t)\)</span> by four properties: <span class="math inline">\(W(0)=0\)</span>; independent increments; stationary Gaussian increments <span class="math inline">\(W(t+\tau)-W(t)\sim\mathcal N(0,\tau)\)</span>; continuous paths. The variance of an increment grows with the elapsed time, so the increment itself scales as <span class="math inline">\(\Delta W\sim\sqrt{\Delta t}\)</span>. A smooth increment is of order <span class="math inline">\(\Delta t\)</span>, and its square is negligible. <span class="math inline">\((\Delta W)^2\)</span> is of order <span class="math inline">\(\Delta t\)</span>, so it survives in the chain rule. The same scaling sends <span class="math inline">\(\Delta W/\Delta t\)</span> to infinity: paths are continuous and nowhere differentiable. White noise <span class="math inline">\(\xi=dW/dt\)</span> is not a function. The object that is integrated is the increment <span class="math inline">\(dW\)</span>.</p>
+<p>Munshi records the bookkeeping rules <span class="math inline">\(\mathbb E[dW]=0\)</span>, <span class="math inline">\(\mathbb E[dW^2]=dt\)</span>, <span class="math inline">\(dW\,dt\to 0\)</span> and <span class="math inline">\(dt^2\to 0\)</span>. Partition <span class="math inline">\([0,T]\)</span> and set</p>
+<p><span class="math display">\[
+Q_n=\sum_{k=1}^{n}\big(W(t_k)-W(t_{k-1})\big)^2.
+\]</span></p>
+<p>Each term has mean <span class="math inline">\(\Delta t\)</span> and variance <span class="math inline">\(2(\Delta t)^2\)</span>, and the terms are independent, so <span class="math inline">\(\mathbb E[Q_n]=T\)</span> and <span class="math inline">\(\mathrm{Var}(Q_n)=2T^2/n\to 0\)</span>. Thus <span class="math inline">\(Q_n\to T\)</span> with probability one. For a smooth path the same sum goes to zero. Quadratic variation is what separates Brownian motion from a differentiable path. Einstein’s 1905 pollen grain, as Munshi states it, is the same third property: <span class="math inline">\(\langle x^2\rangle=2Dt\)</span>.</p>
+<p>The differential</p>
+<p><span class="math display">\[
+dX_t=a(X_t,t)\,dt+b(X_t,t)\,dW_t
+\]</span></p>
+<p>is shorthand for the integral equation</p>
+<p><span class="math display">\[
+X_T=X_0+\int_0^T a(X_t,t)\,dt+\int_0^T b(X_t,t)\,dW_t.
+\]</span></p>
+<p>The second integral is a limit of sums in which <span class="math inline">\(b\)</span> is evaluated at <span class="math inline">\(\tau_k=(1-\alpha)t_k+\alpha t_{k+1}\)</span>. The limit depends on <span class="math inline">\(\alpha\)</span>. The left endpoint <span class="math inline">\(\alpha=0\)</span> is the Itô integral. The midpoint <span class="math inline">\(\alpha=\tfrac12\)</span> is the Stratonovich integral, written <span class="math inline">\(b\circ dW\)</span>. Itô looks only backwards, so the integral is a martingale and has mean zero. Stratonovich obeys the ordinary chain rule. The Wong–Zakai theorem, as Munshi states it, says that ordinary calculus applied to noise with a short correlation time <span class="math inline">\(\tau\)</span>, followed by <span class="math inline">\(\tau\to 0\)</span>, converges to the Stratonovich solution. When <span class="math inline">\(b\)</span> does not depend on <span class="math inline">\(X\)</span> the two integrals agree.</p>
+<p>Two processes recur. Ornstein–Uhlenbeck,</p>
+<p><span class="math display">\[
+dX=-\theta(X-m)\,dt+\sigma\,dW,
+\]</span></p>
+<p>has additive noise, so the two calculi agree. The mean reverts with time constant <span class="math inline">\(1/\theta\)</span>, and the stationary variance is <span class="math inline">\(\sigma^2/(2\theta)\)</span>. Geometric Brownian motion,</p>
+<p><span class="math display">\[
+dX=\mu X\,dt+\sigma X\,dW,
+\]</span></p>
+<p>has multiplicative noise. The exact solutions differ:</p>
+<p><span class="math display">\[
+X^{\mathrm{Itô}}=X_0\,e^{(\mu-\sigma^2/2)t+\sigma W},\qquad
+X^{\mathrm{Strat}}=X_0\,e^{\mu t+\sigma W}.
+\]</span></p>
+<p>The factor <span class="math inline">\(e^{-\sigma^2 t/2}\)</span> is the Itô correction. At <span class="math inline">\(\sigma=1\)</span> and <span class="math inline">\(t=1\)</span> it is <span class="math inline">\(e^{-1/2}\approx 1.65\)</span>.</p>
+</section>
+<section id="sec-ito-lemma" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="sec-ito-lemma"><span class="header-section-number">2</span> Itô’s lemma</h2>
+<p><a href="https://dipakmunshi87.github.io/ML_Stat_Notes/sde/calculus.html">Munshi, Itô’s lemma</a> expands a smooth <span class="math inline">\(f(X,t)\)</span> to every term of order <span class="math inline">\(dt\)</span>, including <span class="math inline">\((dX)^2\)</span>. With <span class="math inline">\(dX=a\,dt+b\,dW\)</span>,</p>
+<p><span class="math display">\[
+(dX)^2=b^2\,dt,
+\]</span></p>
+<p>because <span class="math inline">\(dt^2\)</span> and <span class="math inline">\(dt\,dW\)</span> vanish faster than <span class="math inline">\(dt\)</span>. The chain rule becomes</p>
+<p><span class="math display">\[
+df=\left(\frac{\partial f}{\partial t}
++a\frac{\partial f}{\partial x}
++\frac{b^2}{2}\frac{\partial^2 f}{\partial x^2}\right)dt
++b\frac{\partial f}{\partial x}\,dW.
+\]</span></p>
+<p>The term <span class="math inline">\(\tfrac12 b^2 f_{xx}\)</span> is Itô’s correction. The operator in the drift,</p>
+<p><span class="math display">\[
+\mathcal L=a\partial_x+\tfrac12 b^2\partial_x^2,
+\]</span></p>
+<p>is the generator of the process. It returns as the Fokker–Planck operator below. In the Stratonovich reading there is no correction: <span class="math inline">\(df=f_x\circ dX\)</span>.</p>
+<p>The one-line check in the notes takes <span class="math inline">\(f=W^2\)</span>, so <span class="math inline">\(a=0\)</span> and <span class="math inline">\(b=1\)</span>. Itô gives <span class="math inline">\(d(W^2)=dt+2W\,dW\)</span>, hence <span class="math inline">\(\mathbb E[W^2]=t\)</span>. Dropping the <span class="math inline">\(dt\)</span> would give <span class="math inline">\(\mathbb E[W^2]=0\)</span>.</p>
+<p>For geometric Brownian motion and <span class="math inline">\(f=\log X\)</span>, the same expansion produces</p>
+<p><span class="math display">\[
+d(\log X)=\Big(\mu-\frac{\sigma^2}{2}\Big)dt+\sigma\,dW,
+\]</span></p>
+<p>which integrates to the Itô solution above. Under Itô, <span class="math inline">\(\mathbb E[X_t]=X_0 e^{\mu t}\)</span>. With <span class="math inline">\(\mu=0\)</span> the mean stays constant while almost every path decays to zero: the mean is carried by rare large values of a log-normal.</p>
+<p>A Stratonovich equation <span class="math inline">\(dX=\tilde a\,dt+b\circ dW\)</span> is the Itô equation</p>
+<p><span class="math display">\[
+dX=\Big(\tilde a+\tfrac12 b\,\partial_x b\Big)dt+b\,dW.
+\]</span></p>
+<p>For geometric Brownian motion, <span class="math inline">\(\tfrac12 b\,\partial_x b=\tfrac12\sigma^2 X\)</span>, which is the gap between the two solutions. Munshi’s rule is to name the integral in the equation. On the same Brownian path, his page integrates <span class="math inline">\(dX=X\,dW\)</span> by Euler–Maruyama and by Heun and reports ensemble means in the ratio <span class="math inline">\(2.71\)</span>, against <span class="math inline">\(e^{\sigma^2 T/2}=2.72\)</span>.</p>
+</section>
+<section id="sec-fokker-planck" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="sec-fokker-planck"><span class="header-section-number">3</span> Fokker–Planck equation</h2>
+<p><a href="https://dipakmunshi87.github.io/ML_Stat_Notes/sde/density.html">Munshi, Fokker–Planck</a> passes from one path to the density <span class="math inline">\(p(x,t)\)</span> of <span class="math inline">\(X_t\)</span>. For the Itô equation <span class="math inline">\(dX=a\,dt+b\,dW\)</span>,</p>
+<p><span class="math display">\[
+\frac{\partial p}{\partial t}
+=-\frac{\partial}{\partial x}\big[a(x)\,p\big]
++\frac12\frac{\partial^2}{\partial x^2}\big[b^2(x)\,p\big].
+\]</span></p>
+<p>The derivation he gives is short. Itô’s lemma yields <span class="math inline">\(\frac{d}{dt}\mathbb E[f]=\mathbb E[af'+\tfrac12 b^2 f'']\)</span> for smooth <span class="math inline">\(f\)</span>. Both sides are integrals against <span class="math inline">\(p\)</span>. Integration by parts moves the derivatives onto <span class="math inline">\(p\)</span>, and <span class="math inline">\(f\)</span> was arbitrary, so the integrands match. The Fokker–Planck operator is the adjoint of the generator. The equation is the conservation law <span class="math inline">\(\partial_t p=-\partial_x J\)</span> with probability current</p>
+<p><span class="math display">\[
+J=ap-\tfrac12\partial_x(b^2 p).
+\]</span></p>
+<p>With <span class="math inline">\(a=0\)</span> and <span class="math inline">\(b\)</span> constant this is the diffusion equation <span class="math inline">\(\partial_t p=D\partial_x^2 p\)</span> with <span class="math inline">\(D=b^2/2\)</span>. For multiplicative noise the Stratonovich reading replaces the second term by <span class="math inline">\(\tfrac12\partial_x\big(b\,\partial_x(bp)\big)\)</span>. The two agree when <span class="math inline">\(b\)</span> is constant.</p>
+<p>In one dimension, a stationary density with zero current integrates to</p>
+<p><span class="math display">\[
+p_\infty(x)\propto\frac{1}{b^2(x)}
+\exp\left[\int^x\frac{2a(y)}{b^2(y)}\,dy\right].
+\]</span></p>
+<p>Overdamped Langevin dynamics in a potential <span class="math inline">\(U\)</span> at temperature <span class="math inline">\(T\)</span>,</p>
+<p><span class="math display">\[
+dX=-U'(X)\,dt+\sqrt{2T}\,dW,
+\]</span></p>
+<p>has <span class="math inline">\(p_\infty(x)\propto e^{-U(x)/T}\)</span>. For the Ornstein–Uhlenbeck process with <span class="math inline">\(m=0\)</span>, that stationary law is <span class="math inline">\(\mathcal N(0,\sigma^2/(2\theta))\)</span>, and the variance at finite time is <span class="math inline">\(\frac{\sigma^2}{2\theta}(1-e^{-2\theta t})\)</span>. Munshi’s demonstration runs <span class="math inline">\(20{,}000\)</span> such trajectories and reports a settled variance of <span class="math inline">\(0.5006\)</span> against <span class="math inline">\(\sigma^2/(2\theta)=0.5000\)</span>. Above one dimension a stationary state can carry a nonzero current, and <span class="math inline">\(p_\infty\)</span> need not be Boltzmann.</p>
+</section>
+<section id="sec-langevin" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="sec-langevin"><span class="header-section-number">4</span> Langevin dynamics</h2>
+<p><a href="https://dipakmunshi87.github.io/ML_Stat_Notes/sde/langevin.html">Munshi, Langevin dynamics</a> starts from Newton’s law for a particle in a fluid, split into drag and a random force:</p>
+<p><span class="math display">\[
+m\ddot x=-\nabla U(x)-\gamma\dot x+\sqrt{2\gamma T}\,\xi(t).
+\]</span></p>
+<p>The noise amplitude is fixed by the requirement that the stationary state be thermal: the fluctuation–dissipation relation. Changing the noise and the damping separately equilibrates the simulation at the wrong temperature. When inertia is negligible, drop <span class="math inline">\(m\ddot x\)</span> and rescale time. The overdamped equation is the one in the Fokker–Planck section, <span class="math inline">\(dX=-\nabla U(X)\,dt+\sqrt{2T}\,dW\)</span>, with <span class="math inline">\(p_\infty\propto e^{-U/T}\)</span>.</p>
+<p>Set <span class="math inline">\(U=-\log p\)</span>. The drift becomes the score <span class="math inline">\(\nabla\log p\)</span>, and</p>
+<p><span class="math display">\[
+dX=\nabla\log p(X)\,dt+\sqrt{2}\,dW
+\]</span></p>
+<p>has stationary density <span class="math inline">\(p\)</span>. Euler–Maruyama on that equation is the unadjusted Langevin algorithm</p>
+<p><span class="math display">\[
+X_{n+1}=X_n+\nabla\log p(X_n)\,\Delta t+\sqrt{2\Delta t}\,\xi_n.
+\]</span></p>
+<p>Its stationary distribution differs from <span class="math inline">\(p\)</span> by a bias of order <span class="math inline">\(\Delta t\)</span>. The Metropolis-adjusted Langevin algorithm proposes from that step and accepts with probability</p>
+<p><span class="math display">\[
+\alpha=\min\left(1,\
+\frac{p(y)\,q(x\mid y)}{p(x)\,q(y\mid x)}\right),
+\]</span></p>
+<p>where <span class="math inline">\(q\)</span> is the Gaussian proposal. Detailed balance then holds for any <span class="math inline">\(\Delta t\)</span>. Munshi quotes target acceptance rates of about <span class="math inline">\(57\%\)</span> for this algorithm, <span class="math inline">\(23\%\)</span> for random-walk Metropolis, and <span class="math inline">\(65\%\)</span> for Hamiltonian Monte Carlo. Adding momentum gives underdamped Langevin, whose adjusted discretisation is Hamiltonian Monte Carlo. Replacing the gradient by a minibatch estimate gives stochastic-gradient Langevin dynamics.</p>
+<p>For a barrier <span class="math inline">\(\Delta U\)</span> large compared with <span class="math inline">\(T\)</span>, the escape rate from a well is Kramers’ formula as written in the notes,</p>
+<p><span class="math display">\[
+k=\frac{\sqrt{|U''(x_b)|\,U''(x_w)}}{2\pi\gamma}\,e^{-\Delta U/T},
+\]</span></p>
+<p>with curvatures at the barrier top <span class="math inline">\(x_b\)</span> and the well bottom <span class="math inline">\(x_w\)</span>. The demonstration uses the double well <span class="math inline">\(U=\tfrac14(x^2-1)^2\)</span>, whose barrier is <span class="math inline">\(\Delta U=\tfrac14\)</span> at the origin.</p>
+</section>
+<section id="sec-feynman-kac" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="sec-feynman-kac"><span class="header-section-number">5</span> Feynman–Kac</h2>
+<p><a href="https://dipakmunshi87.github.io/ML_Stat_Notes/sde/feynmankac.html">Munshi, Feynman–Kac</a> runs the bridge the other way. The backward equation</p>
+<p><span class="math display">\[
+\frac{\partial u}{\partial t}
+=\frac{\sigma^2}{2}\frac{\partial^2 u}{\partial x^2}-V(x)\,u,
+\qquad u(x,0)=f(x),
+\]</span></p>
+<p>has the solution</p>
+<p><span class="math display">\[
+u(x,T)=\mathbb E_x\left[
+f(X_T)\exp\left(-\int_0^T V(X_s)\,ds\right)
+\right],
+\]</span></p>
+<p>an average over Brownian paths started at <span class="math inline">\(x\)</span>. The proof he sketches applies Itô’s lemma to <span class="math inline">\(u(X_t,T-t)\exp(-\int_0^t V)\)</span>. The drift cancels because <span class="math inline">\(u\)</span> solves the PDE, so the process is a martingale, and the expectation is constant from <span class="math inline">\(t=0\)</span> to <span class="math inline">\(t=T\)</span>.</p>
+<p>With <span class="math inline">\(\sigma=1\)</span> and <span class="math inline">\(f=1\)</span> this is the imaginary-time Schrödinger equation for <span class="math inline">\(\hat H=-\tfrac12\partial_x^2+V\)</span>. Expanding in eigenstates,</p>
+<p><span class="math display">\[
+Z(T)=\mathbb E_x\big[e^{-\int_0^T V}\big]
+=\sum_n c_n\psi_n(x)\,e^{-E_n T},
+\]</span></p>
+<p>and as <span class="math inline">\(T\to\infty\)</span> only the ground state remains, with <span class="math inline">\(E_0=-\frac{d}{dT}\log Z(T)\)</span>. The weighted endpoints are proportional to <span class="math inline">\(\psi_0\)</span>, since one propagator appears. For the harmonic oscillator <span class="math inline">\(V=\tfrac12 x^2\)</span> with <span class="math inline">\(\hbar=m=\omega=1\)</span>, the exact values are <span class="math inline">\(E_0=\tfrac12\)</span> and <span class="math inline">\(\psi_0\propto e^{-x^2/2}\)</span>. Munshi’s page reports a fit of <span class="math inline">\(0.503\)</span> against <span class="math inline">\(0.5\)</span>, obtained from the weighted walks alone. Branching of the walks is diffusion Monte Carlo. The weight has to stay positive: an antisymmetric wavefunction changes sign, and the variance then grows exponentially with system size.</p>
+</section>
+<section id="sec-sde-uses" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="sec-sde-uses"><span class="header-section-number">6</span> Where the equation is used</h2>
+<p><a href="https://dipakmunshi87.github.io/ML_Stat_Notes/sde/applications.html#s1">Munshi, applications</a> lists six places the same equation appears in physics.</p>
+<p>Thermal and electrical noise, including Brownian motion, Johnson–Nyquist noise and thermal noise in a mirror suspension, are Ornstein–Uhlenbeck or free diffusion, with the amplitude fixed by fluctuation–dissipation. Two-body relaxation in a star cluster is a Fokker–Planck problem in energy and angular momentum; Coulomb collisions in a plasma use the same drift and diffusion coefficients. Quasar optical light curves are described there as a damped random walk, an Ornstein–Uhlenbeck process, whose timescale correlates with black-hole mass. The chemical Langevin equation is the large-copy-number limit of a master equation, with noise amplitude <span class="math inline">\(\sqrt{\mathrm{rate}}\)</span>; the noise is multiplicative, so the Itô–Stratonovich choice changes the result. Demographic stochasticity is written <span class="math inline">\(dN=rN\,dt+\sigma\sqrt{N}\,dW\)</span>, and environmental noise as <span class="math inline">\(\sigma N\,dW\)</span>; Munshi states that the extinction behaviour of the two differs. In finance the equation is geometric Brownian motion, Black–Scholes is a backward Kolmogorov equation, and the option price is a Feynman–Kac expectation. That field uses the Itô integral.</p>
+<p>The same pages then give one name for the equation in each field:</p>
+<table class="table">
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Name used there</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>statistical physics</td>
+<td>Langevin equation</td>
+</tr>
+<tr class="even">
+<td>kinetic theory</td>
+<td>Fokker–Planck / Kramers equation</td>
+</tr>
+<tr class="odd">
+<td>quantum many-body</td>
+<td>diffusion Monte Carlo</td>
+</tr>
+<tr class="even">
+<td>chemistry</td>
+<td>chemical Langevin equation</td>
+</tr>
+<tr class="odd">
+<td>astrophysics</td>
+<td>damped random walk</td>
+</tr>
+<tr class="even">
+<td>finance</td>
+<td>geometric Brownian motion</td>
+</tr>
+<tr class="odd">
+<td>Bayesian computation</td>
+<td>Langevin Monte Carlo, Hamiltonian Monte Carlo</td>
+</tr>
+<tr class="even">
+<td>generative modelling</td>
+<td>score-based diffusion</td>
+</tr>
+</tbody>
+</table>
+<p>On the learning half of the same page, data <span class="math inline">\(X_0\sim p_{\mathrm{data}}\)</span> are destroyed by a forward equation <span class="math inline">\(dX=f(X,t)\,dt+g(t)\,dW\)</span> until <span class="math inline">\(X_T\)</span> is nearly standard normal. Anderson’s theorem (1982), which Munshi says should be cited as such, states that the process run backwards is again an SDE, with an extra drift <span class="math inline">\(-g^2(t)\nabla_x\log p_t(X)\)</span>. The unknown is that score, the same drift as the Langevin sampler above. A diffusion model learns the score and integrates the reverse equation from noise. If the drift and diffusion are unknown functions, Munshi writes them as networks, <span class="math inline">\(dX=f_\theta(X,t)\,dt+g_\theta(X,t)\,dW\)</span>. Gradients through the solver either store every step or use the stochastic adjoint of Li et al.&nbsp;(2020), which keeps memory constant and regenerates the same Brownian path.</p>
 
 
 <!-- -->
 
+</section>
 
 <div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-reuse"><h2 class="anchored quarto-appendix-heading">Reuse</h2><div class="quarto-appendix-contents"><div>GPL-3.0</div></div></section><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><div class="code-copy-outer-scaffold"><pre class="sourceCode quarto-appendix-bibtex code-with-copy"><code class="sourceCode bibtex">@online{untitled,
   author = {},
@@ -887,7 +1112,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Dynamic modelling"</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Markov chains, and when the state is hidden"</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Markov chains, and stochastic differential equations"</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>Markov chains are the simplest dynamics with noise: the next state</span>
@@ -907,7 +1132,375 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">EE Animations</span><span class="co">](https://www.instagram.com/eeanimation/)</span>,</span>
 <span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">13 September 2026</span><span class="co">](https://www.instagram.com/p/DdOnxmeDdZK/)</span>.</span>
 <span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_includes/galleries/DdOnxmeDdZK.qmd &gt;}}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_includes/galleries/DdOnxmeDdZK.qmd &gt;}}</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>A Markov chain jumps. The continuous-time object with a noise</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>increment is a stochastic differential equation. The account below</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>follows <span class="co">[</span><span class="ot">Dipak Munshi</span><span class="co">](https://dipakmunshi87.github.io/ML_Stat_Notes/)</span>,</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>*Stochastic differential equations: an illustrated introduction*</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">September 2026</span><span class="co">](https://dipakmunshi87.github.io/ML_Stat_Notes/sde/index.html)</span>).</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>The site footer credits those pages to Munshi, prepared with Claude</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>(Anthropic). The Wiener process and Itô's formula for a function of</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>Brownian motion alone are also on the</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">differential equations page</span><span class="co">](../dynamics/differential-equations.qmd#sec-ito)</span>,</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>from a different set of notes. Munshi's lemma is the general drift</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>and diffusion case.</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="fu">## Brownian motion {#sec-wiener}</span></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Munshi, Brownian motion</span><span class="co">](https://dipakmunshi87.github.io/ML_Stat_Notes/sde/basics.html)</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>defines standard Brownian motion $W(t)$ by four properties:</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>$W(0)=0$; independent increments; stationary Gaussian increments</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>$W(t+\tau)-W(t)\sim\mathcal N(0,\tau)$; continuous paths. The</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>variance of an increment grows with the elapsed time, so the</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>increment itself scales as $\Delta W\sim\sqrt{\Delta t}$. A smooth</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>increment is of order $\Delta t$, and its square is negligible.</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>$(\Delta W)^2$ is of order $\Delta t$, so it survives in the chain</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>rule. The same scaling sends $\Delta W/\Delta t$ to infinity:</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>paths are continuous and nowhere differentiable. White noise</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>$\xi=dW/dt$ is not a function. The object that is integrated is</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>the increment $dW$.</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>Munshi records the bookkeeping rules</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>$\mathbb E<span class="co">[</span><span class="ot">dW</span><span class="co">]</span>=0$, $\mathbb E<span class="co">[</span><span class="ot">dW^2</span><span class="co">]</span>=dt$, $dW\,dt\to 0$ and</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>$dt^2\to 0$. Partition $<span class="co">[</span><span class="ot">0,T</span><span class="co">]</span>$ and set</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>Q_n=\sum_{k=1}^{n}\big(W(t_k)-W(t_{k-1})\big)^2.</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>Each term has mean $\Delta t$ and variance $2(\Delta t)^2$, and the</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>terms are independent, so $\mathbb E<span class="co">[</span><span class="ot">Q_n</span><span class="co">]</span>=T$ and</span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>$\mathrm{Var}(Q_n)=2T^2/n\to 0$. Thus $Q_n\to T$ with probability</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>one. For a smooth path the same sum goes to zero. Quadratic</span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>variation is what separates Brownian motion from a differentiable</span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>path. Einstein's 1905 pollen grain, as Munshi states it, is the</span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>same third property: $\langle x^2\rangle=2Dt$.</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>The differential</span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>dX_t=a(X_t,t)\,dt+b(X_t,t)\,dW_t</span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>is shorthand for the integral equation</span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a>X_T=X_0+\int_0^T a(X_t,t)\,dt+\int_0^T b(X_t,t)\,dW_t.</span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a>The second integral is a limit of sums in which $b$ is evaluated</span>
+<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a>at $\tau_k=(1-\alpha)t_k+\alpha t_{k+1}$. The limit depends on</span>
+<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a>$\alpha$. The left endpoint $\alpha=0$ is the Itô integral. The</span>
+<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a>midpoint $\alpha=\tfrac12$ is the Stratonovich integral, written</span>
+<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a>$b\circ dW$. Itô looks only backwards, so the integral is a</span>
+<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a>martingale and has mean zero. Stratonovich obeys the ordinary</span>
+<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a>chain rule. The Wong–Zakai theorem, as Munshi states it, says that</span>
+<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a>ordinary calculus applied to noise with a short correlation time</span>
+<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a>$\tau$, followed by $\tau\to 0$, converges to the Stratonovich</span>
+<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a>solution. When $b$ does not depend on $X$ the two integrals agree.</span>
+<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a>Two processes recur. Ornstein–Uhlenbeck,</span>
+<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a>dX=-\theta(X-m)\,dt+\sigma\,dW,</span>
+<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a>has additive noise, so the two calculi agree. The mean reverts</span>
+<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a>with time constant $1/\theta$, and the stationary variance is</span>
+<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a>$\sigma^2/(2\theta)$. Geometric Brownian motion,</span>
+<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a>dX=\mu X\,dt+\sigma X\,dW,</span>
+<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a>has multiplicative noise. The exact solutions differ:</span>
+<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a>X^{\mathrm{Itô}}=X_0\,e^{(\mu-\sigma^2/2)t+\sigma W},\qquad</span>
+<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a>X^{\mathrm{Strat}}=X_0\,e^{\mu t+\sigma W}.</span>
+<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a>The factor $e^{-\sigma^2 t/2}$ is the Itô correction. At</span>
+<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a>$\sigma=1$ and $t=1$ it is $e^{-1/2}\approx 1.65$.</span>
+<span id="cb1-114"><a href="#cb1-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a><span class="fu">## Itô's lemma {#sec-ito-lemma}</span></span>
+<span id="cb1-116"><a href="#cb1-116" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-117"><a href="#cb1-117" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Munshi, Itô's lemma</span><span class="co">](https://dipakmunshi87.github.io/ML_Stat_Notes/sde/calculus.html)</span></span>
+<span id="cb1-118"><a href="#cb1-118" aria-hidden="true" tabindex="-1"></a>expands a smooth $f(X,t)$ to every term of order $dt$, including</span>
+<span id="cb1-119"><a href="#cb1-119" aria-hidden="true" tabindex="-1"></a>$(dX)^2$. With $dX=a\,dt+b\,dW$,</span>
+<span id="cb1-120"><a href="#cb1-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-121"><a href="#cb1-121" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-122"><a href="#cb1-122" aria-hidden="true" tabindex="-1"></a>(dX)^2=b^2\,dt,</span>
+<span id="cb1-123"><a href="#cb1-123" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-124"><a href="#cb1-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-125"><a href="#cb1-125" aria-hidden="true" tabindex="-1"></a>because $dt^2$ and $dt\,dW$ vanish faster than $dt$. The chain</span>
+<span id="cb1-126"><a href="#cb1-126" aria-hidden="true" tabindex="-1"></a>rule becomes</span>
+<span id="cb1-127"><a href="#cb1-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-128"><a href="#cb1-128" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-129"><a href="#cb1-129" aria-hidden="true" tabindex="-1"></a>df=\left(\frac{\partial f}{\partial t}</span>
+<span id="cb1-130"><a href="#cb1-130" aria-hidden="true" tabindex="-1"></a>+a\frac{\partial f}{\partial x}</span>
+<span id="cb1-131"><a href="#cb1-131" aria-hidden="true" tabindex="-1"></a>+\frac{b^2}{2}\frac{\partial^2 f}{\partial x^2}\right)dt</span>
+<span id="cb1-132"><a href="#cb1-132" aria-hidden="true" tabindex="-1"></a>+b\frac{\partial f}{\partial x}\,dW.</span>
+<span id="cb1-133"><a href="#cb1-133" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-134"><a href="#cb1-134" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-135"><a href="#cb1-135" aria-hidden="true" tabindex="-1"></a>The term $\tfrac12 b^2 f_{xx}$ is Itô's correction. The operator</span>
+<span id="cb1-136"><a href="#cb1-136" aria-hidden="true" tabindex="-1"></a>in the drift,</span>
+<span id="cb1-137"><a href="#cb1-137" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-138"><a href="#cb1-138" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-139"><a href="#cb1-139" aria-hidden="true" tabindex="-1"></a>\mathcal L=a\partial_x+\tfrac12 b^2\partial_x^2,</span>
+<span id="cb1-140"><a href="#cb1-140" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-141"><a href="#cb1-141" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-142"><a href="#cb1-142" aria-hidden="true" tabindex="-1"></a>is the generator of the process. It returns as the Fokker–Planck</span>
+<span id="cb1-143"><a href="#cb1-143" aria-hidden="true" tabindex="-1"></a>operator below. In the Stratonovich reading there is no</span>
+<span id="cb1-144"><a href="#cb1-144" aria-hidden="true" tabindex="-1"></a>correction: $df=f_x\circ dX$.</span>
+<span id="cb1-145"><a href="#cb1-145" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-146"><a href="#cb1-146" aria-hidden="true" tabindex="-1"></a>The one-line check in the notes takes $f=W^2$, so $a=0$ and</span>
+<span id="cb1-147"><a href="#cb1-147" aria-hidden="true" tabindex="-1"></a>$b=1$. Itô gives $d(W^2)=dt+2W\,dW$, hence</span>
+<span id="cb1-148"><a href="#cb1-148" aria-hidden="true" tabindex="-1"></a>$\mathbb E<span class="co">[</span><span class="ot">W^2</span><span class="co">]</span>=t$. Dropping the $dt$ would give</span>
+<span id="cb1-149"><a href="#cb1-149" aria-hidden="true" tabindex="-1"></a>$\mathbb E<span class="co">[</span><span class="ot">W^2</span><span class="co">]</span>=0$.</span>
+<span id="cb1-150"><a href="#cb1-150" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-151"><a href="#cb1-151" aria-hidden="true" tabindex="-1"></a>For geometric Brownian motion and $f=\log X$, the same expansion</span>
+<span id="cb1-152"><a href="#cb1-152" aria-hidden="true" tabindex="-1"></a>produces</span>
+<span id="cb1-153"><a href="#cb1-153" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-154"><a href="#cb1-154" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-155"><a href="#cb1-155" aria-hidden="true" tabindex="-1"></a>d(\log X)=\Big(\mu-\frac{\sigma^2}{2}\Big)dt+\sigma\,dW,</span>
+<span id="cb1-156"><a href="#cb1-156" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-157"><a href="#cb1-157" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-158"><a href="#cb1-158" aria-hidden="true" tabindex="-1"></a>which integrates to the Itô solution above. Under Itô,</span>
+<span id="cb1-159"><a href="#cb1-159" aria-hidden="true" tabindex="-1"></a>$\mathbb E<span class="co">[</span><span class="ot">X_t</span><span class="co">]</span>=X_0 e^{\mu t}$. With $\mu=0$ the mean stays</span>
+<span id="cb1-160"><a href="#cb1-160" aria-hidden="true" tabindex="-1"></a>constant while almost every path decays to zero: the mean is</span>
+<span id="cb1-161"><a href="#cb1-161" aria-hidden="true" tabindex="-1"></a>carried by rare large values of a log-normal.</span>
+<span id="cb1-162"><a href="#cb1-162" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-163"><a href="#cb1-163" aria-hidden="true" tabindex="-1"></a>A Stratonovich equation $dX=\tilde a\,dt+b\circ dW$ is the Itô</span>
+<span id="cb1-164"><a href="#cb1-164" aria-hidden="true" tabindex="-1"></a>equation</span>
+<span id="cb1-165"><a href="#cb1-165" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-166"><a href="#cb1-166" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-167"><a href="#cb1-167" aria-hidden="true" tabindex="-1"></a>dX=\Big(\tilde a+\tfrac12 b\,\partial_x b\Big)dt+b\,dW.</span>
+<span id="cb1-168"><a href="#cb1-168" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-169"><a href="#cb1-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-170"><a href="#cb1-170" aria-hidden="true" tabindex="-1"></a>For geometric Brownian motion,</span>
+<span id="cb1-171"><a href="#cb1-171" aria-hidden="true" tabindex="-1"></a>$\tfrac12 b\,\partial_x b=\tfrac12\sigma^2 X$, which is the gap</span>
+<span id="cb1-172"><a href="#cb1-172" aria-hidden="true" tabindex="-1"></a>between the two solutions. Munshi's rule is to name the integral</span>
+<span id="cb1-173"><a href="#cb1-173" aria-hidden="true" tabindex="-1"></a>in the equation. On the same Brownian path, his page integrates</span>
+<span id="cb1-174"><a href="#cb1-174" aria-hidden="true" tabindex="-1"></a>$dX=X\,dW$ by Euler–Maruyama and by Heun and reports ensemble</span>
+<span id="cb1-175"><a href="#cb1-175" aria-hidden="true" tabindex="-1"></a>means in the ratio $2.71$, against</span>
+<span id="cb1-176"><a href="#cb1-176" aria-hidden="true" tabindex="-1"></a>$e^{\sigma^2 T/2}=2.72$.</span>
+<span id="cb1-177"><a href="#cb1-177" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-178"><a href="#cb1-178" aria-hidden="true" tabindex="-1"></a><span class="fu">## Fokker–Planck equation {#sec-fokker-planck}</span></span>
+<span id="cb1-179"><a href="#cb1-179" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-180"><a href="#cb1-180" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Munshi, Fokker–Planck</span><span class="co">](https://dipakmunshi87.github.io/ML_Stat_Notes/sde/density.html)</span></span>
+<span id="cb1-181"><a href="#cb1-181" aria-hidden="true" tabindex="-1"></a>passes from one path to the density $p(x,t)$ of $X_t$. For the</span>
+<span id="cb1-182"><a href="#cb1-182" aria-hidden="true" tabindex="-1"></a>Itô equation $dX=a\,dt+b\,dW$,</span>
+<span id="cb1-183"><a href="#cb1-183" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-184"><a href="#cb1-184" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-185"><a href="#cb1-185" aria-hidden="true" tabindex="-1"></a>\frac{\partial p}{\partial t}</span>
+<span id="cb1-186"><a href="#cb1-186" aria-hidden="true" tabindex="-1"></a>=-\frac{\partial}{\partial x}\big<span class="co">[</span><span class="ot">a(x)\,p\big</span><span class="co">]</span></span>
+<span id="cb1-187"><a href="#cb1-187" aria-hidden="true" tabindex="-1"></a>+\frac12\frac{\partial^2}{\partial x^2}\big<span class="co">[</span><span class="ot">b^2(x)\,p\big</span><span class="co">]</span>.</span>
+<span id="cb1-188"><a href="#cb1-188" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-189"><a href="#cb1-189" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-190"><a href="#cb1-190" aria-hidden="true" tabindex="-1"></a>The derivation he gives is short. Itô's lemma yields</span>
+<span id="cb1-191"><a href="#cb1-191" aria-hidden="true" tabindex="-1"></a>$\frac{d}{dt}\mathbb E<span class="co">[</span><span class="ot">f</span><span class="co">]</span>=\mathbb E<span class="co">[</span><span class="ot">af'+\tfrac12 b^2 f''</span><span class="co">]</span>$ for</span>
+<span id="cb1-192"><a href="#cb1-192" aria-hidden="true" tabindex="-1"></a>smooth $f$. Both sides are integrals against $p$. Integration by</span>
+<span id="cb1-193"><a href="#cb1-193" aria-hidden="true" tabindex="-1"></a>parts moves the derivatives onto $p$, and $f$ was arbitrary, so</span>
+<span id="cb1-194"><a href="#cb1-194" aria-hidden="true" tabindex="-1"></a>the integrands match. The Fokker–Planck operator is the adjoint</span>
+<span id="cb1-195"><a href="#cb1-195" aria-hidden="true" tabindex="-1"></a>of the generator. The equation is the conservation law</span>
+<span id="cb1-196"><a href="#cb1-196" aria-hidden="true" tabindex="-1"></a>$\partial_t p=-\partial_x J$ with probability current</span>
+<span id="cb1-197"><a href="#cb1-197" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-198"><a href="#cb1-198" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-199"><a href="#cb1-199" aria-hidden="true" tabindex="-1"></a>J=ap-\tfrac12\partial_x(b^2 p).</span>
+<span id="cb1-200"><a href="#cb1-200" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-201"><a href="#cb1-201" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-202"><a href="#cb1-202" aria-hidden="true" tabindex="-1"></a>With $a=0$ and $b$ constant this is the diffusion equation</span>
+<span id="cb1-203"><a href="#cb1-203" aria-hidden="true" tabindex="-1"></a>$\partial_t p=D\partial_x^2 p$ with $D=b^2/2$. For multiplicative</span>
+<span id="cb1-204"><a href="#cb1-204" aria-hidden="true" tabindex="-1"></a>noise the Stratonovich reading replaces the second term by</span>
+<span id="cb1-205"><a href="#cb1-205" aria-hidden="true" tabindex="-1"></a>$\tfrac12\partial_x\big(b\,\partial_x(bp)\big)$. The two agree</span>
+<span id="cb1-206"><a href="#cb1-206" aria-hidden="true" tabindex="-1"></a>when $b$ is constant.</span>
+<span id="cb1-207"><a href="#cb1-207" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-208"><a href="#cb1-208" aria-hidden="true" tabindex="-1"></a>In one dimension, a stationary density with zero current</span>
+<span id="cb1-209"><a href="#cb1-209" aria-hidden="true" tabindex="-1"></a>integrates to</span>
+<span id="cb1-210"><a href="#cb1-210" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-211"><a href="#cb1-211" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-212"><a href="#cb1-212" aria-hidden="true" tabindex="-1"></a>p_\infty(x)\propto\frac{1}{b^2(x)}</span>
+<span id="cb1-213"><a href="#cb1-213" aria-hidden="true" tabindex="-1"></a>\exp\left<span class="co">[</span><span class="ot">\int^x\frac{2a(y)}{b^2(y)}\,dy\right</span><span class="co">]</span>.</span>
+<span id="cb1-214"><a href="#cb1-214" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-215"><a href="#cb1-215" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-216"><a href="#cb1-216" aria-hidden="true" tabindex="-1"></a>Overdamped Langevin dynamics in a potential $U$ at temperature</span>
+<span id="cb1-217"><a href="#cb1-217" aria-hidden="true" tabindex="-1"></a>$T$,</span>
+<span id="cb1-218"><a href="#cb1-218" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-219"><a href="#cb1-219" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-220"><a href="#cb1-220" aria-hidden="true" tabindex="-1"></a>dX=-U'(X)\,dt+\sqrt{2T}\,dW,</span>
+<span id="cb1-221"><a href="#cb1-221" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-222"><a href="#cb1-222" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-223"><a href="#cb1-223" aria-hidden="true" tabindex="-1"></a>has $p_\infty(x)\propto e^{-U(x)/T}$. For the</span>
+<span id="cb1-224"><a href="#cb1-224" aria-hidden="true" tabindex="-1"></a>Ornstein–Uhlenbeck process with $m=0$, that stationary law is</span>
+<span id="cb1-225"><a href="#cb1-225" aria-hidden="true" tabindex="-1"></a>$\mathcal N(0,\sigma^2/(2\theta))$, and the variance at finite</span>
+<span id="cb1-226"><a href="#cb1-226" aria-hidden="true" tabindex="-1"></a>time is $\frac{\sigma^2}{2\theta}(1-e^{-2\theta t})$. Munshi's</span>
+<span id="cb1-227"><a href="#cb1-227" aria-hidden="true" tabindex="-1"></a>demonstration runs $20{,}000$ such trajectories and reports a</span>
+<span id="cb1-228"><a href="#cb1-228" aria-hidden="true" tabindex="-1"></a>settled variance of $0.5006$ against $\sigma^2/(2\theta)=0.5000$.</span>
+<span id="cb1-229"><a href="#cb1-229" aria-hidden="true" tabindex="-1"></a>Above one dimension a stationary state can carry a nonzero</span>
+<span id="cb1-230"><a href="#cb1-230" aria-hidden="true" tabindex="-1"></a>current, and $p_\infty$ need not be Boltzmann.</span>
+<span id="cb1-231"><a href="#cb1-231" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-232"><a href="#cb1-232" aria-hidden="true" tabindex="-1"></a><span class="fu">## Langevin dynamics {#sec-langevin}</span></span>
+<span id="cb1-233"><a href="#cb1-233" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-234"><a href="#cb1-234" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Munshi, Langevin dynamics</span><span class="co">](https://dipakmunshi87.github.io/ML_Stat_Notes/sde/langevin.html)</span></span>
+<span id="cb1-235"><a href="#cb1-235" aria-hidden="true" tabindex="-1"></a>starts from Newton's law for a particle in a fluid, split into</span>
+<span id="cb1-236"><a href="#cb1-236" aria-hidden="true" tabindex="-1"></a>drag and a random force:</span>
+<span id="cb1-237"><a href="#cb1-237" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-238"><a href="#cb1-238" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-239"><a href="#cb1-239" aria-hidden="true" tabindex="-1"></a>m\ddot x=-\nabla U(x)-\gamma\dot x+\sqrt{2\gamma T}\,\xi(t).</span>
+<span id="cb1-240"><a href="#cb1-240" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-241"><a href="#cb1-241" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-242"><a href="#cb1-242" aria-hidden="true" tabindex="-1"></a>The noise amplitude is fixed by the requirement that the</span>
+<span id="cb1-243"><a href="#cb1-243" aria-hidden="true" tabindex="-1"></a>stationary state be thermal: the fluctuation–dissipation</span>
+<span id="cb1-244"><a href="#cb1-244" aria-hidden="true" tabindex="-1"></a>relation. Changing the noise and the damping separately</span>
+<span id="cb1-245"><a href="#cb1-245" aria-hidden="true" tabindex="-1"></a>equilibrates the simulation at the wrong temperature. When</span>
+<span id="cb1-246"><a href="#cb1-246" aria-hidden="true" tabindex="-1"></a>inertia is negligible, drop $m\ddot x$ and rescale time. The</span>
+<span id="cb1-247"><a href="#cb1-247" aria-hidden="true" tabindex="-1"></a>overdamped equation is the one in the Fokker–Planck section,</span>
+<span id="cb1-248"><a href="#cb1-248" aria-hidden="true" tabindex="-1"></a>$dX=-\nabla U(X)\,dt+\sqrt{2T}\,dW$, with</span>
+<span id="cb1-249"><a href="#cb1-249" aria-hidden="true" tabindex="-1"></a>$p_\infty\propto e^{-U/T}$.</span>
+<span id="cb1-250"><a href="#cb1-250" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-251"><a href="#cb1-251" aria-hidden="true" tabindex="-1"></a>Set $U=-\log p$. The drift becomes the score $\nabla\log p$, and</span>
+<span id="cb1-252"><a href="#cb1-252" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-253"><a href="#cb1-253" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-254"><a href="#cb1-254" aria-hidden="true" tabindex="-1"></a>dX=\nabla\log p(X)\,dt+\sqrt{2}\,dW</span>
+<span id="cb1-255"><a href="#cb1-255" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-256"><a href="#cb1-256" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-257"><a href="#cb1-257" aria-hidden="true" tabindex="-1"></a>has stationary density $p$. Euler–Maruyama on that equation is</span>
+<span id="cb1-258"><a href="#cb1-258" aria-hidden="true" tabindex="-1"></a>the unadjusted Langevin algorithm</span>
+<span id="cb1-259"><a href="#cb1-259" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-260"><a href="#cb1-260" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-261"><a href="#cb1-261" aria-hidden="true" tabindex="-1"></a>X_{n+1}=X_n+\nabla\log p(X_n)\,\Delta t+\sqrt{2\Delta t}\,\xi_n.</span>
+<span id="cb1-262"><a href="#cb1-262" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-263"><a href="#cb1-263" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-264"><a href="#cb1-264" aria-hidden="true" tabindex="-1"></a>Its stationary distribution differs from $p$ by a bias of order</span>
+<span id="cb1-265"><a href="#cb1-265" aria-hidden="true" tabindex="-1"></a>$\Delta t$. The Metropolis-adjusted Langevin algorithm proposes</span>
+<span id="cb1-266"><a href="#cb1-266" aria-hidden="true" tabindex="-1"></a>from that step and accepts with probability</span>
+<span id="cb1-267"><a href="#cb1-267" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-268"><a href="#cb1-268" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-269"><a href="#cb1-269" aria-hidden="true" tabindex="-1"></a>\alpha=\min\left(1,\ </span>
+<span id="cb1-270"><a href="#cb1-270" aria-hidden="true" tabindex="-1"></a>\frac{p(y)\,q(x\mid y)}{p(x)\,q(y\mid x)}\right),</span>
+<span id="cb1-271"><a href="#cb1-271" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-272"><a href="#cb1-272" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-273"><a href="#cb1-273" aria-hidden="true" tabindex="-1"></a>where $q$ is the Gaussian proposal. Detailed balance then holds</span>
+<span id="cb1-274"><a href="#cb1-274" aria-hidden="true" tabindex="-1"></a>for any $\Delta t$. Munshi quotes target acceptance rates of</span>
+<span id="cb1-275"><a href="#cb1-275" aria-hidden="true" tabindex="-1"></a>about $57\%$ for this algorithm, $23\%$ for random-walk</span>
+<span id="cb1-276"><a href="#cb1-276" aria-hidden="true" tabindex="-1"></a>Metropolis, and $65\%$ for Hamiltonian Monte Carlo. Adding</span>
+<span id="cb1-277"><a href="#cb1-277" aria-hidden="true" tabindex="-1"></a>momentum gives underdamped Langevin, whose adjusted</span>
+<span id="cb1-278"><a href="#cb1-278" aria-hidden="true" tabindex="-1"></a>discretisation is Hamiltonian Monte Carlo. Replacing the</span>
+<span id="cb1-279"><a href="#cb1-279" aria-hidden="true" tabindex="-1"></a>gradient by a minibatch estimate gives stochastic-gradient</span>
+<span id="cb1-280"><a href="#cb1-280" aria-hidden="true" tabindex="-1"></a>Langevin dynamics.</span>
+<span id="cb1-281"><a href="#cb1-281" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-282"><a href="#cb1-282" aria-hidden="true" tabindex="-1"></a>For a barrier $\Delta U$ large compared with $T$, the escape</span>
+<span id="cb1-283"><a href="#cb1-283" aria-hidden="true" tabindex="-1"></a>rate from a well is Kramers' formula as written in the notes,</span>
+<span id="cb1-284"><a href="#cb1-284" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-285"><a href="#cb1-285" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-286"><a href="#cb1-286" aria-hidden="true" tabindex="-1"></a>k=\frac{\sqrt{|U''(x_b)|\,U''(x_w)}}{2\pi\gamma}\,e^{-\Delta U/T},</span>
+<span id="cb1-287"><a href="#cb1-287" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-288"><a href="#cb1-288" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-289"><a href="#cb1-289" aria-hidden="true" tabindex="-1"></a>with curvatures at the barrier top $x_b$ and the well bottom</span>
+<span id="cb1-290"><a href="#cb1-290" aria-hidden="true" tabindex="-1"></a>$x_w$. The demonstration uses the double well</span>
+<span id="cb1-291"><a href="#cb1-291" aria-hidden="true" tabindex="-1"></a>$U=\tfrac14(x^2-1)^2$, whose barrier is $\Delta U=\tfrac14$ at</span>
+<span id="cb1-292"><a href="#cb1-292" aria-hidden="true" tabindex="-1"></a>the origin.</span>
+<span id="cb1-293"><a href="#cb1-293" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-294"><a href="#cb1-294" aria-hidden="true" tabindex="-1"></a><span class="fu">## Feynman–Kac {#sec-feynman-kac}</span></span>
+<span id="cb1-295"><a href="#cb1-295" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-296"><a href="#cb1-296" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Munshi, Feynman–Kac</span><span class="co">](https://dipakmunshi87.github.io/ML_Stat_Notes/sde/feynmankac.html)</span></span>
+<span id="cb1-297"><a href="#cb1-297" aria-hidden="true" tabindex="-1"></a>runs the bridge the other way. The backward equation</span>
+<span id="cb1-298"><a href="#cb1-298" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-299"><a href="#cb1-299" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-300"><a href="#cb1-300" aria-hidden="true" tabindex="-1"></a>\frac{\partial u}{\partial t}</span>
+<span id="cb1-301"><a href="#cb1-301" aria-hidden="true" tabindex="-1"></a>=\frac{\sigma^2}{2}\frac{\partial^2 u}{\partial x^2}-V(x)\,u,</span>
+<span id="cb1-302"><a href="#cb1-302" aria-hidden="true" tabindex="-1"></a>\qquad u(x,0)=f(x),</span>
+<span id="cb1-303"><a href="#cb1-303" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-304"><a href="#cb1-304" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-305"><a href="#cb1-305" aria-hidden="true" tabindex="-1"></a>has the solution</span>
+<span id="cb1-306"><a href="#cb1-306" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-307"><a href="#cb1-307" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-308"><a href="#cb1-308" aria-hidden="true" tabindex="-1"></a>u(x,T)=\mathbb E_x\left[</span>
+<span id="cb1-309"><a href="#cb1-309" aria-hidden="true" tabindex="-1"></a>f(X_T)\exp\left(-\int_0^T V(X_s)\,ds\right)</span>
+<span id="cb1-310"><a href="#cb1-310" aria-hidden="true" tabindex="-1"></a>\right],</span>
+<span id="cb1-311"><a href="#cb1-311" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-312"><a href="#cb1-312" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-313"><a href="#cb1-313" aria-hidden="true" tabindex="-1"></a>an average over Brownian paths started at $x$. The proof he</span>
+<span id="cb1-314"><a href="#cb1-314" aria-hidden="true" tabindex="-1"></a>sketches applies Itô's lemma to</span>
+<span id="cb1-315"><a href="#cb1-315" aria-hidden="true" tabindex="-1"></a>$u(X_t,T-t)\exp(-\int_0^t V)$. The drift cancels because $u$</span>
+<span id="cb1-316"><a href="#cb1-316" aria-hidden="true" tabindex="-1"></a>solves the PDE, so the process is a martingale, and the</span>
+<span id="cb1-317"><a href="#cb1-317" aria-hidden="true" tabindex="-1"></a>expectation is constant from $t=0$ to $t=T$.</span>
+<span id="cb1-318"><a href="#cb1-318" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-319"><a href="#cb1-319" aria-hidden="true" tabindex="-1"></a>With $\sigma=1$ and $f=1$ this is the imaginary-time Schrödinger</span>
+<span id="cb1-320"><a href="#cb1-320" aria-hidden="true" tabindex="-1"></a>equation for $\hat H=-\tfrac12\partial_x^2+V$. Expanding in</span>
+<span id="cb1-321"><a href="#cb1-321" aria-hidden="true" tabindex="-1"></a>eigenstates,</span>
+<span id="cb1-322"><a href="#cb1-322" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-323"><a href="#cb1-323" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-324"><a href="#cb1-324" aria-hidden="true" tabindex="-1"></a>Z(T)=\mathbb E_x\big<span class="co">[</span><span class="ot">e^{-\int_0^T V}\big</span><span class="co">]</span></span>
+<span id="cb1-325"><a href="#cb1-325" aria-hidden="true" tabindex="-1"></a>=\sum_n c_n\psi_n(x)\,e^{-E_n T},</span>
+<span id="cb1-326"><a href="#cb1-326" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-327"><a href="#cb1-327" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-328"><a href="#cb1-328" aria-hidden="true" tabindex="-1"></a>and as $T\to\infty$ only the ground state remains, with</span>
+<span id="cb1-329"><a href="#cb1-329" aria-hidden="true" tabindex="-1"></a>$E_0=-\frac{d}{dT}\log Z(T)$. The weighted endpoints are</span>
+<span id="cb1-330"><a href="#cb1-330" aria-hidden="true" tabindex="-1"></a>proportional to $\psi_0$, since one propagator appears. For the</span>
+<span id="cb1-331"><a href="#cb1-331" aria-hidden="true" tabindex="-1"></a>harmonic oscillator $V=\tfrac12 x^2$ with $\hbar=m=\omega=1$,</span>
+<span id="cb1-332"><a href="#cb1-332" aria-hidden="true" tabindex="-1"></a>the exact values are $E_0=\tfrac12$ and</span>
+<span id="cb1-333"><a href="#cb1-333" aria-hidden="true" tabindex="-1"></a>$\psi_0\propto e^{-x^2/2}$. Munshi's page reports a fit of</span>
+<span id="cb1-334"><a href="#cb1-334" aria-hidden="true" tabindex="-1"></a>$0.503$ against $0.5$, obtained from the weighted walks alone.</span>
+<span id="cb1-335"><a href="#cb1-335" aria-hidden="true" tabindex="-1"></a>Branching of the walks is diffusion Monte Carlo. The weight has</span>
+<span id="cb1-336"><a href="#cb1-336" aria-hidden="true" tabindex="-1"></a>to stay positive: an antisymmetric wavefunction changes sign,</span>
+<span id="cb1-337"><a href="#cb1-337" aria-hidden="true" tabindex="-1"></a>and the variance then grows exponentially with system size.</span>
+<span id="cb1-338"><a href="#cb1-338" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-339"><a href="#cb1-339" aria-hidden="true" tabindex="-1"></a><span class="fu">## Where the equation is used {#sec-sde-uses}</span></span>
+<span id="cb1-340"><a href="#cb1-340" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-341"><a href="#cb1-341" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Munshi, applications</span><span class="co">](https://dipakmunshi87.github.io/ML_Stat_Notes/sde/applications.html#s1)</span></span>
+<span id="cb1-342"><a href="#cb1-342" aria-hidden="true" tabindex="-1"></a>lists six places the same equation appears in physics.</span>
+<span id="cb1-343"><a href="#cb1-343" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-344"><a href="#cb1-344" aria-hidden="true" tabindex="-1"></a>Thermal and electrical noise, including Brownian motion,</span>
+<span id="cb1-345"><a href="#cb1-345" aria-hidden="true" tabindex="-1"></a>Johnson–Nyquist noise and thermal noise in a mirror suspension,</span>
+<span id="cb1-346"><a href="#cb1-346" aria-hidden="true" tabindex="-1"></a>are Ornstein–Uhlenbeck or free diffusion, with the amplitude</span>
+<span id="cb1-347"><a href="#cb1-347" aria-hidden="true" tabindex="-1"></a>fixed by fluctuation–dissipation. Two-body relaxation in a star</span>
+<span id="cb1-348"><a href="#cb1-348" aria-hidden="true" tabindex="-1"></a>cluster is a Fokker–Planck problem in energy and angular</span>
+<span id="cb1-349"><a href="#cb1-349" aria-hidden="true" tabindex="-1"></a>momentum; Coulomb collisions in a plasma use the same drift and</span>
+<span id="cb1-350"><a href="#cb1-350" aria-hidden="true" tabindex="-1"></a>diffusion coefficients. Quasar optical light curves are</span>
+<span id="cb1-351"><a href="#cb1-351" aria-hidden="true" tabindex="-1"></a>described there as a damped random walk, an</span>
+<span id="cb1-352"><a href="#cb1-352" aria-hidden="true" tabindex="-1"></a>Ornstein–Uhlenbeck process, whose timescale correlates with</span>
+<span id="cb1-353"><a href="#cb1-353" aria-hidden="true" tabindex="-1"></a>black-hole mass. The chemical Langevin equation is the</span>
+<span id="cb1-354"><a href="#cb1-354" aria-hidden="true" tabindex="-1"></a>large-copy-number limit of a master equation, with noise</span>
+<span id="cb1-355"><a href="#cb1-355" aria-hidden="true" tabindex="-1"></a>amplitude $\sqrt{\mathrm{rate}}$; the noise is multiplicative,</span>
+<span id="cb1-356"><a href="#cb1-356" aria-hidden="true" tabindex="-1"></a>so the Itô–Stratonovich choice changes the result. Demographic</span>
+<span id="cb1-357"><a href="#cb1-357" aria-hidden="true" tabindex="-1"></a>stochasticity is written $dN=rN\,dt+\sigma\sqrt{N}\,dW$, and</span>
+<span id="cb1-358"><a href="#cb1-358" aria-hidden="true" tabindex="-1"></a>environmental noise as $\sigma N\,dW$; Munshi states that the</span>
+<span id="cb1-359"><a href="#cb1-359" aria-hidden="true" tabindex="-1"></a>extinction behaviour of the two differs. In finance the</span>
+<span id="cb1-360"><a href="#cb1-360" aria-hidden="true" tabindex="-1"></a>equation is geometric Brownian motion, Black–Scholes is a</span>
+<span id="cb1-361"><a href="#cb1-361" aria-hidden="true" tabindex="-1"></a>backward Kolmogorov equation, and the option price is a</span>
+<span id="cb1-362"><a href="#cb1-362" aria-hidden="true" tabindex="-1"></a>Feynman–Kac expectation. That field uses the Itô integral.</span>
+<span id="cb1-363"><a href="#cb1-363" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-364"><a href="#cb1-364" aria-hidden="true" tabindex="-1"></a>The same pages then give one name for the equation in each</span>
+<span id="cb1-365"><a href="#cb1-365" aria-hidden="true" tabindex="-1"></a>field:</span>
+<span id="cb1-366"><a href="#cb1-366" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-367"><a href="#cb1-367" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Field <span class="pp">|</span> Name used there <span class="pp">|</span></span>
+<span id="cb1-368"><a href="#cb1-368" aria-hidden="true" tabindex="-1"></a><span class="pp">| ---</span> <span class="pp">| ---</span> <span class="pp">|</span></span>
+<span id="cb1-369"><a href="#cb1-369" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> statistical physics <span class="pp">|</span> Langevin equation <span class="pp">|</span></span>
+<span id="cb1-370"><a href="#cb1-370" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> kinetic theory <span class="pp">|</span> Fokker–Planck / Kramers equation <span class="pp">|</span></span>
+<span id="cb1-371"><a href="#cb1-371" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> quantum many-body <span class="pp">|</span> diffusion Monte Carlo <span class="pp">|</span></span>
+<span id="cb1-372"><a href="#cb1-372" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> chemistry <span class="pp">|</span> chemical Langevin equation <span class="pp">|</span></span>
+<span id="cb1-373"><a href="#cb1-373" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> astrophysics <span class="pp">|</span> damped random walk <span class="pp">|</span></span>
+<span id="cb1-374"><a href="#cb1-374" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> finance <span class="pp">|</span> geometric Brownian motion <span class="pp">|</span></span>
+<span id="cb1-375"><a href="#cb1-375" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Bayesian computation <span class="pp">|</span> Langevin Monte Carlo, Hamiltonian Monte Carlo <span class="pp">|</span></span>
+<span id="cb1-376"><a href="#cb1-376" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> generative modelling <span class="pp">|</span> score-based diffusion <span class="pp">|</span></span>
+<span id="cb1-377"><a href="#cb1-377" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-378"><a href="#cb1-378" aria-hidden="true" tabindex="-1"></a>On the learning half of the same page, data $X_0\sim p_{\mathrm{data}}$</span>
+<span id="cb1-379"><a href="#cb1-379" aria-hidden="true" tabindex="-1"></a>are destroyed by a forward equation</span>
+<span id="cb1-380"><a href="#cb1-380" aria-hidden="true" tabindex="-1"></a>$dX=f(X,t)\,dt+g(t)\,dW$ until $X_T$ is nearly standard normal.</span>
+<span id="cb1-381"><a href="#cb1-381" aria-hidden="true" tabindex="-1"></a>Anderson's theorem (1982), which Munshi says should be cited as</span>
+<span id="cb1-382"><a href="#cb1-382" aria-hidden="true" tabindex="-1"></a>such, states that the process run backwards is again an SDE,</span>
+<span id="cb1-383"><a href="#cb1-383" aria-hidden="true" tabindex="-1"></a>with an extra drift $-g^2(t)\nabla_x\log p_t(X)$. The unknown is</span>
+<span id="cb1-384"><a href="#cb1-384" aria-hidden="true" tabindex="-1"></a>that score, the same drift as the Langevin sampler above. A</span>
+<span id="cb1-385"><a href="#cb1-385" aria-hidden="true" tabindex="-1"></a>diffusion model learns the score and integrates the reverse</span>
+<span id="cb1-386"><a href="#cb1-386" aria-hidden="true" tabindex="-1"></a>equation from noise. If the drift and diffusion are unknown</span>
+<span id="cb1-387"><a href="#cb1-387" aria-hidden="true" tabindex="-1"></a>functions, Munshi writes them as networks,</span>
+<span id="cb1-388"><a href="#cb1-388" aria-hidden="true" tabindex="-1"></a>$dX=f_\theta(X,t)\,dt+g_\theta(X,t)\,dW$. Gradients through the</span>
+<span id="cb1-389"><a href="#cb1-389" aria-hidden="true" tabindex="-1"></a>solver either store every step or use the stochastic adjoint of</span>
+<span id="cb1-390"><a href="#cb1-390" aria-hidden="true" tabindex="-1"></a>Li et al. (2020), which keeps memory constant and regenerates</span>
+<span id="cb1-391"><a href="#cb1-391" aria-hidden="true" tabindex="-1"></a>the same Brownian path.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">
@@ -917,7 +1510,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </div>   
     <div class="nav-footer-center">
 <p>Notes built with <a href="https://quarto.org">Quarto</a>. Site structure after <a href="https://github.com/bastienchassagnol/Rag-llm-playground">Rag-llm-playground</a>.</p>
-<div class="toc-actions"><ul><li><a href="https://github.com/bastienchassagnol/Advanced-maths-playgroud/edit/main/statistics/dynamic-modelling.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/bastienchassagnol/Advanced-maths-playgroud/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/bastienchassagnol/Advanced-maths-playgroud/blob/main/statistics/dynamic-modelling.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/bastienchassagnol/Advanced-maths-playgroud/edit/main/statistics/dynamic-modelling.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/bastienchassagnol/Advanced-maths-playgroud/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/bastienchassagnol/Advanced-maths-playgroud/blob/main/statistics/dynamic-modelling.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>
